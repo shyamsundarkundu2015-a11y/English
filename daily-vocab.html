@@ -1,0 +1,1443 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Vocab</title>
+<meta name="claude:search" content="A Bengali day-by-day English vocabulary trainer for competitive exams. Study picture cards, take quizzes, review mistakes, and sit weekly and monthly mock tests.">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Baloo+Da+2:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3ef;--card:#fff;--ink:#17302a;--mute:#557067;--board:#1f5c4a;--ok:#d5f2da;--no:#ffdcd8;--line:#cfded5;--chalk:#f2c14e;--wood:#a9763f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1d18;--card:#182d26;--ink:#eaf4ee;--mute:#a9c3b6;--board:#14503d;--ok:#1f5a33;--no:#6a2b27;--line:#2e4a40}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1d18;--card:#182d26;--ink:#eaf4ee;--mute:#a9c3b6;--board:#14503d;--ok:#1f5a33;--no:#6a2b27;--line:#2e4a40}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Baloo Da 2',sans-serif}
+main{max-width:860px;margin:auto;padding:16px 16px 48px}
+h1{font-family:'Galada','Baloo Da 2',cursive;font-weight:400;font-size:clamp(1.6rem,6vw,2.5rem);line-height:1.35;text-align:center;color:#fff;background:var(--board);border:8px solid var(--wood);border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);margin:0 0 18px;padding:18px 58px;min-height:96px;display:flex;align-items:center;justify-content:center}
+h3{margin:28px 0 10px;font-size:1.2rem;border-bottom:3px solid var(--chalk);padding-bottom:4px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;scroll-margin-top:100px}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px}
+button{display:block;width:100%;text-align:left;padding:11px 14px;margin:8px 0;cursor:pointer}
+button:hover{border-color:var(--chalk)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--chalk)}
+button.go{background:var(--board);border-color:var(--board);color:#fff;text-align:center;font-weight:600}
+button.sel{border-color:var(--chalk);box-shadow:inset 6px 0 0 var(--chalk);font-weight:600}
+.ok,.no{padding:6px 12px;border-radius:8px;margin:6px 0}.ok{background:var(--ok)}.no{background:var(--no)}
+.e{font-size:2rem;margin-right:10px}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--chalk)}
+input[type=search]{width:100%;padding:12px 16px}select{padding:6px 10px;margin:4px 12px 4px 4px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.g button{margin:0;text-align:center;padding:8px 2px;line-height:1.3}.g small{display:block;font-size:.76rem;color:var(--mute)}
+.g .done{background:var(--ok)}.g .mk{background:var(--board);color:#fff}.g .mk small{color:#fff}
+.g.sec{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));background:none;border:0;padding:0}
+.g.sec button{text-align:left;padding:14px;font-weight:600;border-top:5px solid var(--board)}.g.sec button:nth-child(even){border-top-color:var(--wood)}.g.sec button:nth-child(3n){border-top-color:var(--chalk)}.g.sec small{font-weight:400;margin-top:4px}
+.wk{border-top:2px dashed var(--line);margin-top:18px;padding-top:6px}.wk h4{margin:8px 0}
+.st{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--board);color:#fff;text-align:center;border-radius:10px;padding:8px;font-weight:600}.st summary{cursor:pointer;font-size:.85rem}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;max-height:35vh;overflow:auto;color:var(--ink)}.nav button{margin:0;padding:4px 0;text-align:center}.nav .on{background:var(--ok)}.nav .fl{outline:3px solid var(--chalk);outline-offset:-3px}
+.tools{position:absolute;top:calc(env(safe-area-inset-top,0px) + 44px);left:0;right:0;max-width:860px;margin:auto;padding:0 32px;display:flex;justify-content:space-between;pointer-events:none}
+.tools button{pointer-events:auto;width:40px;height:40px;margin:0;padding:0;text-align:center;border-radius:50%;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pick select{display:block;width:100%;margin:4px 0 0;padding:10px}
+.score{text-align:center}.big{font-size:3.4rem;font-weight:700;line-height:1.2}.big small{font-size:1.2rem;color:var(--mute)}
+.tiles,.tabs{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);text-align:center}.tiles>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0}.tiles .ok{background:var(--ok)}.tiles .no{background:var(--no)}.tiles b{display:block;font-size:1.7rem}
+.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{margin:0;padding:8px 2px;text-align:center;font-size:.85rem}.tabs .sel{box-shadow:none;background:var(--board);color:#fff}
+.row{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.plain{padding:6px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0}summary{cursor:pointer}
+button.mid{text-align:center;font-weight:600}
+button.mid{text-align:center}
+#pdf{position:absolute;left:-9999px;top:0;width:202mm;height:289mm;color:#17302a;line-height:1.35;text-align:left;font-size:10pt;-webkit-text-size-adjust:none;text-size-adjust:none}
+#pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pdf .frame{position:absolute;inset:0;border:3.2mm solid transparent;border-radius:7mm;background:linear-gradient(#fffdf6,#fffdf6) padding-box,linear-gradient(135deg,#1f5c4a,#1d5fa8,#8a3fa0,#b02a55,#f2a81d,#1f5c4a) border-box}
+#pdf .frame:before{content:"";position:absolute;inset:.8mm;border:.7mm solid #d4a017;border-radius:3mm}
+#pdf .frame:after{content:"";position:absolute;inset:2.2mm;border:.7mm dotted #1f5c4a;border-radius:2mm}
+#pdf .frame i{position:absolute;z-index:1;width:9mm;height:9mm;border-radius:50%;background:#f2c14e;border:.8mm solid #fff;box-shadow:0 0 0 .6mm #1f5c4a;color:#1f5c4a;font:normal 14pt/7.4mm serif;text-align:center;top:-1mm;left:-1mm}
+#pdf .frame i:nth-child(2){left:auto;right:-1mm}
+#pdf .frame i:nth-child(3){top:auto;bottom:-1mm}
+#pdf .frame i:nth-child(4){top:auto;left:auto;bottom:-1mm;right:-1mm}
+#pdf .in{position:relative;padding:9mm}
+#pdf header{background:linear-gradient(135deg,#1f5c4a,#2e8b6a);color:#fff;text-align:center;border:1.2mm solid #f2c14e;border-radius:4mm;padding:.25em;font:2em/1.4 'Galada','Baloo Da 2',cursive}
+#pdf section{--c:#1f5c4a;--t:#eef8f2}
+#pdf section:nth-of-type(6n+2){--c:#1d5fa8;--t:#edf4fd}
+#pdf section:nth-of-type(6n+3){--c:#8a3fa0;--t:#f8effb}
+#pdf section:nth-of-type(6n+4){--c:#c2571a;--t:#fff3ea}
+#pdf section:nth-of-type(6n+5){--c:#b02a55;--t:#fdeef3}
+#pdf section:nth-of-type(6n){--c:#0d7c86;--t:#eaf8f9}
+#pdf h2{display:table;font-size:1.05em;color:#fff;background:var(--c);border-radius:9em;padding:0 1em;margin:.55em 0 .3em}
+#pdf .gr{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+#pdf .w{background:var(--t);border:.3mm solid var(--c);border-left-width:1.6mm;border-radius:2.5mm;padding:.35em .6em;overflow-wrap:anywhere}
+#pdf .w span{float:right;font-size:1.6em;margin:0 0 0 .2em}
+@page{size:A4;margin:0}
+@media print{
+html,:root{padding:0!important;background:#fff!important}
+body.pr{background:#fff;margin:0}
+body.pr>*:not(#pdf){display:none!important}
+body.pr #pdf{position:relative;left:0;margin:4mm auto 0}
+}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{margin:0;text-align:center}.two button:last-child:nth-child(odd){grid-column:1/-1}
+.two button{color:#fff;border:0;font-weight:600}.two .c1{background:#b02a55}.two .c2{background:#8a3fa0}.two .c3{background:#1f7a52}.two .c4{background:#a85a12}.two .c5{background:#1d5fa8}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;color:#fff;font-size:1.05rem;background:linear-gradient(120deg,#1f5c4a,#1d5fa8,#8a3fa0,#1f5c4a);background-size:300% 100%;animation:pop .5s both,flow 10s linear infinite!important}
+.sun{font-size:2.6rem;display:inline-block;animation:float 3s ease-in-out infinite}
+.dash{display:flex;align-items:center;gap:22px}.stats b{font-size:1.5rem;color:#d98e04}
+.ring{width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 58%,transparent 60%),conic-gradient(#f2a81d calc(var(--p)*1%),var(--line) 0)}
+button.goal{text-align:center;font-weight:700;color:#fff;border:0;background:#c2571a;animation:pop .5s both,pulse 2s 1s infinite!important}
+button.big-card{display:flex;align-items:center;gap:16px;color:#fff;border:0;font-size:1.4rem;font-weight:700;padding:24px 20px;margin:14px 0;border-radius:20px;box-shadow:0 8px 18px #0003;transition:transform .2s}
+button.big-card:hover{transform:translateY(-4px) scale(1.02)}button.big-card:active{transform:scale(.97)}
+.big-card i{font-style:normal;font-size:2.4rem;background:#fff3;border-radius:50%;width:68px;height:68px;display:grid;place-items:center;flex:none}
+.big-card em{font-style:normal;margin-left:auto}.big-card small{display:block;font-size:.95rem;font-weight:500}
+.big-card.v{background:linear-gradient(135deg,#1f7a52,#0d7c86)}.big-card.gm{background:linear-gradient(135deg,#8a3fa0,#b02a55)}
+.pop{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(22px)}}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes float{50%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #c2571a33}}
+@media(prefers-reduced-motion:reduce){.pop,.hero,.sun,button.goal{animation:none!important}}
+</style></head><body><div class="tools"><button id="snd" aria-label="Sound on or off">🔊</button><button id="fs" aria-label="Full screen">⛶</button></div><main id="m"></main><script>
+// V/P: phrase|উচ্চারণ|অর্থ|ছবি   S: +syn|syn উচ্চারণ|ant|ant উচ্চারণ   I/O: +English meaning   R: proverb|উচ্চারণ|বাংলা|ছবি   W: +ভুল বানান
+const D=`V Bear with|বেয়ার উইথ|সহ্য করা|🐻😤;Break out|ব্রেক আউট|হঠাৎ ছড়িয়ে পড়া|💥🦠
+P Abstain from|অ্যাবস্টেইন ফ্রম|বিরত থাকা|🙅🍺;Accused of|অ্যাকিউজড অভ|অভিযুক্ত|👉⚖️
+S Abhor|অ্যাবহর|ঘৃণা করা|🤢✋|Detest|ডিটেস্ট|Adore|অ্যাডোর;Affluent|অ্যাফ্লুয়েন্ট|ধনী|🤑🏰|Wealthy|ওয়েলদি|Impoverished|ইমপভারিশ্ট
+I A white elephant|আ হোয়াইট এলিফ্যান্ট|দামি কিন্তু অকেজো|🐘💸|a costly but useless thing;At the eleventh hour|অ্যাট দ্য ইলেভেনথ আওয়ার|শেষ মুহূর্তে|🕚🏃|at the last moment
+O Abattoir|অ্যাবাটোয়ার|কসাইখানা|🐐🔪|place where animals are slaughtered;Aviary|এভিয়ারি|পক্ষীশালা|🦜🏠|place where birds are kept
+R A stitch in time saves nine|আ স্টিচ ইন টাইম সেভস নাইন|সময়ের এক ফোঁড়, অসময়ের দশ ফোঁড়|🪡9️⃣;Empty vessels sound much|এম্পটি ভেসেলস সাউন্ড মাচ|ফাঁকা কলসি বাজে বেশি|🏺📢
+W Accommodation|অ্যাকোমোডেশন|থাকার জায়গা|🛏️🛏️|Accomodation;Separate|সেপারেট|আলাদা করা|✂️🐀|Seperate
+=
+V Break with|ব্রেক উইথ|ঝগড়া করা|💔🗣️;Bring about|ব্রিং অ্যাবাউট|ঘটানো|🪄💥
+P Absent from|অ্যাবসেন্ট ফ্রম|অনুপস্থিত|🪑❓;Absorbed in|অ্যাবজর্বড ইন|নিমগ্ন|📖🤓
+S Abate|অ্যাবেট|কমানো|🌊⬇️|Reduce|রিডিউস|Intensify|ইনটেনসিফাই;Abdicate|অ্যাবডিকেট|ত্যাগ করা|👑👋|Renounce|রিনাউন্স|Occupy|অকুপাই
+I A queer fish|আ কুইয়ার ফিশ|অদ্ভুত লোক|🐠🤨|a strange person;Achilles' heel|অ্যাকিলিস হিল|দুর্বলতম স্থান|🦶🎯|a weak point
+O Agnostic|অ্যাগনস্টিক|অজ্ঞেয়বাদী|🤷🛐|one unsure about God's existence;Altruist|অ্যালট্রুইস্ট|পরহিতৈষী|🤲❤️|one who puts others' welfare first
+R All that glitters is not gold|অল দ্যাট গ্লিটারস ইজ নট গোল্ড|চকচক করলেই সোনা হয় না|✨🥇;Barking dogs seldom bite|বার্কিং ডগস সেলডম বাইট|যত গর্জে তত বর্ষে না|🐕📣
+W Committee|কমিটি|সমিতি|👥📋|Commitee;Beginning|বিগিনিং|শুরু|🏁🌱|Begining
+=
+V Bring out|ব্রিং আউট|প্রকাশ করা|📕📢;Bring up|ব্রিং আপ|লালন পালন করা|👩‍👦🍼
+P Accustomed to|অ্যাকাস্টমড টু|অভ্যস্ত|☕🔁;Addicted to|অ্যাডিক্টেড টু|আসক্ত|🎰🔗
+S Abolish|অ্যাবলিশ|নিশ্চিহ্ন করা|🧽🚫|Eradicate|ইর‍্যাডিকেট|Establish|এস্টাবলিশ;Adamant|অ্যাডাম্যান্ট|একগুঁয়ে|🐂🪨|Stubborn|স্টাবর্ন|Flexible|ফ্লেক্সিবল
+I A white lie|আ হোয়াইট লাই|নির্দোষ মিথ্যা|🤍🤥|a harmless lie;A gate crasher|আ গেট ক্র্যাশার|অনাহূত অতিথি|🚪💨|an uninvited intruder
+O Amnesia|অ্যামনেশিয়া|স্মৃতিভ্রংশ|🧠❓|loss of memory;Apiary|এপিয়ারি|মৌমাছি পালনাগার|🐝📦|place where bees are kept
+R A bad workman quarrels with his tools|আ ব্যাড ওয়ার্কম্যান কোয়ারেলস উইথ হিজ টুলস|নাচতে না জানলে উঠোন বাঁকা|💃📐;Too many cooks spoil the broth|টু মেনি কুকস স্পয়েল দ্য ব্রথ|অধিক সন্ন্যাসীতে গাজন নষ্ট|👨‍🍳🍲
+W Business|বিজনেস|ব্যবসা|💼💰|Buisness;Calendar|ক্যালেন্ডার|পঞ্জিকা|📅🗓️|Calender
+=
+V Burst out|বার্স্ট আউট|ফেটে পড়া|🤣💥;Call at|কল অ্যাট|দেখা করতে যাওয়া|🚶🏢
+P Acquainted with|অ্যাকোয়েন্টেড উইথ|পরিচিত|🤝🙂;Adjacent to|অ্যাডজেসেন্ট টু|সংলগ্ন|🏨🚉
+S Abridge|অ্যাব্রিজ|সংক্ষিপ্ত করা|📚✂️|Shorten|শর্টেন|Expand|এক্সপ্যান্ড;Adept|অ্যাডেপ্ট|পারদর্শী|🤹🏆|Skilled|স্কিলড|Inept|ইনেপ্ট
+I A fair-weather friend|আ ফেয়ার ওয়েদার ফ্রেন্ড|সুসময়ের বন্ধু|🌞👋|a friend only in good times;An open secret|অ্যান ওপেন সিক্রেট|খোলামেলা গোপন কথা|🤫📢|a secret known to all
+O Amateur|অ্যামেচার|শৌখিন লোক|🎨😊|one who does a thing for pleasure;Arsenal|আর্সেনাল|অস্ত্রাগার|⚔️🏚️|place where arms are stored
+R Rome was not built in a day|রোম ওয়জ নট বিল্ট ইন আ ডে|বড় কাজ একদিনে হয় না|🏛️⏳;Honesty is the best policy|অনেস্টি ইজ দ্য বেস্ট পলিসি|সততাই সর্বোৎকৃষ্ট পন্থা|😇🏅
+W Conscience|কনশেন্স|বিবেক|💭⚖️|Concience;Definite|ডেফিনিট|নির্দিষ্ট|🎯📌|Definate
+=
+V Call for|কল ফর|দাবি করা|✊📄;Call off|কল অফ|প্রত্যাহার করা|🛑🪧
+P Afraid of|অ্যাফ্রেড অভ|ভীত|🦌🐅;Aloof from|অ্যালুফ ফ্রম|দূরে থাকা|🧍↔️
+S Acme|অ্যাকমি|সর্বোচ্চ স্থান|🏔️🚩|Zenith|জেনিথ|Nadir|নেডির;Adverse|অ্যাডভার্স|প্রতিকূল|⛈️⛵|Unfavourable|আনফেভারেবল|Beneficial|বেনিফিশিয়াল
+I A hard nut to crack|আ হার্ড নাট টু ক্র্যাক|কঠিন সমস্যা|🥥🔨|a difficult problem;A bosom friend|আ বুজম ফ্রেন্ড|অন্তরঙ্গ বন্ধু|🫂💛|a very close friend
+O Atheist|এথিইস্ট|নাস্তিক|🚫🛐|one who does not believe in God;Autocracy|অটোক্রেসি|একনায়কতন্ত্র|👑☝️|government by one person
+R Look before you leap|লুক বিফোর ইউ লিপ|ভাবিয়া করিও কাজ|👀🦘;Make hay while the sun shines|মেক হে হোয়াইল দ্য সান শাইনস|রোদ থাকতে ধান শুকিয়ে নাও|☀️🌾
+W Embarrassment|এমব্যারাসমেন্ট|অস্বস্তি|😳🙈|Embarassment;Necessary|নেসেসারি|প্রয়োজনীয়|❗🧾|Neccessary
+=
+V Call up|কল আপ|স্মরণ করা|🤔💡;Carry out|ক্যারি আউট|পালন করা|📜✅
+P Accompanied by|অ্যাকম্পানিড বাই|সঙ্গী হওয়া|👨‍👦🚶;Acquit of|অ্যাকুইট অভ|খালাস দেওয়া|🔓🙌
+S Altruism|অ্যালট্রুইজম|পরোপকার|🎁🤲|Benevolence|বেনেভোলেন্স|Selfishness|সেলফিশনেস;Amity|অ্যামিটি|বন্ধুত্ব|🤝🕊️|Friendship|ফ্রেন্ডশিপ|Enmity|এনমিটি
+I Break the ice|ব্রেক দ্য আইস|নিস্তব্ধতা ভাঙা|🧊🔨|to start a conversation;Blue blood|ব্লু ব্লাড|অভিজাত বংশ|🔵🩸|noble birth
+O Ambidextrous|অ্যাম্বিডেক্সট্রাস|সব্যসাচী|✍️🙌|one who uses both hands well;Aquatic|অ্যাকোয়াটিক|জলজ|🐟🌊|living in water
+R Necessity is the mother of invention|নেসেসিটি ইজ দ্য মাদার অভ ইনভেনশন|প্রয়োজনই আবিষ্কারের জননী|🤱💡;Tit for tat|টিট ফর ট্যাট|ইটের বদলে পাটকেল|🧱🪨
+W Pronunciation|প্রোনানসিয়েশন|উচ্চারণ|🗣️🔤|Pronounciation;Maintenance|মেইনটেন্যান্স|রক্ষণাবেক্ষণ|🔧🏠|Maintainance
+=
+V Bring forth|ব্রিং ফোর্থ|উৎপাদন করা|🌧️🌾;Break into|ব্রেক ইনটু|জোর করে ঢোকা|🥷🚪
+P Alarmed at|অ্যালার্মড অ্যাট|শঙ্কিত|🚨😨;Atone for|অ্যাটোন ফর|প্রায়শ্চিত্ত করা|🙏🧎
+S Alleviate|অ্যালিভিয়েট|উপশম করা|💊😌|Mitigate|মিটিগেট|Aggravate|অ্যাগ্রাভেট;Anonymous|অ্যানোনিমাস|নামহীন|🎭❔|Nameless|নেমলেস|Named|নেমড
+I Bad blood|ব্যাড ব্লাড|শত্রুতা|😠🩸|a feeling of enmity;Beat about the bush|বিট অ্যাবাউট দ্য বুশ|অপ্রাসঙ্গিক কথা বলা|🌳🏏|to talk irrelevantly
+O Arbitrator|আরবিট্রেটর|মধ্যস্থতাকারী|🧑‍⚖️🤝|one appointed to settle a dispute;Archives|আর্কাইভস|মহাফেজখানা|🗄️📜|place where public records are kept
+R Union is strength|ইউনিয়ন ইজ স্ট্রেংথ|একতাই বল|💪👥;Haste makes waste|হেস্ট মেকস ওয়েস্ট|তাড়াহুড়োয় কাজ নষ্ট|🏃🗑️
+W Harassment|হ্যারাসমেন্ট|হয়রানি|😫📞|Harrassment;Deterred|ডিটার্ড|নিরস্ত|✋|Detered|r দুটো
+=
+V Act upon|অ্যাক্ট আপন|ক্ষতি করা|⚠️🤒;Ask for|আস্ক ফর|চাওয়া|🙏📄
+P Abide by|অ্যাবাইড বাই|মেনে চলা|📏✅;Abound in|অ্যাবাউন্ড ইন|প্রচুর থাকা|🐟🐟
+S Abortive|অ্যাবর্টিভ|নিষ্ফল|🌱✖️|Futile|ফিউটাইল|Fruitful|ফ্রুটফুল;Abrogate|অ্যাব্রোগেট|রদ করা|📜❌|Repeal|রিপিল|Enact|এন্যাক্ট
+I An ivory tower|অ্যান আইভরি টাওয়ার|অলীক কল্পনার জগৎ|🗼☁️|life far from reality;A Herculean task|আ হারকিউলিয়ান টাস্ক|অতি কঠিন কাজ|🏋️⛰️|an almost impossible task
+O Accomplice|অ্যাকমপ্লিস|দুষ্কর্মের সঙ্গী|👥🔓|partner who helps to commit a crime;Adolescence|অ্যাডোলেসেন্স|কৈশোর|🧒🧑|period between puberty and adulthood
+R A bolt from the blue|আ বোল্ট ফ্রম দ্য ব্লু|বিনা মেঘে বজ্রপাত|⚡🌤️;A friend in need is a friend indeed|আ ফ্রেন্ড ইন নিড ইজ আ ফ্রেন্ড ইনডিড|বিপদের বন্ধুই প্রকৃত বন্ধু|🆘🤝
+W Achieve|অ্যাচিভ|অর্জন করা|🏆|Acheive;Receive|রিসিভ|গ্রহণ করা|📥|Recieve
+=
+V Break down|ব্রেক ডাউন|ভেঙে পড়া|🏚️😞;Carry on|ক্যারি অন|চালিয়ে যাওয়া|▶️🔁
+P Adhere to|অ্যাডহিয়ার টু|লেগে থাকা|🩹📌;Affection for|অ্যাফেকশন ফর|স্নেহ|👩‍🏫❤️
+S Absurd|অ্যাবসার্ড|অযৌক্তিক|🤡❓|Illogical|ইললজিক্যাল|Sensible|সেনসিবল;Accumulate|অ্যাকিউমুলেট|জড়ো করা|🐜🌾|Amass|অ্যামাস|Scatter|স্ক্যাটার
+I A square deal|আ স্কোয়ার ডিল|সৎ লেনদেন|🤝⚖️|a fair bargain;At a stone's throw|অ্যাট আ স্টোনস থ্রো|খুব কাছে|🪨📍|very near
+O Alimony|অ্যালিমনি|খোরপোষ|💔💰|allowance paid to a divorced wife;Anarchist|অ্যানার্কিস্ট|নৈরাজ্যবাদী|💣🏛️|one who wants to destroy all governments
+R A little learning is a dangerous thing|আ লিটল লার্নিং ইজ আ ডেঞ্জারাস থিং|অল্পবিদ্যা ভয়ংকরী|📖⚠️;A rolling stone gathers no moss|আ রোলিং স্টোন গ্যাদারস নো মস|অস্থির লোকের উন্নতি হয় না|🪨🔄
+W Address|অ্যাড্রেস|ঠিকানা|📮|Adress;Argument|আর্গুমেন্ট|যুক্তি|🗣️|Arguement
+=
+V Cast down|কাস্ট ডাউন|হতাশ হওয়া|😔⬇️;Come about|কাম অ্যাবাউট|ঘটা|❓💥
+P Affectionate to|অ্যাফেকশনেট টু|স্নেহশীল|🤗👧;Amazed at|অ্যামেজড অ্যাট|বিস্মিত|😲🎩
+S Agitate|অ্যাজিটেট|উত্তেজিত করা|🌪️😤|Incite|ইনসাইট|Pacify|প্যাসিফাই;Ambiguous|অ্যামবিগুয়াস|দ্ব্যর্থবোধক|🔀🤔|Vague|ভেগ|Clear|ক্লিয়ার
+I At arm's length|অ্যাট আর্মস লেংথ|দূরে রাখা|✋↔️|to keep at a distance;At one's wits' end|অ্যাট ওয়ানস উইটস এন্ড|হতবুদ্ধি অবস্থা|😵❓|confused about what to do
+O Anthropologist|অ্যানথ্রোপলজিস্ট|নৃবিজ্ঞানী|🦴🔍|one who studies the evolution of mankind;Apostate|অ্যাপোস্টেট|স্বধর্মত্যাগী|🚶🛐|person who has changed his faith
+R As you sow, so shall you reap|অ্যাজ ইউ সো, সো শ্যাল ইউ রিপ|যেমন কর্ম তেমন ফল|🌱🌾;Birds of a feather flock together|বার্ডস অভ আ ফেদার ফ্লক টুগেদার|চোরে চোরে মাসতুতো ভাই|🐦🐦
+W Cemetery|সেমেটারি|কবরস্থান|🪦|Cemetary;Referred|রেফার্ড|উল্লেখিত|👉|Refered|শেষে rred
+=
+V Come across|কাম অ্যাক্রস|হঠাৎ দেখা পাওয়া|👀🤝;Come by|কাম বাই|পাওয়া|🎁🖼️
+P Angry with|অ্যাংরি উইথ|ব্যক্তির উপর রাগ|😠👤;Anxious about|অ্যাংশাস অ্যাবাউট|উদ্বিগ্ন|😟🕰️
+S Anarchy|অ্যানার্কি|নৈরাজ্য|🔥🏛️|Lawlessness|ললেসনেস|Order|অর্ডার;Animosity|অ্যানিমসিটি|শত্রুতা|🐍😠|Hostility|হস্টিলিটি|Harmony|হারমনি
+I An axe to grind|অ্যান অ্যাক্স টু গ্রাইন্ড|ব্যক্তিগত অভিসন্ধি|🪓🤫|to have a personal interest;A man of straw|আ ম্যান অভ স্ট্র|অপদার্থ লোক|🌾🧍|a man of no substance
+O Aristocracy|অ্যারিস্টোক্রেসি|অভিজাততন্ত্র|🎩🏰|government by the nobles;Astronomy|অ্যাস্ট্রোনমি|জ্যোতির্বিদ্যা|🔭🪐|study of stars and planets
+R Blood is thicker than water|ব্লাড ইজ থিকার দ্যান ওয়াটার|রক্তের টান বড় টান|🩸💧;Build castles in the air|বিল্ড কাসলস ইন দি এয়ার|আকাশকুসুম কল্পনা|🏰☁️
+W Occurrence|অকারেন্স|ঘটনা|💥|Occurence;Succeed|সাকসিড|সফল হওয়া|🏆|Succede|cc, তারপর eed
+=
+V Come of|কাম অভ|বংশে জন্মানো|👪🏠;Come round|কাম রাউন্ড|সেরে ওঠা|🤒➡️😊
+P Aptitude for|অ্যাপটিটিউড ফর|দক্ষতা|🎵🌟;Assure of|অ্যাশিওর অভ|নিশ্চয়তা দেওয়া|🤝💯
+S Apathy|অ্যাপাথি|উদাসীনতা|😐🛋️|Indifference|ইনডিফারেন্স|Concern|কনসার্ন;Appease|অ্যাপিজ|শান্ত করা|🍬😌|Placate|প্লাকেট|Irritate|ইরিটেট
+I A big gun|আ বিগ গান|গুরুত্বপূর্ণ ব্যক্তি|🎩⭐|an important person;A close shave|আ ক্লোজ শেভ|অল্পের জন্য রক্ষা|🪒😮‍💨|a narrow escape
+O Ascetic|অ্যাসেটিক|তপস্বী|🧘🍂|one who leads an austere life;Asylum|অ্যাসাইলাম|আশ্রয়স্থল|🛖🛡️|place of shelter for political refugees
+R Charity begins at home|চ্যারিটি বিগিনস অ্যাট হোম|আগে ঘর, তবে তো পর|🏠❤️;Cut your coat according to your cloth|কাট ইয়োর কোট অ্যাকর্ডিং টু ইয়োর ক্লথ|আয় বুঝে ব্যয় করো|🧥📏
+W Millionaire|মিলিয়নেয়ার|কোটিপতি|💰|Millionnaire;Tomorrow|টুমরো|আগামীকাল|🌅|Tommorow
+=
+V Cry out|ক্রাই আউট|চিৎকার করা|📢😱;Cry down|ক্রাই ডাউন|নিন্দা করা|👎🗯️
+P Attach to|অ্যাটাচ টু|সংলগ্ন থাকা|📎📄;Detach from|ডিট্যাচ ফ্রম|বিচ্ছিন্ন হওয়া|✂️🔗
+S Archaic|আর্কেইক|প্রাচীন|🦕📜|Obsolete|অবসোলিট|Novel|নভেল;Ascend|অ্যাসেন্ড|আরোহণ করা|🧗⬆️|Climb|ক্লাইম্ব|Descend|ডিসেন্ড
+I At one's beck and call|অ্যাট ওয়ানস বেক অ্যান্ড কল|সদা প্রস্তুত|🛎️🏃|always ready to serve;A bone of contention|আ বোন অভ কনটেনশন|বিবাদের বিষয়|🦴🐕|a cause of quarrel
+O Avarice|অ্যাভারিস|ধনলিপ্সা|🤑💰|excessive desire for wealth;Bankrupt|ব্যাংক্রাপ্ট|দেউলিয়া|👖🕳️|one who is unable to pay debts
+R Every dog has his day|এভরি ডগ হ্যাজ হিজ ডে|সবারই দিন আসে|🐕🌞;Knowledge is power|নলেজ ইজ পাওয়ার|জ্ঞানই শক্তি|🧠💪
+W Leisure|লেজার|অবসর|🛋️|Liesure;Believe|বিলিভ|বিশ্বাস করা|🙏|Beleive|আগে i, পরে e
+=
+V Cut down|কাট ডাউন|কমানো|✂️💸;Cut off|কাট অফ|বিচ্ছিন্ন করা|✂️📞
+P Argue with|আর্গু উইথ|ব্যক্তির সঙ্গে তর্ক|🗣️⚡;Refrain from|রিফ্রেইন ফ্রম|বিরত থাকা|🤐🚫
+S Abundant|অ্যাবান্ডান্ট|প্রচুর|🌾🌾|Plentiful|প্লেন্টিফুল|Scarce|স্কেয়ার্স;Annoy|অ্যানয়|বিরক্ত করা|🦟😖|Disturb|ডিস্টার্ব|Please|প্লিজ
+I Apple pie order|অ্যাপল পাই অর্ডার|নিখুঁত সাজানো|🥧📚|perfect order;A black sheep|আ ব্ল্যাক শিপ|কুলাঙ্গার|🐑⚫|a disgrace to the family
+O Biennial|বাইএনিয়াল|দ্বিবার্ষিক|2️⃣📅|event which happens once in two years;Bigamy|বিগ্যামি|দ্বিবিবাহ|💍💍|practice of having two spouses at a time
+R Might is right|মাইট ইজ রাইট|জোর যার মুলুক তার|🦁👑;Practice makes a man perfect|প্র্যাকটিস মেকস আ ম্যান পারফেক্ট|গাইতে গাইতে গায়েন|🎤🔁
+W Vacuum|ভ্যাকিউম|শূন্যস্থান|🕳️|Vaccum;Assignment|অ্যাসাইনমেন্ট|অর্পিত কাজ|📋|Asignment|sign-এর g চুপ থাকে
+=
+V Bear out|বেয়ার আউট|সমর্থন করা|📑👍;Blow out|ব্লো আউট|নিভিয়ে দেওয়া|💨🕯️
+P Ashamed of|অ্যাশেমড অভ|লজ্জিত|🙈😳;Avail of|অ্যাভেইল অভ|সুযোগ নেওয়া|🎟️🏃
+S Adroit|অ্যাড্রয়েট|নিপুণ|🪡🤹|Deft|ডেফট|Clumsy|ক্লামজি;Aggravate|অ্যাগ্রাভেট|আরও খারাপ করা|🔥⛽|Worsen|ওয়ার্সেন|Improve|ইমপ্রুভ
+I By hook or by crook|বাই হুক অর বাই ক্রুক|যেকোনো উপায়ে|🪝🎯|by fair or foul means;Bury the hatchet|বেরি দ্য হ্যাচেট|শত্রুতা ভোলা|🪓⚰️|to end a quarrel
+O Bohemian|বোহেমিয়ান|ভবঘুরে|🎒🎸|one with an unconventional style of living;Bureaucracy|বিউরোক্রেসি|আমলাতন্ত্র|🗂️🏢|government run by officials
+R A burnt child dreads the fire|আ বার্নট চাইল্ড ড্রেডস দ্য ফায়ার|ঘরপোড়া গরু সিঁদুরে মেঘ দেখলে ডরায়|🐄🌅;A man is known by the company he keeps|আ ম্যান ইজ নোন বাই দ্য কোম্পানি হি কিপস|সঙ্গ দেখে মানুষ চেনা যায়|👥🔍
+W Accompany|অ্যাকম্পানি|সঙ্গে যাওয়া|👫|Acompany;Acquaintance|অ্যাকোয়েন্টেন্স|পরিচয়|🤝|Aquaintance
+=
+V Cut up|কাট আপ|মর্মাহত করা|💔😢;Do away with|ডু অ্যাওয়ে উইথ|উচ্ছেদ করা|🧹🚮
+P Aware of|অ্যাওয়্যার অভ|সচেতন|👁️🧠;Believe in|বিলিভ ইন|বিশ্বাস করা|🙏✨
+S Ambivalent|অ্যামবিভ্যালেন্ট|দোটানা|⚖️🤷|Mixed|মিক্সড|Definite|ডেফিনিট;Ascetic|অ্যাসেটিক|সংযমী|🧘🍂|Austere|অস্টিয়ার|Hedonistic|হিডোনিস্টিক
+I Bell the cat|বেল দ্য ক্যাট|ঝুঁকি নেওয়া|🔔🐈|to face the risk;Burn one's fingers|বার্ন ওয়ানস ফিঙ্গারস|হস্তক্ষেপ করে বিপদে পড়া|🔥✋|to get into trouble by interfering
+O Cacographist|ক্যাকোগ্রাফিস্ট|বানানে কাঁচা লোক|✏️❌|one who is bad in spellings;Calligraphist|ক্যালিগ্রাফিস্ট|সুন্দর হস্তলেখক|🖋️✨|one who writes beautiful handwriting
+R Better late than never|বেটার লেট দ্যান নেভার|না হওয়ার চেয়ে দেরিতে ভালো|🐢✅;All is well that ends well|অল ইজ ওয়েল দ্যাট এন্ডস ওয়েল|শেষ ভালো যার সব ভালো|🏁😊
+W Appropriate|অ্যাপ্রোপ্রিয়েট|উপযুক্ত|✔️|Apropriate;Assassination|অ্যাসাসিনেশন|গুপ্তহত্যা|🗡️|Assasination
+=
+V Deal in|ডিল ইন|ব্যবসা করা|🌾💰;Deal with|ডিল উইথ|আচরণ করা|🤝🙂
+P Bent on|বেন্ট অন|দৃঢ়প্রতিজ্ঞ|🎯😤;Boast of|বোস্ট অভ|গর্ব করা|🦚💎
+S Assuage|অ্যাসোয়েজ|প্রশমিত করা|🧊🤕|Calm|কাম|Intensify|ইনটেনসিফাই;Astute|অ্যাস্টিউট|চতুর|🦊🧠|Shrewd|শ্রুড|Dull|ডাল
+I By leaps and bounds|বাই লিপস অ্যান্ড বাউন্ডস|অতি দ্রুত|🦘📈|rapidly;Bird's eye view|বার্ডস আই ভিউ|এক নজরে দেখা|🦅🗺️|a general view
+O Cannibal|ক্যানিবাল|নরখাদক|🍖😱|one who eats human flesh;Cartographer|কার্টোগ্রাফার|মানচিত্রকর|🗺️✍️|one who draws maps
+R Prevention is better than cure|প্রিভেনশন ইজ বেটার দ্যান কিওর|প্রতিকারের চেয়ে প্রতিরোধ শ্রেয়|☂️💊;Slow and steady wins the race|স্লো অ্যান্ড স্টেডি উইনস দ্য রেস|ধীর স্থির ব্যক্তিই জয়ী হয়|🐢🏆
+W Malign|ম্যালাইন|বদনাম করা|🗯️|Maline|শেষে ign;Collaborate|কোল্যাবোরেট|সহযোগিতা করা|🤜|Colaborate
+=
+V Draw back|ড্র ব্যাক|পিছু হটা|🔙🪖;Drive away|ড্রাইভ অ্যাওয়ে|তাড়ানো|👋🐕
+P Burdened with|বার্ডেনড উইথ|ভারাক্রান্ত|🎒😩;Callous to|ক্যালাস টু|উদাসীন|🧊🤷
+S Audacious|অডেশাস|দুঃসাহসী|🦁🪂|Daring|ডেয়ারিং|Timid|টিমিড;Baleful|বেইলফুল|অমঙ্গলসূচক|🦉🌑|Ominous|অমিনাস|Benevolent|বেনেভোলেন্ট
+I Bed of roses|বেড অভ রোজেস|আরামদায়ক অবস্থা|🛏️🌹|a comfortable situation;Crocodile tears|ক্রোকোডাইল টিয়ার্স|মায়াকান্না|🐊😢|a false show of sorrow
+O Centenarian|সেন্টিনেরিয়ান|শতায়ু|💯👴|one who is a hundred years old;Chauvinist|শোভিনিস্ট|উগ্র সমর্থক|📣🚩|one blindly devoted to an idea
+R Where there is a will, there is a way|হোয়্যার দেয়ার ইজ আ উইল, দেয়ার ইজ আ ওয়ে|ইচ্ছা থাকলে উপায় হয়|💡🛤️;To err is human|টু এর ইজ হিউম্যান|মানুষ মাত্রই ভুল হয়|🙇✏️
+W Commemorate|কমেমোরেট|স্মরণ করা|🕯️|Commemmorate;Impede|ইমপিড|বাধা দেওয়া|🚧|Impeed|শেষে ede
+=
+V Fall back|ফল ব্যাক|পিছিয়ে আসা|⬅️🛡️;Fall out|ফল আউট|ঝগড়া করা|😠💥
+P Capable of|কেপেবল অভ|সক্ষম|💪✅;Coincide with|কোইনসাইড উইথ|মিলে যাওয়া|🎯🎯
+S Banal|বানাল|গতানুগতিক|🥱🔁|Trite|ট্রাইট|Novel|নভেল;Barren|ব্যারেন|অনুর্বর|🏜️🌵|Infertile|ইনফার্টাইল|Fertile|ফার্টাইল
+I Cock and bull story|কক অ্যান্ড বুল স্টোরি|আষাঢ়ে গল্প|🐓🐂|an unbelievable story;Call a spade a spade|কল আ স্পেড আ স্পেড|স্পষ্ট কথা বলা|♠️🗣️|to speak frankly
+O Chronology|ক্রোনোলজি|কালক্রম|⏳📋|events arranged in order of occurrence;Claustrophobia|ক্লস্ট্রোফোবিয়া|বদ্ধ জায়গার ভয়|📦😰|fear of being confined in a small place
+R Money makes the mare go|মানি মেকস দ্য মেয়ার গো|টাকায় সব কাজ হয়|💰🐎;Great minds think alike|গ্রেট মাইন্ডস থিংক অ্যালাইক|মহৎ লোক একই রকম ভাবে|🧠🧠
+W Grievance|গ্রিভ্যান্স|অভিযোগ|📝|Greivance;Itinerary|আইটিনেরারি|ভ্রমণসূচি|🧳|Itinery
+=
+V Fall through|ফল থ্রু|ব্যর্থ হওয়া|📉🗺️;Find out|ফাইন্ড আউট|খুঁজে বের করা|🔍💡
+P Comply with|কমপ্লাই উইথ|মেনে নেওয়া|🫡📄;Composed of|কম্পোজড অভ|তৈরি|🧱🏢
+S Belittle|বিলিট্‌ল|হেয় করা|🤏😒|Scorn|স্কর্ন|Praise|প্রেইজ;Bellicose|বেলিকোস|যুদ্ধপ্রিয়|⚔️😡|Belligerent|বেলিজারেন্ট|Peaceful|পিসফুল
+I Cry for the moon|ক্রাই ফর দ্য মুন|অসম্ভব চাওয়া|😭🌙|to ask for the impossible;Dark horse|ডার্ক হর্স|অপ্রত্যাশিত বিজয়ী|🐎🏆|an unexpected winner
+O Connoisseur|কনেসার|সমঝদার|🍷🧐|a critical judge of art and craft;Contemporaries|কনটেম্পোরারিজ|সমসাময়িক ব্যক্তিগণ|👥🕰️|persons living at the same time
+R No pain, no gain|নো পেইন, নো গেইন|কষ্ট বিনা কেষ্ট মেলে না|🏋️🏅;Strike the iron while it is hot|স্ট্রাইক দ্য আয়রন হোয়াইল ইট ইজ হট|ঝোপ বুঝে কোপ মারা|🔨🔥
+W Liaison|লিয়েজোঁ|সংযোগ|🔗|Liason;Miscellaneous|মিসেলেনিয়াস|বিবিধ|🧺|Miscelaneous
+=
+V Get at|গেট অ্যাট|নাগাল পাওয়া|📚🔒;Give up|গিভ আপ|ছেড়ে দেওয়া|🚭🏳️
+P Confident of|কনফিডেন্ট অভ|নিশ্চিত|😎🏁;Conscious of|কনশাস অভ|সচেতন|🪞🤔
+S Candid|ক্যানডিড|অকপট|🗣️💎|Frank|ফ্র্যাঙ্ক|Artful|আর্টফুল;Chaos|কেয়স|বিশৃঙ্খলা|🌪️🧦|Disorder|ডিসঅর্ডার|Order|অর্ডার
+I Face the music|ফেস দ্য মিউজিক|ফল ভোগ করা|🎺😬|to face the consequences;Fish out of water|ফিশ আউট অভ ওয়াটার|অস্বস্তিকর অবস্থা|🐟🏖️|one in a strange situation
+O Convalescent|কনভালেসেন্ট|আরোগ্যলাভরত|🛌🍲|one recovering health after illness;Cosmopolitan|কসমোপলিটান|বিশ্বনাগরিক|🌍🧳|one who regards the whole world as his country
+R Fortune favours the brave|ফরচুন ফেভারস দ্য ব্রেভ|ভাগ্য সাহসীদের সহায়|🍀🦁;Two heads are better than one|টু হেডস আর বেটার দ্যান ওয়ান|একের চেয়ে দুই ভালো|👤👤
+W Perseverance|পার্সিভিয়ারেন্স|অধ্যবসায়|🐜|Perseverence;Superintendent|সুপারিনটেনডেন্ট|তত্ত্বাবধায়ক|👮|Superintendant
+=
+V Get down|গেট ডাউন|নেমে যাওয়া|🚆⬇️;Get over|গেট ওভার|কাটিয়ে ওঠা|🧗🏆
+P Attend to|অ্যাটেন্ড টু|মনোযোগ দেওয়া|👂📘;Beware of|বিওয়্যার অভ|সতর্ক থাকা|⚠️🐕
+S Brittle|ব্রিটল|ভঙ্গুর|🍪💥|Fragile|ফ্র্যাজাইল|Strong|স্ট্রং;Brutal|ব্রুটাল|পাশবিক|👹🩸|Cruel|ক্রুয়েল|Kind|কাইন্ড
+I Bed of thorns|বেড অভ থর্নস|যন্ত্রণাদায়ক অবস্থা|🛏️🌵|a very uncomfortable situation;Chicken hearted|চিকেন হার্টেড|ভীরু|🐔💓|timid and weak
+O Creche|ক্রেশ|শিশু পরিচর্যা কেন্দ্র|👶🏠|nursery where children of working parents are cared for;Crematorium|ক্রিমেটোরিয়াম|শ্মশান|⚱️🔥|place where dead bodies are cremated
+R A tree is known by its fruit|আ ট্রি ইজ নোন বাই ইটস ফ্রুট|ফল দেখে বৃক্ষ চেনা যায়|🌳🥭;Beggars must not be choosers|বেগারস মাস্ট নট বি চুজারস|ভিক্ষার চাল কাঁড়া আর আকাঁড়া|🥣🍚
+W Aberration|অ্যাবারেশন|বিপথগমন|↪️|Abberation;Accessibility|অ্যাক্সেসিবিলিটি|সুগম্যতা|♿|Accesibility
+=
+V Give away|গিভ অ্যাওয়ে|বিতরণ করা|🏆👐;Give in|গিভ ইন|বশ্যতা স্বীকার করা|🏳️🙇
+P Blind of|ব্লাইন্ড অভ|চোখে অন্ধ|🦯👁️;Care for|কেয়ার ফর|গ্রাহ্য করা|🤷💰
+S Callous|ক্যালাস|নির্দয়|🗿🤷|Unsympathetic|আনসিমপ্যাথেটিক|Compassionate|কমপ্যাশনেট;Clandestine|ক্ল্যানডেস্টিন|গুপ্ত|🕵️🌃|Secret|সিক্রেট|Open|ওপেন
+I Cut a sorry figure|কাট আ সরি ফিগার|খারাপ ধারণা তৈরি করা|🤦🎤|to create a poor impression;Come off with flying colours|কাম অফ উইথ ফ্লাইং কালারস|বিপুল সাফল্য|🎌🏆|to be highly successful
+O Curator|কিউরেটর|তত্ত্বাবধায়ক|🏛️🔑|one who is in charge of a museum;Cynic|সিনিক|ছিদ্রান্বেষী|😒🔍|one who sneers at the beliefs of others
+R Between the devil and the deep blue sea|বিটুইন দ্য ডেভিল অ্যান্ড দ্য ডিপ ব্লু সি|জলে কুমির ডাঙায় বাঘ|🐊🐅;Do not live beyond your means|ডু নট লিভ বিয়ন্ড ইয়োর মিনস|আয়ের অতিরিক্ত ব্যয় কোরো না|👛🚫
+W Accomplishment|অ্যাকমপ্লিশমেন্ট|কৃতিত্ব|🏅|Acomplishment;Insurance|ইনশিওরেন্স|বীমা|☂️|Insurence|sur, তারপর ance
+=
+V Go through|গো থ্রু|পড়ে দেখা|📖👓;Go out|গো আউট|নিভে যাওয়া|💡🌑
+P Cautious of|কশাস অভ|সতর্ক|🧐💸;Commence on|কমেন্স অন|শুরু হওয়া|📅▶️
+S Coercion|কোয়ার্শন|জোরজবরদস্তি|👊📝|Compulsion|কমপালশন|Voluntary|ভলান্টারি;Commend|কমেন্ড|প্রশংসা করা|👏🌟|Extol|এক্সটোল|Censure|সেনশিওর
+I Cat and dog life|ক্যাট অ্যান্ড ডগ লাইফ|কলহপূর্ণ জীবন|🐈🐕|a life full of quarrels;Let the cat out of the bag|লেট দ্য ক্যাট আউট অভ দ্য ব্যাগ|গোপন কথা ফাঁস করা|👜🐈|to reveal a secret
+O Demagogue|ডেমাগগ|বাগ্মী নেতা|🎤👥|leader who sways followers by oratory;Dipsomania|ডিপসোম্যানিয়া|মদের নেশা|🍺🌀|addiction to excessive drinking
+R Don't judge a book by its cover|ডোন্ট জাজ আ বুক বাই ইটস কভার|রূপ দেখে গুণ বিচার কোরো না|📕🎭;Example is better than precept|এগজাম্পল ইজ বেটার দ্যান প্রিসেপ্ট|উপদেশের চেয়ে দৃষ্টান্ত ভালো|👣📖
+W Anniversary|অ্যানিভার্সারি|বার্ষিকী|🎂|Anniversery;Assessment|অ্যাসেসমেন্ট|মূল্যায়ন|📊|Assesment
+=
+V Hand over|হ্যান্ড ওভার|হস্তান্তর করা|🤲👮;Hang about|হ্যাং অ্যাবাউট|ঘুরে বেড়ানো|🚶🔁
+P Compare with|কমপেয়ার উইথ|তুলনা করা|⚖️👥;Contrast with|কনট্রাস্ট উইথ|বৈপরীত্য দেখানো|⚫⚪
+S Competent|কম্পিটেন্ট|দক্ষ|🛠️✅|Proficient|প্রফিশিয়েন্ট|Incompetent|ইনকম্পিটেন্ট;Compliant|কমপ্লায়েন্ট|অনুগত|🐕‍🦺🫡|Docile|ডসাইল|Disobedient|ডিসওবিডিয়েন্ট
+I In cold blood|ইন কোল্ড ব্লাড|ঠান্ডা মাথায়|🧊🩸|deliberately;Call it a day|কল ইট আ ডে|দিনের কাজ শেষ করা|🌇🧰|to stop a day's work
+O Dormitory|ডরমিটরি|সকলের শোবার ঘর|🛏️🛏️|sleeping rooms in a college or institution;Eavesdropper|ইভসড্রপার|আড়ি পাতা লোক|👂🚪|one who listens to private talk secretly
+R Grasp all, lose all|গ্র্যাস্প অল, লুজ অল|অতি লোভে তাঁতি নষ্ট|🤲💨;Like father, like son|লাইক ফাদার, লাইক সন|যেমন বাপ তেমন ব্যাটা|👨👦
+W Camouflage|ক্যামুফ্লাজ|ছদ্মবেশ|🦎|Camoflage;Courageous|কারেজিয়াস|সাহসী|🦁|Couragious
+=
+V Hold up|হোল্ড আপ|আটকে রাখা|🚆⏸️;Hold with|হোল্ড উইথ|সমর্থন করা|🤝👍
+P Compete with|কমপিট উইথ|প্রতিযোগিতা করা|🏃🏃;Conceal from|কনসিল ফ্রম|গোপন করা|🙊📦
+S Conceal|কনসিল|লুকানো|🙈📦|Hide|হাইড|Reveal|রিভিল;Considerate|কনসিডারেট|সুবিবেচক|🤲💭|Thoughtful|থটফুল|Thoughtless|থটলেস
+I Curry favour|কারি ফেভার|তোষামোদ করা|🍛🙇|to gain through flattery;Die in harness|ডাই ইন হারনেস|কর্মরত অবস্থায় মৃত্যু|🐴🛠️|to die while in service
+O Egoist|ইগোইস্ট|স্বার্থপর|🪞👑|a lover of oneself;Elegy|এলিজি|শোকগাথা|🕯️📜|a poem of lamentation for the dead
+R Misfortunes never come alone|মিসফরচুনস নেভার কাম অ্যালোন|বিপদ কখনো একা আসে না|⛈️⛈️;Out of sight, out of mind|আউট অভ সাইট, আউট অভ মাইন্ড|চোখের আড়াল হলেই মনের আড়াল|🙈💭
+W Discrepancy|ডিসক্রেপ্যান্সি|অমিল|🧮|Discrepency;Exhilarate|এগজিলারেট|উল্লসিত করা|🎢|Exhilerate
+=
+V Keep at|কিপ অ্যাট|লেগে থাকা|🐜📌;Keep off|কিপ অফ|দূরে থাকা|🔥✋
+P Confined in|কনফাইন্ড ইন|বন্দি থাকা|🔒🏚️;Congratulate on|কনগ্র্যাচুলেট অন|অভিনন্দন জানানো|🎉🤝
+S Contaminate|কনট্যামিনেট|দূষিত করা|☣️💧|Pollute|পলিউট|Purify|পিউরিফাই;Corroborate|করোবোরেট|সমর্থন করা|📑👍|Support|সাপোর্ট|Refute|রিফিউট
+I Fits and starts|ফিটস অ্যান্ড স্টার্টস|থেমে থেমে|🚗💨|irregularly;A fly in the ointment|আ ফ্লাই ইন দি অয়েন্টমেন্ট|সামান্য জিনিস যা সব নষ্ট করে|🪰🧴|a small thing that spoils everything
+O Emigrant|এমিগ্র্যান্ট|দেশত্যাগী|🧳✈️|one who leaves his country to settle in another;Entomology|এন্টোমোলজি|পতঙ্গবিদ্যা|🐞🔬|the study of insects
+R United we stand, divided we fall|ইউনাইটেড উই স্ট্যান্ড, ডিভাইডেড উই ফল|একতাই বল, বিভেদেই পতন|🧱🤝;While there is life, there is hope|হোয়াইল দেয়ার ইজ লাইফ, দেয়ার ইজ হোপ|যতক্ষণ শ্বাস ততক্ষণ আশ|🫁🌅
+W Manoeuvre|ম্যানুভার|কৌশল|♟️|Manouvre;Mischievous|মিসচিভাস|দুষ্টু|😈|Mischievious
+=
+V Keep on|কিপ অন|চালিয়ে যাওয়া|📢🔁;Keep up|কিপ আপ|বজায় রাখা|🏅⬆️
+P Consist of|কনসিস্ট অভ|গঠিত হওয়া|🧩👦;Contrary to|কন্ট্রারি টু|বিপরীত|↩️📏
+S Copious|কোপিয়াস|প্রচুর|🌧️🪣|Profuse|প্রোফিউস|Meagre|মিগার;Counterfeit|কাউন্টারফিট|জাল|💵❌|Fake|ফেক|Genuine|জেনুইন
+I Fool's paradise|ফুলস প্যারাডাইস|মূর্খের স্বর্গ|🤪🏝️|a false sense of happiness;Foul play|ফাউল প্লে|অসৎ উপায়|🃏🚫|cheating
+O Ephemeral|এফিমেরাল|ক্ষণস্থায়ী|🫧⏱️|lasting for a very short time;Epitaph|এপিটাফ|সমাধিলিপি|🪦✍️|words inscribed on a tomb
+R Actions speak louder than words|অ্যাকশনস স্পিক লাউডার দ্যান ওয়ার্ডস|কথার চেয়ে কাজের দাম বেশি|🔨🗣️;Do not count your chickens before they are hatched|ডু নট কাউন্ট ইয়োর চিকেনস বিফোর দে আর হ্যাচড|গাছে কাঁঠাল গোঁফে তেল|🥚🐣
+W Pseudonym|সিউডোনিম|ছদ্মনাম|🎭|Psuedonym;Sovereignty|সভরেন্টি|সার্বভৌমত্ব|👑|Soverignty
+=
+V Keep up with|কিপ আপ উইথ|তাল মিলিয়ে চলা|🏃🌍;Lay by|লে বাই|সঞ্চয় করা|🐷💰
+P Cope with|কোপ উইথ|সামাল দেওয়া|🏋️😮‍💨;Deaf to|ডেফ টু|শুনতে অনিচ্ছুক|🙉🙏
+S Dearth|ডার্থ|অভাব|🏜️🥣|Scarcity|স্কেয়ার্সিটি|Abundance|অ্যাবান্ডান্স;Debacle|ডিবাকল|বিপর্যয়|💥📉|Disaster|ডিজাস্টার|Victory|ভিক্টরি
+I French leave|ফ্রেঞ্চ লিভ|না বলে চলে যাওয়া|🚪🤫|to leave without permission;Gift of the gab|গিফট অভ দ্য গ্যাব|বাকপটুতা|🎤✨|ability to speak well
+O Euphemism|ইউফেমিজম|শ্রুতিমধুর প্রকাশ|🌸🗣️|use of mild words in place of harsh ones;Extempore|এক্সটেম্পোর|তাৎক্ষণিক বক্তৃতা|🎤⚡|speech made without preparation
+R A drowned man catches at a straw|আ ড্রাউন্ড ম্যান ক্যাচেস অ্যাট আ স্ট্র|ডুবন্ত মানুষ খড়কুটো ধরে|🌊🌾;A prophet is not honoured in his own country|আ প্রফেট ইজ নট অনার্ড ইন হিজ ওন কান্ট্রি|গেঁয়ো যোগী ভিখ পায় না|🧘🏘️
+W Attendant|অ্যাটেনড্যান্ট|পরিচারক|🛎️|Attendent|শেষে ant;Commandant|কম্যান্ড্যান্ট|সেনাধ্যক্ষ|🎖️|Comandant|দুটো m, শেষে ant
+=
+V Lay out|লে আউট|খরচ করা|💸🏢;Look after|লুক আফটার|দেখাশোনা করা|👩‍👧👀
+P Depend on|ডিপেন্ড অন|নির্ভর করা|🧗🪢;Deprived of|ডিপ্রাইভড অভ|বঞ্চিত|🚫🏠
+S Decry|ডিক্রাই|নিন্দা করা|👎📢|Disparage|ডিসপ্যারেজ|Extol|এক্সটোল;Deter|ডিটার|বাধা দেওয়া|✋🚧|Prevent|প্রিভেন্ট|Assist|অ্যাসিস্ট
+I A green horn|আ গ্রিন হর্ন|অনভিজ্ঞ লোক|🐣🌱|an inexperienced person;Green eyed monster|গ্রিন আইড মনস্টার|ঈর্ষা|👁️🟢|the feeling of jealousy
+O Fable|ফেবল|নীতিকথা|🦊🍇|story of animals with a moral;Fastidious|ফ্যাস্টিডিয়াস|খুঁতখুঁতে|🧐🍽️|one who is hard to please
+R Do or die|ডু অর ডাই|করব অথবা মরব|⚔️🔥;Fools rush in where angels fear to tread|ফুলস রাশ ইন হোয়্যার এঞ্জেলস ফিয়ার টু ট্রেড|হাতি ঘোড়া গেল তল, মশা বলে কত জল|🦟🌊
+W Gracious|গ্রেশাস|সদয়|😊|Gratious|grace থেকে cious;Ferocious|ফেরোশাস|হিংস্র|🐅|Ferocius|শেষে cious
+=
+V Look down upon|লুক ডাউন আপন|ঘৃণা করা|😤👇;Look for|লুক ফর|খোঁজ করা|🔦💼
+P Desire for|ডিজায়ার ফর|ইচ্ছা|🌟🙏;Devoted to|ডিভোটেড টু|নিবেদিত|📚❤️
+S Detrimental|ডেট্রিমেন্টাল|ক্ষতিকর|🚬🫁|Harmful|হার্মফুল|Beneficial|বেনিফিশিয়াল;Diligent|ডিলিজেন্ট|পরিশ্রমী|🐝📚|Industrious|ইন্ডাস্ট্রিয়াস|Indolent|ইনডোলেন্ট
+I Hale and hearty|হেল অ্যান্ড হার্টি|সুস্থ সবল|💪😄|strong and healthy;Hobson's choice|হবসনস চয়েস|বিকল্পহীন অবস্থা|☝️🤷|no real choice at all
+O Fatalist|ফেটালিস্ট|অদৃষ্টবাদী|🔮🙏|one who believes in fate;Fratricide|ফ্র্যাট্রিসাইড|ভ্রাতৃহত্যা|👬⚖️|murder of one's brother
+R Good wine needs no bush|গুড ওয়াইন নিডস নো বুশ|ভালো জিনিসের বিজ্ঞাপন লাগে না|🍇⭐;It takes two to make a quarrel|ইট টেকস টু টু মেক আ কোয়ারেল|এক হাতে তালি বাজে না|👏🤜
+W Column|কলাম|স্তম্ভ|🏛️|Colum|শেষে চুপচাপ n;Foreign|ফরেন|বিদেশি|🌍|Foriegn
+=
+V Look into|লুক ইনটু|তদন্ত করা|👮🔍;Make after|মেক আফটার|পিছনে ছোটা|🚓🏃
+P Die of|ডাই অভ|রোগে মারা যাওয়া|🦠🕯️;Dispense with|ডিসপেন্স উইথ|বাদ দেওয়া|👋🧾
+S Diminish|ডিমিনিশ|কমে যাওয়া|📉🕯️|Reduce|রিডিউস|Enlarge|এনলার্জ;Disparity|ডিস্প্যারিটি|অসাম্য|⚖️↕️|Inequality|ইনইকুয়ালিটি|Harmony|হারমনি
+I Hue and cry|হিউ অ্যান্ড ক্রাই|শোরগোল|📣😱|a loud public noise;Hush money|হাশ মানি|ঘুষ|🤫💵|money paid as a bribe for silence
+O Fugitive|ফিউজিটিভ|পলাতক|🏃🚓|one who runs away from justice;Genocide|জেনোসাইড|গণহত্যা|🌍🕯️|murder of a race
+R Many a little makes a mickle|মেনি আ লিটল মেকস আ মিকল|বিন্দু বিন্দু জলে সিন্ধু|💧🌊;Out of the frying pan into the fire|আউট অভ দ্য ফ্রাইং প্যান ইনটু দ্য ফায়ার|কড়াই থেকে উনুনে পড়া|🍳🔥
+W Condemn|কনডেম|নিন্দা করা|👎|Condem|শেষে mn;Cassette|ক্যাসেট|ক্যাসেট|📼|Casette|ss আর tt
+=
+V Make out|মেক আউট|বুঝতে পারা|👂💡;Make up|মেক আপ|মনস্থির করা|🧠✅
+P Emerge from|ইমার্জ ফ্রম|বেরিয়ে আসা|💨🏠;Endowed with|এনডাউড উইথ|ভূষিত|🎁✨
+S Divulge|ডিভাল্জ|ফাঁস করা|🤫📢|Disclose|ডিসক্লোজ|Conceal|কনসিল;Dormant|ডরম্যান্ট|সুপ্ত|🌋😴|Inactive|ইনঅ্যাকটিভ|Active|অ্যাকটিভ
+I In a nutshell|ইন আ নাটশেল|সংক্ষেপে|🌰📝|in brief;Ins and outs|ইনস অ্যান্ড আউটস|খুঁটিনাটি|🔎📋|full details
+O Granary|গ্র্যানারি|শস্যাগার|🌾🏚️|place for storing grain;Gregarious|গ্রিগেরিয়াস|দলবদ্ধ|🐑🐑|animals which live in flocks
+R Something is better than nothing|সামথিং ইজ বেটার দ্যান নাথিং|নাই মামার চেয়ে কানা মামা ভালো|👨‍🦯👍;Waste not, want not|ওয়েস্ট নট, ওয়ান্ট নট|অপচয় কোরো না, অভাব হবে না|♻️💰
+W Etiquette|এটিকেট|আদবকায়দা|🎩|Etiquete|শেষে quette;Hurricane|হারিকেন|প্রবল ঘূর্ণিঝড়|🌀|Huricane|দুটো r
+=
+V Pass away|পাস অ্যাওয়ে|মারা যাওয়া|🕊️🕯️;Pull down|পুল ডাউন|ভেঙে ফেলা|🏚️🚜
+P Entitled to|এনটাইটেল্ড টু|অধিকারী|🏅📜;Envious of|এনভিয়াস অভ|ঈর্ষান্বিত|😒💎
+S Eccentric|এক্সেন্ট্রিক|খেয়ালি|🎩🤪|Peculiar|পিকিউলিয়ার|Ordinary|অর্ডিনারি;Elated|ইলেটেড|উচ্ছ্বসিত|🥳🎈|Overjoyed|ওভারজয়েড|Dejected|ডিজেক্টেড
+I Kith and kin|কিথ অ্যান্ড কিন|আত্মীয়স্বজন|👨‍👩‍👧‍👦|relatives by blood;Kick the bucket|কিক দ্য বাকেট|মারা যাওয়া|🪣🦵|to die
+O Hangar|হ্যাঙ্গার|বিমান রাখার জায়গা|✈️🏢|place for housing aeroplanes;Honorary|অনারারি|অবৈতনিক|🎖️🆓|post held without any salary
+R Silence is golden|সাইলেন্স ইজ গোল্ডেন|মৌনতা হিরণ্ময়|🤐🥇;Laughter is the best medicine|লাফটার ইজ দ্য বেস্ট মেডিসিন|হাসিখুশি থাকা সেরা ওষুধ|😂💊
+W Scenery|সিনারি|দৃশ্য|🏞️|Senery|scene + ry;Disastrous|ডিজাস্ট্রাস|বিপর্যয়কর|💥|Disasterous|disaster-এর e বাদ
+=
+V Put down|পুট ডাউন|দমন করা|👑✊;Put off|পুট অফ|স্থগিত রাখা|📅⏭️
+P Excel in|এক্সেল ইন|উৎকর্ষ দেখানো|🎻🥇;Fond of|ফন্ড অভ|প্রিয়|🍬😋
+S Extravagant|এক্সট্রাভ্যাগ্যান্ট|অপব্যয়ী|💸🛍️|Prodigal|প্রডিগ্যাল|Frugal|ফ্রুগাল;Facilitate|ফ্যাসিলিটেট|সহজ করা|🛤️👍|Expedite|এক্সপিডাইট|Hinder|হিন্ডার
+I Leave no stone unturned|লিভ নো স্টোন আনটার্নড|সবরকম চেষ্টা করা|🪨🔄|to make every possible effort;Lion's share|লায়নস শেয়ার|সিংহভাগ|🦁🍖|the major part
+O Iconoclast|আইকনোক্লাস্ট|প্রথাভঙ্গকারী|🔨🗿|one who breaks images and traditions;Illegible|ইলেজিবল|অস্পষ্ট লেখা|✍️❓|incapable of being read
+R The early bird catches the worm|দি আর্লি বার্ড ক্যাচেস দ্য ওয়ার্ম|যে আগে ওঠে সে সুযোগ পায়|🐦🪱;An idle brain is the devil's workshop|অ্যান আইডল ব্রেন ইজ দ্য ডেভিলস ওয়ার্কশপ|অলস মস্তিষ্ক শয়তানের কারখানা|🛋️😈
+W Discern|ডিসার্ন|উপলব্ধি করা|👀|Disern|s-এর পরে c;Dissertation|ডিসার্টেশন|গবেষণা নিবন্ধ|📑|Disertation|দুটো s
+=
+V Put on|পুট অন|পরিধান করা|🧥🪞;Put out|পুট আউট|নেভানো|💨🪔
+P Correspond with|করেসপন্ড উইথ|পত্রালাপ করা|✉️🔁;Deter from|ডিটার ফ্রম|বাধা দেওয়া|✋🚧
+S Dejected|ডিজেক্টেড|হতাশ|😞🌧️|Despondent|ডেসপন্ডেন্ট|Elated|ইলেটেড;Denounce|ডিনাউন্স|দোষারোপ করা|👉📢|Vilify|ভিলিফাই|Commend|কমেন্ড
+I A gala day|আ গালা ডে|আনন্দের দিন|🎉📅|a day of festivity;Good books|গুড বুকস|সুনজর|📗😊|favourable attention
+O Flora and fauna|ফ্লোরা অ্যান্ড ফনা|উদ্ভিদ ও প্রাণীকুল|🌿🐅|the plants and animals of a region;Filicide|ফিলিসাইড|সন্তান হত্যা|👨‍👧⚖️|murder of one's own children
+R Adversity tests a friend|অ্যাডভার্সিটি টেস্টস আ ফ্রেন্ড|বিপদে বন্ধুর পরিচয়|🌩️🤝;Absence makes the heart grow fonder|অ্যাবসেন্স মেকস দ্য হার্ট গ্রো ফন্ডার|বিরহে প্রেম বাড়ে|💌⏳
+W Dissolute|ডিসোলিউট|চরিত্রহীন|🍷|Disolute|দুটো s, একটা l;Effectively|এফেক্টিভলি|কার্যকরভাবে|✅|Efectively|দুটো f
+=
+V Put up with|পুট আপ উইথ|সহ্য করা|😤🧘;Run after|রান আফটার|পিছু ধাওয়া করা|🏃💨
+P Derive from|ডিরাইভ ফ্রম|পাওয়া|🌾💵;Devoid of|ডিভয়েড অভ|বর্জিত|🕳️🧠
+S Deprecate|ডেপ্রিকেট|অনুমোদন না করা|🙅📄|Disapprove|ডিসঅ্যাপ্রুভ|Endorse|এনডোর্স;Despise|ডিসপাইজ|ঘৃণা করা|🤮👎|Loathe|লোদ|Admire|অ্যাডমায়ার
+I A piece of one's mind|আ পিস অভ ওয়ানস মাইন্ড|বকুনি|😠🗯️|a strong rebuke;Golden handshake|গোল্ডেন হ্যান্ডশেক|অবসরকালীন বড় অর্থ|🤝💰|a large sum given at retirement
+O Foeticide|ফিটিসাইড|ভ্রূণ হত্যা|🤰⚖️|murder of a foetus;Fragile|ফ্র্যাজাইল|ভঙ্গুর|🥚📦|that which can be easily broken
+R Cowards die many times before their deaths|কাওয়ার্ডস ডাই মেনি টাইমস বিফোর দেয়ার ডেথস|ভীরু মরার আগেই বারবার মরে|😨🔁;Cleanliness is next to godliness|ক্লিনলিনেস ইজ নেক্সট টু গডলিনেস|শুচিতা ধার্মিকতার লক্ষণ|🧼🙏
+W Commitment|কমিটমেন্ট|প্রতিশ্রুতি|🤝|Committment;Encyclopaedia|এনসাইক্লোপিডিয়া|জ্ঞানকোষ|📚|Encyclopeadia
+=
+V Run over|রান ওভার|গাড়ি চাপা দেওয়া|🚗⚠️;See through|সি থ্রু|চালাকি বুঝে ফেলা|🔍🎭
+P Differ with|ডিফার উইথ|ভিন্নমত হওয়া|🙅🗣️;Dispose of|ডিসপোজ অভ|বিক্রয় করা|🏠💰
+S Desultory|ডেসালটরি|এলোমেলো|🎲🌀|Disordered|ডিসঅর্ডার্ড|Organized|অর্গানাইজড;Discontented|ডিসকনটেন্টেড|অসন্তুষ্ট|😒🍽️|Dissatisfied|ডিসস্যাটিসফায়েড|Satisfied|স্যাটিসফায়েড
+I Hard and fast|হার্ড অ্যান্ড ফাস্ট|বাঁধাধরা|📏🔒|rigid and fixed;Harp on the same string|হার্প অন দ্য সেম স্ট্রিং|একই কথা বারবার বলা|🎵🔁|to dwell on the same subject
+O Gallery|গ্যালারি|চিত্রশালা|🖼️🏛️|room where pictures are displayed;Garrulous|গ্যারুলাস|বাচাল|🗣️🔁|one who is fond of talking
+R Beauty is skin deep|বিউটি ইজ স্কিন ডিপ|রূপ ক্ষণস্থায়ী, গুণ চিরস্থায়ী|🌹⏳;Patience is bitter, but its fruit is sweet|পেশেন্স ইজ বিটার, বাট ইটস ফ্রুট ইজ সুইট|সবুরে মেওয়া ফলে|⏳🍎
+W Entrepreneur|অন্ত্রপ্রনর|উদ্যোক্তা|💼|Entreprenuer;Facsimile|ফ্যাকসিমিলি|অনুলিপি|📠|Facsimilie
+=
+V Send for|সেন্ড ফর|ডেকে পাঠানো|📨🩺;Set in|সেট ইন|জাঁকিয়ে শুরু হওয়া|🌧️⛈️
+P Divide into|ডিভাইড ইনটু|ভাগ করা|🍎🔪;Enamoured of|এনামার্ড অভ|মুগ্ধ|😍💘
+S Discord|ডিসকর্ড|অমিল|🎻💥|Cacophony|ক্যাকোফোনি|Accord|অ্যাকর্ড;Disinterested|ডিসইন্টারেস্টেড|নিরপেক্ষ|⚖️😐|Impartial|ইমপার্শিয়াল|Biased|বায়াসড
+I In hot water|ইন হট ওয়াটার|বিপদে পড়া|♨️😰|in trouble;In high spirits|ইন হাই স্পিরিটস|উৎফুল্ল|😄🎈|very happy
+O Genetics|জেনেটিক্স|বংশগতিবিদ্যা|🧬🔬|the study of heredity;Geology|জিওলজি|ভূতত্ত্ব|🪨🌍|the science of the physical history of the earth
+R Wisdom is better than strength|উইজডম ইজ বেটার দ্যান স্ট্রেংথ|শক্তির চেয়ে বুদ্ধির জোর বেশি|🦊🐘;Too much courtesy, too much craft|টু মাচ কার্টসি, টু মাচ ক্রাফট|অতি ভক্তি চোরের লক্ষণ|🙇🦹
+W Fluorescent|ফ্লুরোসেন্ট|প্রতিপ্রভ|💡|Flourescent;Haemorrhage|হেমারেজ|রক্তক্ষরণ|🩸|Haemorrage
+=
+V Sit for|সিট ফর|পরীক্ষায় বসা|🪑📝;Stand by|স্ট্যান্ড বাই|পাশে দাঁড়ানো|🧍🤝
+P Encroach on|এনক্রোচ অন|অনধিকার প্রবেশ করা|🚷🏡;Engaged with|এনগেজড উইথ|ব্যস্ত|💬🕰️
+S Dissent|ডিসেন্ট|অসম্মতি|✋🗳️|Disagree|ডিসঅ্যাগ্রি|Concur|কনকার;Docile|ডসাইল|বাধ্য|🐑🙇|Obedient|ওবিডিয়েন্ট|Disobedient|ডিসওবিডিয়েন্ট
+I Hear it on the grapevine|হিয়ার ইট অন দ্য গ্রেপভাইন|কানাঘুষো শোনা|🍇👂|to hear as a rumour;Heart and soul|হার্ট অ্যান্ড সোল|প্রাণপণে|❤️🔥|with full energy
+O Gerontocracy|জেরন্টোক্রেসি|বৃদ্ধতন্ত্র|👴🏛️|government by old men;Glutton|গ্লাটন|পেটুক|🍗🤰|one who eats too much
+R A sound mind in a sound body|আ সাউন্ড মাইন্ড ইন আ সাউন্ড বডি|সুস্থ দেহে সুস্থ মন|🧘💪;Truth will out|ট্রুথ উইল আউট|সত্য চাপা থাকে না|☀️📜
+W Efficient|এফিশিয়েন্ট|দক্ষ|⚙️|Efficent|cient;Irrelevant|ইরেলেভ্যান্ট|অপ্রাসঙ্গিক|🌀|Irrevelant
+=
+V Stand for|স্ট্যান্ড ফর|প্রতীক হওয়া|⚖️🚩;Take after|টেক আফটার|সদৃশ হওয়া|👩‍👧🪞
+P Enquire of|এনকোয়ার অভ|কাউকে জিজ্ঞাসা করা|❓🧑;Entrust with|এনট্রাস্ট উইথ|দায়িত্ব দেওয়া|🔑🤲
+S Equivocal|ইকুইভোকাল|দুমুখো|🐍🔀|Vague|ভেগ|Precise|প্রিসাইস;Feasible|ফিজিবল|সম্ভবপর|🛠️👍|Practicable|প্র্যাকটিকেবল|Impractical|ইমপ্র্যাকটিক্যাল
+I In full swing|ইন ফুল সুইং|পুরোদমে|🎢⚙️|in full activity;In the blues|ইন দ্য ব্লুজ|বিষণ্ন|🔵😔|in a state of depression
+O Gourmand|গুরমান্ড|ভোজনবিলাসী|🍲😋|a lover of good food;Grove|গ্রোভ|উপবন|🌳🌳|a small group of trees
+R When in Rome, do as the Romans do|হোয়েন ইন রোম, ডু অ্যাজ দ্য রোমানস ডু|যেমন দেশ তেমন বেশ|🏛️👘;The pen is mightier than the sword|দ্য পেন ইজ মাইটিয়ার দ্যান দ্য সোর্ড|তরবারির চেয়ে লেখনীর শক্তি বেশি|🖊️⚔️
+W Psychology|সাইকোলজি|মনোবিদ্যা|🧠|Psycology;Renaissance|রেনেসাঁ|নবজাগরণ|🌅|Renaisance
+=
+V Turn down|টার্ন ডাউন|প্রত্যাখ্যান করা|👎📄;Turn up|টার্ন আপ|উপস্থিত হওয়া|🚶🚪
+P Faith in|ফেইথ ইন|বিশ্বাস|🙏💛;Faithful to|ফেইথফুল টু|বিশ্বস্ত|🐕❤️
+S Fertile|ফার্টাইল|উর্বর|🌱🌾|Productive|প্রোডাকটিভ|Barren|ব্যারেন;Flamboyant|ফ্ল্যামবয়্যান্ট|আড়ম্বরপূর্ণ|🦚✨|Showy|শোই|Simple|সিম্পল
+I In the pink|ইন দ্য পিংক|চমৎকার অবস্থায়|🌸💪|in excellent health;An itching palm|অ্যান ইচিং পাম|অর্থলোভ|✋💸|greed for money
+O Gymnasium|জিমনেশিয়াম|ব্যায়ামাগার|🏋️🏢|place where athletic exercises are performed;Hamlet|হ্যামলেট|ছোট গ্রাম|🏡🌾|a small group of houses in a village
+R What cannot be cured must be endured|হোয়াট ক্যাননট বি কিওরড মাস্ট বি এনডিওরড|কপালের লিখন না যায় খণ্ডন|🤷📜;To add fuel to the fire|টু অ্যাড ফুয়েল টু দ্য ফায়ার|আগুনে ঘি ঢালা|🔥🛢️
+W Sergeant|সার্জেন্ট|সার্জেন্ট|👮|Sergent;Veterinary|ভেটেরিনারি|পশুচিকিৎসা সংক্রান্ত|🐄|Vetinary
+=
+V Look over|লুক ওভার|পরীক্ষা করা|👀📄;Make away with|মেক অ্যাওয়ে উইথ|অপচয় করা|💸🗑️
+P Glad at|গ্ল্যাড অ্যাট|আনন্দিত|😄🏅;Grieve at|গ্রিভ অ্যাট|শোক করা|😢🕯️
+S Gallant|গ্যালান্ট|সাহসী|🦸⚔️|Brave|ব্রেভ|Coward|কাওয়ার্ড;Gullible|গালিবল|সহজে ঠকে এমন|🐟🪝|Credulous|ক্রেডুলাস|Suspicious|সাসপিশাস
+I Judas kiss|জুডাস কিস|কপট ভালোবাসা|😘🗡️|false love;A jaundiced eye|আ জন্ডিসড আই|পক্ষপাতদুষ্ট দৃষ্টি|👁️🟡|a prejudiced attitude
+O Henpecked|হেনপেকড|স্ত্রৈণ|🐔😓|a husband ruled by his wife;Heretic|হেরেটিক|ধর্মবিরোধী|🛐❌|one who acts against religion
+R Black will take no other hue|ব্ল্যাক উইল টেক নো আদার হিউ|কয়লা ধুলে ময়লা যায় না|⚫🧼;Self-preservation is the first law of nature|সেলফ প্রিজারভেশন ইজ দ্য ফার্স্ট ল অভ নেচার|আত্মরক্ষাই প্রথম নিয়ম|🐢🛡️
+W Eligible|এলিজিবল|যোগ্য|🎫|Eligable|শেষে ible;Acquire|অ্যাকোয়ার|অর্জন করা|🛒|Aquire
+=
+V Make of|মেক অভ|তৈরি হওয়া|💍🥇;Pass by|পাস বাই|পাশ দিয়ে যাওয়া|🚶🏠
+P Grateful to|গ্রেটফুল টু|কৃতজ্ঞ|🙏🎁;Harmful to|হার্মফুল টু|ক্ষতিকর|🚬🫁
+S Haughty|হটি|উদ্ধত|😤👃|Arrogant|অ্যারোগ্যান্ট|Humble|হাম্বল;Heterogeneous|হেটেরোজিনিয়াস|মিশ্র|🥗🔀|Motley|মটলি|Uniform|ইউনিফর্ম
+I Keep body and soul together|কিপ বডি অ্যান্ড সোল টুগেদার|কোনোমতে বেঁচে থাকা|🍞🫀|to somehow stay alive;Keep the wolf from the door|কিপ দ্য উলফ ফ্রম দ্য ডোর|অনাহার ঠেকানো|🐺🚪|to avoid starvation
+O Highbrow|হাইব্রাও|উন্নাসিক পণ্ডিত|🤓👆|one who feels superior in culture and intellect;Homicide|হোমিসাইড|নরহত্যা|🔎⚖️|murder of a human being
+R To add insult to injury|টু অ্যাড ইনসাল্ট টু ইনজুরি|কাটা ঘায়ে নুনের ছিটে|🩹🧂;To rob Peter to pay Paul|টু রব পিটার টু পে পল|এক মাথা কেটে অন্য মাথায় দেওয়া|👛🔄
+W Erroneous|ইরোনিয়াস|ভ্রান্ত|❌|Eroneous|দুটো r;Exceed|এক্সিড|ছাড়িয়ে যাওয়া|📈|Excede|শেষে ceed
+=
+V Pass through|পাস থ্রু|মধ্য দিয়ে যাওয়া|🕳️🚶;Put by|পুট বাই|সঞ্চয় করা|🐷🪙
+P Hanker after|হ্যাঙ্কার আফটার|লালায়িত হওয়া|🤤💰;Ignorant of|ইগনোরেন্ট অভ|অজ্ঞ|🤷📜
+S Hindrance|হিনড্রান্স|বাধা|🚧🛑|Obstacle|অবস্ট্যাকল|Support|সাপোর্ট;Hostile|হস্টাইল|শত্রুভাবাপন্ন|🐅😾|Spiteful|স্পাইটফুল|Friendly|ফ্রেন্ডলি
+I Keep one's fingers crossed|কিপ ওয়ানস ফিঙ্গারস ক্রসড|আশায় অপেক্ষা করা|🤞⏳|to wait hopefully;Lose ground|লুজ গ্রাউন্ড|পিছিয়ে পড়া|📉🦶|to fail to keep one's position
+O Horticulture|হর্টিকালচার|উদ্যান পালন|🌷🥕|the cultivation of flowers, fruits and vegetables;Hydrophobia|হাইড্রোফোবিয়া|জলাতঙ্ক|💧😱|fear of water
+R Using a thorn to remove a thorn|ইউজিং আ থর্ন টু রিমুভ আ থর্ন|কাঁটা দিয়ে কাঁটা তোলা|🌵🌵;Better be alone than in bad company|বেটার বি অ্যালোন দ্যান ইন ব্যাড কোম্পানি|কুসঙ্গের চেয়ে একা ভালো|🧍✅
+W Excitement|এক্সাইটমেন্ট|উত্তেজনা|🎉|Exitement|x-এর পরে c;Existence|এগজিস্টেন্স|অস্তিত্ব|🌱|Existance|শেষে ence
+=
+V Run away with|রান অ্যাওয়ে উইথ|চুরি করে পালানো|🦹💨;Set out|সেট আউট|যাত্রা শুরু করা|🎒🌄
+P Impart to|ইমপার্ট টু|প্রদান করা|👨‍🏫💡;Indifferent to|ইনডিফারেন্ট টু|উদাসীন|😐🤷
+S Humane|হিউমেন|মানবিক|🤲🐕|Sympathetic|সিমপ্যাথেটিক|Inhuman|ইনহিউম্যান;Hygienic|হাইজিনিক|স্বাস্থ্যকর|🧼✨|Sanitary|স্যানিটারি|Harmful|হার্মফুল
+I A leap in the dark|আ লিপ ইন দ্য ডার্ক|অজানা ঝুঁকি|🌑🤸|a risk taken knowingly;Live from hand to mouth|লিভ ফ্রম হ্যান্ড টু মাউথ|দিন আনা দিন খাওয়া|✋👄|to have barely enough to live on
+O Immigrant|ইমিগ্র্যান্ট|অভিবাসী|🛬🏠|one who comes to a foreign country to settle;Impostor|ইমপস্টর|ভণ্ড|🥸🎭|one who pretends to be somebody else
+R Interest is sweeter than principal|ইন্টারেস্ট ইজ সুইটার দ্যান প্রিন্সিপাল|আসলের চেয়ে সুদ মিষ্টি|👵👶;The thief hears a noise in every bush|দ্য থিফ হিয়ারস আ নয়েজ ইন এভরি বুশ|চোরের মন পুলিশ পুলিশ|🦹🌿
+W Occasion|অকেশন|উপলক্ষ|🎊|Occassion;Exuberance|এগজুবারেন্স|উচ্ছ্বাস|🥳|Exhuberance|শেষে ance
+=
+V Stand against|স্ট্যান্ড অ্যাগেইনস্ট|বিরোধিতা করা|✊🚫;Stand to|স্ট্যান্ড টু|লেগে থাকা|🤞📌
+P Indulge in|ইনডালজ ইন|আসক্ত হওয়া|🎰🍬;Insist on|ইনসিস্ট অন|জেদ করা|😤☝️
+S Illicit|ইলিসিট|অবৈধ|🚫📦|Unlawful|আনলফুল|Legal|লিগ্যাল;Immense|ইমেন্স|বিশাল|🐘🏔️|Vast|ভাস্ট|Tiny|টাইনি
+I All Greek|অল গ্রিক|দুর্বোধ্য|🏛️❓|impossible to understand;The last nail in the coffin|দ্য লাস্ট নেইল ইন দ্য কফিন|পতনের শেষ কারণ|🔨⚰️|the final cause of destruction
+O Impregnable|ইমপ্রেগনেবল|দুর্ভেদ্য|🏰🛡️|that which cannot be entered by force;Inaccessible|ইনঅ্যাক্সেসিবল|দুর্গম|⛰️🚷|that which cannot be easily approached
+R To cherish a viper in one's bosom|টু চেরিশ আ ভাইপার ইন ওয়ানস বুজম|দুধ কলা দিয়ে কালসাপ পোষা|🐍🥛;Good mind, good find|গুড মাইন্ড, গুড ফাইন্ড|আপ ভালো তো জগৎ ভালো|😇🌍
+W Fallacy|ফ্যালাসি|ভ্রান্ত ধারণা|🌀|Falacy|দুটো l, শেষে acy;Feasibility|ফিজিবিলিটি|সম্ভাব্যতা|🛠️|Feasability|feas + ibility
+=
+V Take over|টেক ওভার|দায়িত্ব নেওয়া|🔑🪑;Tell upon|টেল আপন|ক্ষতি করা|🍔🤒
+P Invite to|ইনভাইট টু|নিমন্ত্রণ করা|💌🍽️;Jealous of|জেলাস অভ|ঈর্ষাপরায়ণ|😒👀
+S Impeccable|ইমপেকেবল|নিখুঁত|💎✨|Flawless|ফ্ললেস|Defective|ডিফেক্টিভ;Imperishable|ইমপেরিশেবল|অবিনশ্বর|🗿♾️|Durable|ডিউরেবল|Perishable|পেরিশেবল
+I A bull in a china shop|আ বুল ইন আ চায়না শপ|বেপরোয়া লোক|🐂🏺|a very careless person;Blow one's own trumpet|ব্লো ওয়ানস ওন ট্রাম্পেট|আত্মপ্রশংসা করা|🎺🙋|to praise oneself
+O Inaudible|ইনঅডিবল|শোনা যায় না এমন|🔇👂|a sound that cannot be heard;Incorrigible|ইনকরিজিবল|অসংশোধনীয়|🔁🙄|incapable of being corrected
+R Too much cunning overreaches itself|টু মাচ কানিং ওভাররিচেস ইটসেলফ|অতি চালাকের গলায় দড়ি|🦊🪢;To kill two birds with one stone|টু কিল টু বার্ডস উইথ ওয়ান স্টোন|এক ঢিলে দুই পাখি|🪨🐦
+W Forfeit|ফরফিট|বাজেয়াপ্ত হওয়া|🚫|Forfiet|শেষে feit;Gaiety|গেইটি|আনন্দ|🎊|Gayety|a-র পরে i, e
+=
+V Turn out|টার্ন আউট|বিতাড়িত করা|🚪👢;Work at|ওয়ার্ক অ্যাট|কাজে নিযুক্ত থাকা|🛠️🧑‍🔧
+P Junior to|জুনিয়র টু|নিম্নপদস্থ|🧑‍💼⬇️;Key to|কি টু|সমাধানের উপায়|🔑🚪
+S Impertinent|ইমপার্টিনেন্ট|বেয়াদব|😜🙄|Impudent|ইমপুডেন্ট|Polite|পোলাইট;Imprudent|ইমপ্রুডেন্ট|অবিবেচক|🙈🕳️|Unwise|আনওয়াইজ|Judicious|জুডিশাস
+I A blue eyed boy|আ ব্লু আইড বয়|প্রিয়পাত্র|👦💙|a favourite person;Born with a silver spoon|বর্ন উইথ আ সিলভার স্পুন|ধনী ঘরে জন্ম|👶🥄|born in a rich family
+O Indefatigable|ইনডিফ্যাটিগেবল|অক্লান্ত|🐜🔋|one who does not tire easily;Indelible|ইনডেলিবল|অমোচনীয়|🖊️♾️|a mark that cannot be erased
+R Many men, many minds|মেনি মেন, মেনি মাইন্ডস|নানা মুনির নানা মত|👥💭;Money is the root of all evil|মানি ইজ দ্য রুট অভ অল ইভিল|টাকাই সব অনর্থের মূল|💰🌱
+W Generosity|জেনারোসিটি|উদারতা|🎁|Generousity|generous-এর u বাদ;Hysteria|হিস্টিরিয়া|মূর্ছারোগ|😵|Histeria|শুরুতে hy
+=
+P Glance at|গ্ল্যান্স অ্যাট|চোখ বোলানো|👀⚡;Good at|গুড অ্যাট|দক্ষ|🧪🏅
+S Fragile|ফ্র্যাজাইল|ভঙ্গুর|🍷💥|Frangible|ফ্র্যাঞ্জিবল|Durable|ডিউরেবল;Garrulous|গ্যারুলাস|বাচাল|🦜🗣️|Talkative|টকেটিভ|Reticent|রেটিসেন্ট
+I Baker's dozen|বেকার্স ডজন|তেরোটি|🥖1️⃣3️⃣|thirteen;Burn the candle at both ends|বার্ন দ্য ক্যান্ডল অ্যাট বোথ এন্ডস|অপচয় করা|🕯️🔥|to waste lavishly
+O Inedible|ইনএডিবল|অখাদ্য|🪨🍽️|that which is not fit to eat;Inevitable|ইনএভিটেবল|অবশ্যম্ভাবী|🌅🔁|that which cannot be avoided
+R Where there is smoke, there is fire|হোয়্যার দেয়ার ইজ স্মোক, দেয়ার ইজ ফায়ার|যেখানে ধোঁয়া সেখানে আগুন|💨🔥;You cannot have your cake and eat it too|ইউ ক্যাননট হ্যাভ ইয়োর কেক অ্যান্ড ইট ইট টু|একসঙ্গে দুই সুবিধা মেলে না|🍰🚫
+W Aborigine|অ্যাবরিজিনি|আদিবাসী|🏹|Aborigene;Accede|অ্যাকসিড|সম্মত হওয়া|🤝|Acceed
+=
+P Hope for|হোপ ফর|আশা করা|🌅🙏;Jeer at|জিয়ার অ্যাট|বিদ্রূপ করা|😝👉
+S Hackneyed|হ্যাকনিড|বহু ব্যবহারে জীর্ণ|🥱📼|Banal|বানাল|Novel|নভেল;Harmony|হারমনি|মিল|🎼🤝|Accord|অ্যাকর্ড|Discord|ডিসকর্ড
+I A close fisted person|আ ক্লোজ ফিস্টেড পার্সন|কৃপণ|✊💰|a miser;Crying need|ক্রাইং নিড|জরুরি প্রয়োজন|😭🚰|an urgent requirement
+O Infallible|ইনফ্যালিবল|অভ্রান্ত|🎯💯|one who is free from all mistakes;Invigilator|ইনভিজিলেটর|পরীক্ষার পরিদর্শক|👨‍🏫👀|one who supervises in the examination hall
+R All work and no play makes Jack a dull boy|অল ওয়ার্ক অ্যান্ড নো প্লে মেকস জ্যাক আ ডাল বয়|শুধু কাজ, খেলা না হলে মন জড় হয়|📚😵;An apple a day keeps the doctor away|অ্যান অ্যাপল আ ডে কিপস দ্য ডক্টর অ্যাওয়ে|রোজ ফল খেলে রোগ দূরে থাকে|🍎🩺
+W Accrue|অ্যাক্রু|জমা হওয়া|🐷|Acrue;Accustomed|অ্যাকাস্টমড|অভ্যস্ত|☕|Acustomed
+=
+P Jump to|জাম্প টু|তাড়াহুড়ো করে পৌঁছানো|🦘❗;Keen on|কিন অন|উৎসাহী|🤩🎉
+S Humorous|হিউমারাস|হাস্যরসাত্মক|🤡😂|Amusing|অ্যামিউজিং|Grave|গ্রেভ;Illusion|ইলিউশন|ভ্রম|🏜️💧|Deception|ডিসেপশন|Reality|রিয়্যালিটি
+I Dead set|ডেড সেট|দৃঢ়সংকল্প|🗿🎯|fully determined;End in smoke|এন্ড ইন স্মোক|ব্যর্থ হওয়া|💨📉|to come to nothing
+O Invincible|ইনভিন্সিবল|অপরাজেয়|🦸🛡️|one too strong to be defeated;Irrevocable|ইরেভোকেবল|অপরিবর্তনীয়|🔏🚫|that which cannot be altered
+R Don't put all your eggs in one basket|ডোন্ট পুট অল ইয়োর এগস ইন ওয়ান বাস্কেট|এক ঝুড়িতে সব ডিম রেখো না|🥚🧺;Better an open enemy than a false friend|বেটার অ্যান ওপেন এনিমি দ্যান আ ফলস ফ্রেন্ড|কপট বন্ধুর চেয়ে প্রকাশ্য শত্রু ভালো|🎭🗡️
+W Alignment|অ্যালাইনমেন্ট|সারিবদ্ধতা|📏|Allignment;Allegory|অ্যালিগরি|রূপক গল্প|📖|Alegory
+=
+P Lack of|ল্যাক অভ|অভাব|🕳️🥣;Liable to|লায়েবল টু|দায়ী বা যোগ্য|⚖️💸
+S Impervious|ইমপারভিয়াস|অভেদ্য|☂️💦|Impenetrable|ইমপেনিট্রেবল|Vulnerable|ভালনারেবল;Improvise|ইমপ্রোভাইজ|প্রস্তুতি ছাড়া করা|🎤⚡|Extemporise|এক্সটেম্পোরাইজ|Rehearse|রিহার্স
+I Feather one's own nest|ফেদার ওয়ানস ওন নেস্ট|অসৎ আয়ে নিজের আখের গোছানো|🪶🏠|to make money unfairly;Fish in troubled waters|ফিশ ইন ট্রাবলড ওয়াটার্স|ঘোলা জলে মাছ ধরা|🎣🌊|to gain from a troubled situation
+O Itinerant|ইটিনারেন্ট|ভ্রমণশীল|🎒🛣️|one who journeys from place to place;Kleptomania|ক্লেপটোম্যানিয়া|চুরির বাতিক|🥄🫳|a compulsive desire to steal
+R Deep rivers move with silent majesty|ডিপ রিভারস মুভ উইথ সাইলেন্ট ম্যাজেস্টি|গভীর নদী শান্তভাবে বয়|🏞️🤫;Knowledge is a treasure, but practice is the key to it|নলেজ ইজ আ ট্রেজার, বাট প্র্যাকটিস ইজ দ্য কি টু ইট|জ্ঞান ধন, অনুশীলন তার চাবি|💎🔑
+W Ameliorate|অ্যামিলিওরেট|উন্নতি করা|📈|Ameliarate;Announcement|অ্যানাউন্সমেন্ট|ঘোষণা|📢|Anouncement
+=
+P Liking for|লাইকিং ফর|রুচি|🎶😊;Live on|লিভ অন|খেয়ে বাঁচা|🐄🌿
+S Incessant|ইনসেস্যান্ট|অবিরাম|🌧️♾️|Ceaseless|সিজলেস|Intermittent|ইন্টারমিটেন্ট;Incongruous|ইনকংগ্রুয়াস|বেমানান|🤵🩴|Inappropriate|ইনঅ্যাপ্রোপ্রিয়েট|Suitable|স্যুটেবল
+I At daggers drawn|অ্যাট ড্যাগার্স ড্রন|ঘোর শত্রুতা|🗡️🗡️|hostile to each other;At sixes and sevens|অ্যাট সিক্সেস অ্যান্ড সেভেনস|এলোমেলো|6️⃣7️⃣|in a scattered state
+O Lexicographer|লেক্সিকোগ্রাফার|অভিধান রচয়িতা|📖✍️|one who compiles a dictionary;Mercenary|মার্সিনারি|বেতনভোগী|⚔️💰|one who acts only for money
+R Hope for the best, prepare for the worst|হোপ ফর দ্য বেস্ট, প্রিপেয়ার ফর দ্য ওয়র্স্ট|ভালো আশা করো, খারাপের জন্য তৈরি থাকো|🌞☂️
+W Anomaly|অ্যানোমলি|ব্যতিক্রম|🦓|Anamoly;Antique|অ্যান্টিক|প্রাচীন|🏺|Antic
+=
+P Long for|লং ফর|কামনা করা|🥺🏠;Lost in|লস্ট ইন|মগ্ন|💭🌀
+S Indifferent|ইনডিফারেন্ট|উদাসীন|😐📺|Apathetic|অ্যাপাথেটিক|Enthusiastic|এনথুজিয়াস্টিক;Indigenous|ইনডিজেনাস|দেশীয়|🌾🏡|Native|নেটিভ|Exotic|এগজটিক
+I In black and white|ইন ব্ল্যাক অ্যান্ড হোয়াইট|লিখিত রূপে|📝⚫|in written form;Black and blue|ব্ল্যাক অ্যান্ড ব্লু|বেদম প্রহার|🥊🔵|with severe beating
+O Mint|মিন্ট|টাঁকশাল|🏭🪙|place where money is coined;Monastery|মনাস্টেরি|মঠ|🛕🧘|residence for monks
+W Anxiety|অ্যাংজাইটি|উদ্বেগ|😟|Anxity;Archaeology|আর্কিওলজি|প্রত্নতত্ত্ব|⛏️|Archeaology
+=
+P Loyal to|লয়্যাল টু|অনুগত|🐕👑;Inform of|ইনফর্ম অভ|জানানো|📞👮
+S Indolent|ইনডোলেন্ট|অলস|🦥🛌|Lazy|লেজি|Industrious|ইন্ডাস্ট্রিয়াস;Ignorant|ইগনোরেন্ট|অজ্ঞ|🙈📕|Uneducated|আনএডুকেটেড|Literate|লিটারেট
+O Numismatist|নিউমিসম্যাটিস্ট|মুদ্রা সংগ্রাহক|🪙🔍|one who collects coins;Obituary|অবিচুয়ারি|মৃত্যু সংবাদ|📰🕯️|an account in a newspaper of a person who has died
+W Auspicious|অস্পিশাস|শুভ|🪔|Auspitious;Autumn|অটাম|শরৎ|🍂|Autum
+=
+V Work out|ওয়ার্ক আউট|সমাধান করা|🧮💡;Write down|রাইট ডাউন|লিখে রাখা|📝⬇️
+P Neglect of|নেগলেক্ট অভ|অবহেলা|🥀🙄;Object to|অবজেক্ট টু|আপত্তি করা|🙅📄
+S Inept|ইনেপ্ট|অদক্ষ|🔨🤕|Unskilled|আনস্কিল্ড|Adroit|অ্যাড্রয়েট;Ingenuous|ইনজেনুয়াস|অকপট|👶🗨️|Artless|আর্টলেস|Tricky|ট্রিকি
+I Make both ends meet|মেক বোথ এন্ডস মিট|কোনোমতে সংসার চালানো|🪢💸|to live within one's means;Make a clean breast|মেক আ ক্লিন ব্রেস্ট|দোষ স্বীকার করা|🗣️🙇|to confess
+O Ornithology|অর্নিথোলজি|পক্ষীবিজ্ঞান|🦉🔭|the study of birds;Orphanage|অরফানেজ|অনাথ আশ্রম|🏠🧒|a place where orphans are housed
+W Accomplice|অ্যাকমপ্লিস|দুষ্কর্মের সঙ্গী|👥|Acomplice;Accumulate|অ্যাকিউমুলেট|জমা করা|🐜|Accummulate;Acquiesce|অ্যাকুইয়েস|মৌন সম্মতি দেওয়া|🤐|Aquiesce;Acquittal|অ্যাকুইটাল|রেহাই|🔓|Aquittal
+=
+P Obliged to|অবলাইজড টু|বাধিত|🙇🎁;Parallel to|প্যারালাল টু|সমান্তরাল|🛤️📏
+S Inimical|ইনিমিক্যাল|শত্রুভাবাপন্ন|😾🐕|Hostile|হস্টাইল|Amiable|এমিয়েবল;Innocuous|ইনকুয়াস|নিরীহ|🐌🍃|Harmless|হার্মলেস|Noxious|নক্সাস
+I Move heaven and earth|মুভ হেভেন অ্যান্ড আর্থ|প্রাণপণ চেষ্টা করা|🌍💪|to try one's utmost;A man of letters|আ ম্যান অভ লেটারস|পণ্ডিত ব্যক্তি|📚🎓|a literary person
+O Pacifist|প্যাসিফিস্ট|শান্তিবাদী|🕊️✋|one who hates war;Panacea|প্যানাসিয়া|সর্বরোগের ওষুধ|🧴✨|a remedy for all diseases
+R To lock the stable door after the steed is stolen|টু লক দ্য স্টেবল ডোর আফটার দ্য স্টিড ইজ স্টোলেন|চোর পালালে বুদ্ধি বাড়ে|🔒🐎;To dig one's own grave|টু ডিগ ওয়ানস ওন গ্রেভ|নিজের পায়ে কুড়াল মারা|⛏️🕳️
+W Appreciate|অ্যাপ্রিশিয়েট|প্রশংসা করা|👏|Apreciate;Association|অ্যাসোসিয়েশন|সংঘ|🤝|Assocation;Assurance|অ্যাশিওরেন্স|নিশ্চয়তা|🛡️|Assurence;Baggage|ব্যাগেজ|মালপত্র|🧳|Bagage
+=
+P Partake of|পারটেক অভ|অংশ নেওয়া|🍲🤝;Pity for|পিটি ফর|করুণা|🥺🐶
+S Insidious|ইনসিডিয়াস|ছলনাপূর্ণ|🕸️🕷️|Deceitful|ডিসিটফুল|Frank|ফ্র্যাঙ্ক;Insipid|ইনসিপিড|স্বাদহীন|🍲😑|Tasteless|টেস্টলেস|Palatable|প্যালেটেবল
+I Midas touch|মাইডাস টাচ|সাফল্যের জাদু|👆🥇|a knack of easy success;A needle in a haystack|আ নিডল ইন আ হেস্ট্যাক|প্রায় অসম্ভব খোঁজ|🪡🌾|something almost impossible to find
+O Pantheism|প্যানথিইজম|সর্বেশ্বরবাদ|🌳🕉️|the belief that God pervades nature;Parole|প্যারোল|শর্তসাপেক্ষ মুক্তি|🔓📅|temporary release of a prisoner on a promise
+W Barricade|ব্যারিকেড|অবরোধ|🚧|Baricade;Benevolent|বেনেভোলেন্ট|পরোপকারী|🤲|Benevolant;Bereavement|বিরিভমেন্ট|স্বজনবিয়োগ|🕯️|Bereavment;Biscuit|বিস্কিট|বিস্কুট|🍪|Biscit;Boutique|বুটিক|ছোট দোকান|👗|Boutiqe;Budgeting|বাজেটিং|বাজেট করা|💰|Budgetting
+=
+P Preside over|প্রিজাইড ওভার|সভাপতিত্ব করা|🪑🔨;Prefer to|প্রিফার টু|বেশি পছন্দ করা|⚖️❤️
+S Instigate|ইনস্টিগেট|উস্কানি দেওয়া|🔥👂|Provoke|প্রভোক|Discourage|ডিসকারেজ;Intimidate|ইন্টিমিডেট|ভয় দেখানো|👹✊|Frighten|ফ্রাইটেন|Encourage|এনকারেজ
+I Null and void|নাল অ্যান্ড ভয়েড|বাতিল|📄❌|invalid;Nip in the bud|নিপ ইন দ্য বাড|অঙ্কুরে বিনাশ|🌱✂️|to destroy at the very beginning
+O Patricide|প্যাট্রিসাইড|পিতৃহত্যা|👨⚖️|murder of one's father;Pedagogy|পেডাগগি|শিক্ষণবিদ্যা|👩‍🏫📘|the art of teaching
+W Bureaucracy|বিউরোক্রেসি|আমলাতন্ত্র|🗂️|Beauraucracy;Cabbage|ক্যাবেজ|বাঁধাকপি|🥬|Cabage;Challenge|চ্যালেঞ্জ|প্রতিদ্বন্দ্বিতার আহ্বান|🥊|Challange;Chivalry|শিভালরি|শৌর্য|⚔️|Chivalery;Chocolate|চকলেট|চকলেট|🍫|Choclate;Coercion|কোয়ার্শন|জোরজবরদস্তি|👊|Coersion
+=
+P Prevent from|প্রিভেন্ট ফ্রম|নিবারণ করা|✋🚪;Probe into|প্রোব ইনটু|তদন্ত করা|🔦🗂️
+S Intrepid|ইনট্রেপিড|নির্ভীক|🧗🐅|Fearless|ফিয়ারলেস|Coward|কাওয়ার্ড;Jeopardy|জেপার্ডি|বিপদ|🪢⚠️|Peril|পেরিল|Safety|সেফটি
+I Olive branch|অলিভ ব্রাঞ্চ|শান্তির প্রস্তাব|🌿🕊️|a symbol of peace;Out of the woods|আউট অভ দ্য উডস|বিপদমুক্ত|🌲🌞|out of danger
+O Pedestrian|পেডেস্ট্রিয়ান|পথচারী|🚶🚸|one who goes on foot;Pessimist|পেসিমিস্ট|নৈরাশ্যবাদী|🌧️😞|one who looks at the dark side of life
+W Collate|কোলেট|মিলিয়ে সাজানো|📑|Colate;Commerce|কমার্স|বাণিজ্য|🚢|Commerse;Commotion|কমোশন|গোলমাল|📢|Comotion;Communication|কমিউনিকেশন|যোগাযোগ|📞|Comunication;Commuter|কমিউটার|নিত্যযাত্রী|🚆|Commutter;Compassionate|কমপ্যাশনেট|দয়ালু|🥰|Compasionate
+=
+P Proud of|প্রাউড অভ|গর্বিত|🦚🏅;Proficient in|প্রফিশিয়েন্ট ইন|দক্ষ|🧮🏆
+S Jocund|জকান্ড|হাসিখুশি|😁🎶|Cheerful|চিয়ারফুল|Grave|গ্রেভ;Languid|ল্যাঙ্গুইড|নির্জীব|🥵🛋️|Feeble|ফিবল|Energetic|এনার্জেটিক
+I Once in a blue moon|ওয়ান্স ইন আ ব্লু মুন|কদাচিৎ|🔵🌕|very rarely;Pandora's box|প্যান্ডোরাস বক্স|সমস্যার ভাণ্ডার|📦👻|a source of many troubles
+O Philanthropist|ফিলানথ্রপিস্ট|মানবপ্রেমী|🤲🏥|one who loves mankind;Philatelist|ফিলাটেলিস্ট|ডাকটিকিট সংগ্রাহক|📮📒|one who collects stamps
+W Comptroller|কন্ট্রোলার|হিসাব নিয়ামক|🧾|Comptroler;Contempt|কনটেম্পট|ঘৃণা|😒|Contemt;Contestant|কনটেস্ট্যান্ট|প্রতিযোগী|🏃|Contestent;Convenor|কনভিনার|আহ্বায়ক|📣|Convinor;Cooperate|কোঅপারেট|সহযোগিতা করা|🤜|Coperate;Correspondent|করেসপন্ডেন্ট|সংবাদদাতা|📰|Correspondant
+=
+P Relevant to|রেলেভ্যান্ট টু|প্রাসঙ্গিক|🎯💬;Remedy for|রেমেডি ফর|প্রতিকার|💊🩹
+S Loquacious|লোকোয়েশাস|বাচাল|📞♾️|Talkative|টকেটিভ|Taciturn|ট্যাসিটার্ন;Malice|ম্যালিস|বিদ্বেষ|😠🐍|Spite|স্পাইট|Benevolence|বেনেভোলেন্স
+I Part and parcel|পার্ট অ্যান্ড পার্সেল|অবিচ্ছেদ্য অংশ|🧩🔗|an inseparable part;Put the cart before the horse|পুট দ্য কার্ট বিফোর দ্য হর্স|উল্টো ক্রমে কাজ করা|🛒🐎|to do things in the wrong order
+O Phonetics|ফোনেটিক্স|ধ্বনিবিজ্ঞান|👄🔊|the study of speech sounds;Plagiarism|প্লেজিয়ারিজম|রচনা চুরি|📋🕵️|copying an author's work as one's own
+W Credulous|ক্রেডুলাস|সহজে বিশ্বাসী|🐟|Credulus;Cruelty|ক্রুয়েলটি|নিষ্ঠুরতা|💢|Crualty;Deceit|ডিসিট|প্রতারণা|🎭|Deciet;Delegate|ডেলিগেট|প্রতিনিধি|🧑‍💼|Deligate;Deliberate|ডেলিবারেট|ইচ্ছাকৃত|🎯|Delibrate;Demeanour|ডিমিনার|আচরণ|🙂|Demenour`.replace('Union is','Unity is').replace('ইউনিয়ন','ইউনিটি').split('\n=\n').map((d,n)=>d.split('\n').flatMap(l=>l.slice(2).split(';').map(x=>{const f=x.split('|');return{k:l[0],d:n+1,w:f[0],s:f[1],m:f[2],p:f[3],x:f.slice(4)}})));
+const N={V:'Phrasal Verbs',P:'Fixed Prepositions',S:'Synonyms and Antonyms',I:'Idioms and Phrases',O:'One Word Substitution',R:'Proverbs',W:'Spelling'},A=D.flat();
+let st={done:{},wrong:[]};try{st=JSON.parse(localStorage.getItem('dbd'))||st}catch(e){}
+const save=()=>{try{localStorage.setItem('dbd',JSON.stringify(st))}catch(e){}},m=document.getElementById('m');
+const mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+function el(t,h,c,f){const e=document.createElement(t);e.innerHTML=h;if(c)e.className=c;if(f)e.onclick=f;m.append(e);return e}
+let tick,last;function page(h){clearInterval(tick);m.innerHTML='';scrollTo(0,0);el('h1',h)}
+const back=()=>el('button','🏠 Home','mid',home);
+const theory=day=>{const f=day?()=>study(day-1):last;if(f)el('button','⬅️ Back to theory','mid',f)};
+function even(items,n){const g=Object.keys(N).map(k=>mix(items.filter(x=>x.k==k))),out=[];
+while(out.length<n&&g.some(a=>a.length))g.forEach(a=>{if(a.length&&out.length<n)out.push(a.pop())});return out}
+const passed=d=>{const[a,b]=String(st.done[d]||'').split('/');return!!b&&a===b},upto=()=>{let n=0;while(n<D.length&&passed(n+1))n++;return n},lock=(b,on)=>{b.disabled=on;return b};
+function main(){last=null;page('Daily Study');
+const n=upto(),t=D.length,h=new Date().getHours(),pc=Math.round(n*100/t),words=D.slice(0,n).flat().length;
+const[hi,ic]=h<12?['সুপ্রভাত','🌅']:h<17?['শুভ অপরাহ্ন','☀️']:h<20?['শুভ সন্ধ্যা','🌇']:['শুভ রাত্রি','🌙'];
+el('div',`<span class="sun">${ic}</span><div><b>${hi}!</b><br>${new Date().toLocaleDateString('bn-IN',{weekday:'long',day:'numeric',month:'long'})}</div>`,'hero pop');
+el('div',`<div class="ring" style="--p:${pc}"><b>${pc}%</b></div><div class="stats"><div><b>${n}</b> / ${t} দিন শেষ</div><div><b>${words}</b>টি শব্দ শেখা</div></div>`,'c dash pop');
+if(n<t)el('button',`🚀 আজকের লক্ষ্য: Day ${n+1} পড়ুন`,'goal pop',()=>study(n));
+el('button','<i>📘</i><span>Daily Vocab<small>শব্দভাণ্ডার · quiz · mock</small></span><em>➜</em>','big-card v pop',home);
+el('button','<i>✏️</i><span>Daily Grammar<small>শীঘ্রই আসছে</small></span><em>➜</em>','big-card gm pop',grammar);
+[...m.querySelectorAll('.pop')].forEach((e,i)=>e.style.animationDelay=i*.1+'s')}
+function grammar(){last=null;page('Daily Grammar');el('button','⬅️ Main Home','mid',main);
+el('div','<b>🛠️ Grammar-এর থিওরি ও প্রশ্ন এখনও তৈরি হয়নি।</b> Daily Vocab-এর মতোই এখানে Day অনুযায়ী পড়া, quiz আর mock থাকবে।','c');
+['Day 1','Week Mock','Monthly Mock','Full Mock','Section Mock'].forEach(t=>el('button',`🔒 ${t}`,'mid').disabled=true)}
+function home(){last=null;page('Daily Vocab');el('button','⬅️ Main Home','mid',main);
+const total=D.length,n=upto(),next=n<total?n+1:0;
+const q=document.createElement('input');q.type='search';q.placeholder='🔍 Search a word or বাংলা অর্থ';q.setAttribute('aria-label','Search words');m.append(q);const out=el('div','');
+q.oninput=()=>{const v=q.value.trim().toLowerCase();out.innerHTML=v.length<2?'':A.filter(x=>(x.w+' '+x.m).toLowerCase().includes(v)).slice(0,20).map(x=>`<div class="c"><span class="e">${x.p}</span>${info(x)}<br><small>Day ${x.d}</small></div>`).join('')||'<div class="c">No word found. Try fewer letters.</div>'};
+el('div',`<b>${n} of ${total} days done</b><div class="bar"><i style="width:${n*100/total}%"></i></div>`,'c');
+const run=load();if(run)el('button',`⏸️ Resume: ${run.title}`,'go',()=>play(run));
+el('h3','Step 1: Study one day and take its quiz');
+if(next)el('button',`▶️ ${n?'Continue':'Start'}: Day ${next}`,'go',()=>study(next-1));
+
+for(let w=1;w<=Math.ceil(total/7);w++){const s=el('section',`<h4>Week ${w}</h4>`,'wk'),g=document.createElement('div');g.className='g';s.append(g);
+const add=(h,c,f)=>{const b=document.createElement('button');b.innerHTML=h;b.className=c;b.onclick=f;g.append(b);return b};
+for(let i=(w-1)*7+1;i<=Math.min(w*7,total);i++){const s=st.done[i],shut=i>n+1;lock(add(`Day ${i}<small>${shut?'🔒 Locked':passed(i)?'✅ '+s:s?'📝 '+s:'Study'}</small>`,!shut&&passed(i)?'done':'',()=>study(i-1)),shut)}
+const t=w==1?'7 Days Mock':`Week ${w} Mock`;const open=n>=Math.min(w*7,total);lock(add(`${open?'':'🔒 '}Mock<small>${t}</small>`,'mk',()=>quiz(A.filter(x=>Math.ceil(x.d/7)==w),50,t)),!open)}
+el('h3','Step 2: Revise your mistakes');
+if(!st.wrong.length)el('div','No mistakes saved yet. Wrong answers from quizzes will appear here.','c');
+if(st.wrong.length)el('button',`🔁 Practice Mistakes (${st.wrong.length})`,'',()=>quiz(A.filter(x=>st.wrong.includes(x.w)),99,'Mistake Practice'));
+extras();
+el('h3','Step 4: Monthly mocks');
+const M=Math.max(1,Math.floor(total/30));
+for(let k=0;k<M;k++){const from=k*30+1,to=k==M-1?total:from+29,t=`Month ${k+1} Mock`;lock(el('button',`${n<to?'🔒':'📅'} ${t}: Day ${from}–${to}`,'go',()=>quiz(even(A.filter(x=>x.d>=from&&x.d<=to),100),100,t)),n<to)}
+el('h3','Step 5: Full mock');
+lock(el('button',`${n<total?'🔒':'🏆'} Full Mock: All ${total} Days`,'go',()=>quiz(even(A,100),100,'Full Mock')),n<total);
+
+}
+const T=['ভালুক পাশে বসে আছে, তুমি দাঁতে দাঁত চেপে সহ্য করছ।', 'খাঁচা ভেঙে জীবাণু বেরিয়ে সারা গ্রামে ছড়াল।', 'মদের বোতল থেকে দূরে সরে যাচ্ছ।', 'আঙুল তুলে বলছে, চুরির দায় তোমার!', 'পোকা দেখে গা গুলিয়ে উঠল, হাত তুলে বললে "সরাও!"', 'রাজার মতো বাড়ি আর গাড়ি, টাকা জলের মতো বইছে।', 'সাদা হাতি পুষছ, খায় প্রচুর, কাজ করে না।', 'ঘড়িতে ১১টা বাজে, ১২টার আগে প্রাণপণে দৌড়াচ্ছ।', 'কসাইখানার দরজায় ছাগল দাঁড়িয়ে কাঁপছে।', 'বিরাট খাঁচা-ঘরে রঙিন তোতা উড়ছে।', 'ছোট ছেঁড়ায় এখনই এক ফোঁড় দাও, নইলে পরে নয় ফোঁড়।', 'খালি কলসিতে টোকা দিলে ঢং ঢং শব্দ।', 'হোটেলের ঘরে দুটো বিছানা: দুটো c, দুটো m।', 'sep-a rat-e: কাঁচি দিয়ে কাটতে গিয়ে মাঝে একটা rat বেরোল।', 'দুই বন্ধু ঝগড়া করে ভাঙা হৃদয়ে দুদিকে চলে গেল।', 'জাদুকর লাঠি ঘোরাতেই ঘটনা ঘটে গেল।', 'ক্লাসে একটা খালি চেয়ার, ছাত্রটি আসেনি।', 'বইয়ে এত ডুবে আছে যে ডাকলেও শোনে না।', 'বন্যার জল ধীরে ধীরে নেমে যাচ্ছে।', 'রাজা মুকুট খুলে রেখে হাত নেড়ে চলে গেল।', 'বাজারে একজন মাছের টুপি পরে ঘুরছে, সবাই অবাক।', 'বীর যোদ্ধার সারা শরীর শক্ত, শুধু গোড়ালিতে তীর লাগল।', 'লোকটি আকাশের দিকে তাকিয়ে কাঁধ ঝাঁকায়: "কে জানে!"', 'নিজে না খেয়ে নিজের রুটি অন্যকে দিচ্ছে।', 'চকচকে পাথর সোনা ভেবে তুলে দেখল পিতল।', 'কুকুর খুব ঘেউ ঘেউ করছে, কিন্তু কাছে আসে না।', 'কমিটির টেবিলে জোড়ায় জোড়ায় বসেছে: mm, tt, ee।', 'দৌড় শুরুর লাইনে দুই n পাশাপাশি দাঁড়িয়ে।', 'দোকান থেকে নতুন বই বেরোল, সবাই পড়ছে।', 'মা কোলে করে শিশুকে খাইয়ে বড় করছেন।', 'রোজ ভোরে চা, না পেলেও শরীর উঠে পড়ে: অভ্যাস।', 'জুয়ার টেবিলের সঙ্গে শিকলে বাঁধা।', 'রবার ঘষে দাগ একেবারে মুছে ফেলল।', 'ষাঁড় পাথরের মতো দাঁড়িয়ে, এক পা-ও নড়বে না।', 'বন্ধুর রান্না বিস্বাদ, তবু হেসে বললে "দারুণ!"', 'বিয়েবাড়ির গেট ঠেলে অচেনা লোক খেতে ঢুকল।', 'মাথায় চোট পেয়ে নিজের নামটাই ভুলে গেল।', 'সারি সারি বাক্সে মৌমাছি গুনগুন করছে।', 'বাঁকা পেরেক ঠুকে মিস্ত্রি হাতুড়িকে দোষ দিচ্ছে।', 'দশজন রাঁধুনি একই হাঁড়িতে নুন ঢালছে।', 'busy থেকে business: y বদলে i, তারপর ness।', 'ক্যালেন্ডারের শেষে আছে ar, er নয়।', 'হাসি চাপতে না পেরে হো হো করে ফেটে পড়ল।', 'বন্ধুর অফিসের দরজায় টোকা দিচ্ছ।', 'হাত মিলিয়ে বলছে, "আপনাকে আমি চিনি।"', 'হোটেলটা স্টেশনের দেয়াল ঘেঁষে দাঁড়িয়ে।', 'মোটা বই কাঁচি দিয়ে ছেঁটে পাতলা করল।', 'এক হাতে পাঁচটা বল অনায়াসে লোফাচ্ছে।', 'রোদ থাকতে পাশে, মেঘ এলেই বন্ধু হাওয়া।', 'সবাই ফিসফিস করছে এমন "গোপন" কথা, যা সবাই জানে।', 'ছুটির দিনে মনের আনন্দে ছবি আঁকছে, টাকা নেয় না।', 'ঘরভর্তি তরোয়াল আর বন্দুক সাজানো।', 'রাজমিস্ত্রি একটা একটা ইট গাঁথছে, বছর পেরিয়ে যায়।', 'দোকানি বাড়তি টাকা ফেরত দিয়ে পুরস্কার পেল।', 'বিবেক মানে con + science, মাঝে science আছে।', 'definite-এর ভেতরে finite আছে, a নেই।', 'হাতে দাবিপত্র তুলে মুঠি উঁচিয়ে স্লোগান।', 'লাল বোর্ড দেখিয়ে ধর্মঘট বন্ধ করল।', 'বাঘ দেখে হরিণ থরথর করে কাঁপছে।', 'দল থেকে একা দূরে দাঁড়িয়ে আছে।', 'পাহাড়ের একেবারে চূড়ায় পতাকা পুঁতল।', 'উল্টো ঝড়ো হাওয়ায় নৌকা এগোতে পারছে না।', 'শক্ত নারকেল হাতুড়ি দিয়েও ভাঙছে না।', 'দুই বন্ধু বুকে বুক মিলিয়ে জড়িয়ে ধরেছে।', 'মন্দিরের সামনে দিয়ে যায়, বলে "ঈশ্বর নেই।"', 'একজন সিংহাসনে, এক আঙুলে সবাই ওঠে-বসে।', 'ব্যাঙ লাফ দেওয়ার আগে গর্তটা দেখে নিচ্ছে।', 'চাষি রোদ থাকতেই তাড়াতাড়ি ধান মেলছে।', 'embarrass-এ দুটো r, দুটো s: লজ্জায় দুই গাল লাল।', 'necessary: একটা collar (c), দুটো sleeve (ss)।', 'পুরনো ছবি দেখে মাথায় বাতি জ্বলল: "মনে পড়েছে!"', 'সৈনিক আদেশের কাগজ নিয়ে কাজ সেরে টিক দিল।', 'বাবার হাত ধরে ছেলে সঙ্গে চলেছে।', 'বিচারক হাতকড়া খুলে দিলেন।', 'শীতে নিজের চাদর অন্যের গায়ে জড়িয়ে দিল।', 'দুই পাড়ার লোক হাত মিলিয়ে পায়রা ওড়াল।', 'হাতুড়ি দিয়ে বরফ ভাঙতেই গল্প শুরু হল।', 'রাজবাড়ির ছেলে, লোকে বলে রক্তই নীল।', 'দুই হাতে দুই কলমে একসঙ্গে লিখছে।', 'মাছ, কচ্ছপ সব জলেই থাকে।', 'তৃষ্ণার্ত কাক পাথর ফেলে জল তোলার বুদ্ধি বের করল।', 'ইট ছুড়তেই পাল্টা পাটকেল উড়ে এল।', 'pronounce-এ o আছে, pronunciation-এ সেই o উধাও।', 'maintain থেকে maintenance: tain বদলে ten।', 'বৃষ্টি পড়তেই মাঠ ভরে ফসল উঠল।', 'মুখোশ পরা চোর দরজা ভেঙে ঢুকল।', 'সাইরেন বাজতেই চোখ কপালে।', 'ভুলের জন্য হাঁটু গেড়ে ক্ষমা চাইছে।', 'ওষুধ খেতেই ব্যথাটা হালকা হল।', 'নাম ছাড়া চিঠি, লেখকের মুখে মুখোশ।', 'দুই পরিবার লাল চোখে একে অন্যকে দেখছে।', 'আসল কথা না বলে ঝোপের চারপাশে লাঠি পেটাচ্ছে।', 'দুই পক্ষের মাঝে বসে একজন মীমাংসা করছেন।', 'ধুলোমাখা আলমারিতে পুরনো সরকারি দলিল।', 'একটা কাঠি ভাঙে, কিন্তু আঁটি ভাঙে না।', 'তাড়াহুড়োয় দৌড়াতে গিয়ে সব পড়ে নষ্ট।', 'harass-এ একটা r, দুটো s।', 'separately = separate + ly, মাঝে সেই rat।','অতিরিক্ত ব্যায়ামে হাঁটু ফুলে ঢোল।', 'হাত পেতে ধার চাইছে।', 'লাল বাতি দেখে গাড়ি থামাল।', 'পুকুরে মাছ গিজগিজ করছে।', 'বীজ পুঁতল, চারা বেরোলই না।', 'সরকার পুরনো আইনের কাগজ ছিঁড়ে ফেলল।', 'উঁচু মিনারে বসে মেঘ দেখে, নিচের অভাব জানে না।', 'একা হাতে পাহাড় তুলতে হবে।', 'চোর সিঁদ কাটছে, সঙ্গী টর্চ ধরে আছে।', 'গলা ভাঙছে, সবে গোঁফের রেখা।', 'নীল আকাশ থেকে হঠাৎ বাজ পড়ল।', 'বন্যায় যে হাত বাড়ায়, সেই বন্ধু।', 'achieve: c-এর পরে ie।', 'receive: c-এর পরে ei।', 'খাটতে খাটতে শরীর ভেঙে বিছানায়।', 'বাবার পরে ছেলে দোকান চালিয়ে যাচ্ছে।', 'আঠার মতো কথায় লেগে আছে।', 'দিদিমণি ছাত্রীর মাথায় হাত বোলাচ্ছেন।', 'মাছ সাইকেল চালাচ্ছে, যুক্তি কোথায়!', 'পিঁপড়ে একটা একটা দানা জমিয়ে পাহাড় বানাল।', 'দাঁড়িপাল্লা সমান, দুজনেই হাসছে।', 'ঢিল ছুড়লেই পৌঁছে যায় এমন কাছে বাড়ি।', 'বিচ্ছেদের পর প্রতি মাসে খামে টাকা যায়।', '"কোনো সরকার চাই না" বলে প্ল্যাকার্ড তুলেছে।', 'আধখানা বই পড়ে ডাক্তারি করতে গেল।', 'গড়িয়ে চলা পাথরে শ্যাওলা ধরে না।', 'address-এ দুটো d, দুটো s।', 'argue থেকে argument: e খসে পড়ে।', 'ব্যবসায় লোকসান, মাথা নিচু করে বসে।', 'ভাঙা গাড়ি ঘিরে প্রশ্ন: "কী করে ঘটল?"', 'স্নেহশীল ঠাকুমা নাতিকে জড়িয়ে ধরলেন।', 'জাদু দেখে মুখ হাঁ।', 'লাঠি দিয়ে মৌচাক নাড়িয়ে দিল।', 'রাস্তার সাইনবোর্ডে দুদিকেই তির।', 'হাত সোজা করে লোকটাকে দূরে ঠেকিয়ে রাখছে।', 'মাথার চুল ছিঁড়ছে, কী করবে জানে না।', 'পুরনো খুলি হাতে মানুষের বিবর্তন খুঁজছেন।', 'পুরনো ধর্মের চিহ্ন খুলে রেখে চলে গেল।', 'আমের আঁটি পুঁতে আমই পেল।', 'একই রঙের পাখি এক ডালে বসে।', 'cemetery-তে তিনটেই e।', 'environment-এর মাঝে iron আছে।', 'রাস্তায় হঠাৎ পুরনো বন্ধুর সঙ্গে দেখা।', 'দেওয়ালের দামি ছবি দেখে প্রশ্ন: "পেলে কোথায়?"', 'বস কর্মচারীর দিকে চোখ পাকাচ্ছেন।', 'মেয়ে ফেরেনি, বাবা বারবার ঘড়ি দেখছেন।', 'পুলিশ নেই, যে যা খুশি করছে।', 'সাপ আর বেজি চোখে চোখ রেখে ফুঁসছে।', 'বাইরে সাধু, বগলে লুকোনো কুড়ুল শান দিচ্ছে।', 'খড়ের পুতুল হাওয়ায় উল্টে গেল।', 'রাজবাড়ির বাবুরা দেশ চালাচ্ছেন।', 'রাতে দূরবিনে গ্রহ দেখছেন।', 'রক্তের ফোঁটা জলের চেয়ে গাঢ়।', 'মেঘের উপর প্রাসাদ বানাচ্ছে।', 'occurrence-এ দুটো c, দুটো r।', 'privilege-এ d নেই।', 'বড় বংশের ছেলে বংশলতিকা দেখাচ্ছে।', 'রোগী বিছানা ছেড়ে হাসিমুখে উঠল।', 'না শিখেই সুর তুলে ফেলছে।', 'বুকে হাত রেখে বলছে, "সাহায্য পাবেই।"', 'আগুন লাগলেও সোফায় শুয়ে হাই তুলছে।', 'কান্না থামাতে শিশুর হাতে মিষ্টি দিল।', 'বড় টুপি পরা কর্তাকে সবাই সেলাম ঠুকছে।', 'গাড়িটা গা ঘেঁষে বেরিয়ে গেল, অল্পে রক্ষা।', 'গাছতলায় শুধু ফলমূল খেয়ে সাধনা।', 'বিপদে পড়া মানুষ নিরাপদ ছাদ পেল।', 'আগে নিজের ঘরে প্রদীপ জ্বালো।', 'কাপড় মেপে তবে জামা কাটছে।', 'millionaire-এ দুটো l, একটা n।', 'tomorrow-এ একটা m, দুটো r।', 'ডুবতে ডুবতে "বাঁচাও!" বলে চিৎকার।', 'না জেনেই বুড়ো আঙুল নামিয়ে নিন্দা।', 'ফর্মের সঙ্গে ক্লিপ দিয়ে কাগজ আঁটা।', 'কাঁচি দিয়ে বাঁধন কেটে আলাদা হল।', 'জাদুঘরে ধুলোমাখা পুরনো টাইপরাইটার।', 'দড়ি ধরে পাহাড়ে উঠছে।', 'ঘণ্টা বাজতেই চাকর ছুটে হাজির।', 'একটা হাড় নিয়ে দুই কুকুরের টানাটানি।', 'সোনার স্তূপ আঁকড়ে আরও চাইছে।', 'দুই পকেট উল্টে দেখাচ্ছে, কিছু নেই।', 'রাস্তার কুকুরও একদিন রাজার আসনে।', 'বই পড়া মাথায় পেশির জোর।', 'leisure: আগে e, পরে i।', 'surprise-এর শুরুতে sur, r ভুলো না।', 'খরচের ফর্দে কাঁচি চালাল।', 'ডাকাত টেলিফোনের তার কেটে দিল।', 'আদালতে দুই উকিল মুখোমুখি তর্ক করছেন।', 'গালি দিতে গিয়ে মুখে হাত চাপল।', 'গোলা উপচে ধান পড়ছে।', 'কানের কাছে মশা ভনভন করছে।', 'তাকে বইগুলো মাপ করে সাজানো।', 'সাদা ভেড়ার দলে একটা কালো ভেড়া।', 'ক্যালেন্ডারে দু বছর অন্তর লাল দাগ।', 'এক বর, হাতে দুটো আংটি।', 'সিংহ গর্জালে সবাই মেনে নেয়।', 'রোজ গাইতে গাইতে গলা পাকা হল।', 'vacuum-এ একটা c, দুটো u।', 'questionnaire-এ দুটো n।','সাক্ষী বুড়ো আঙুল তুলে প্রমাণ দিল', 'ফুঁ দিয়ে প্রদীপ নিভল', 'মিথ্যা ধরা পড়ে মুখ ঢাকল', 'সুযোগের টিকিট লুফে নিল', 'দর্জি চোখ বুজে সুচে সুতো পরাল', 'আগুনে আরও তেল ঢালল', 'দরজায় না হলে জানলা দিয়ে', 'দুজনে কুড়ুল মাটিতে পুঁতল', 'ঝোলা কাঁধে গিটার হাতে ঘুরছে', 'ফাইল ঘোরে টেবিল থেকে টেবিলে', 'ছ্যাঁকা খাওয়া শিশু আগুন দেখে পিছোয়', 'সঙ্গীদের দেখে লোক চেনা', 'accompany: দুটো c', 'acquaintance: q-এর আগে c', 'খবর শুনে বুক ফেটে গেল', 'বদভ্যাস ঝাঁটা দিয়ে বিদায়', 'পোস্টার দেখে মাস্ক পরল', 'চোখ বুজে ভরসা করছে', 'দুই রাস্তার মোড়ে মাথা চুলকায়', 'মাদুরে শুয়ে শুকনো রুটি খায়', 'ইঁদুর বিড়ালের গলায় ঘণ্টা বাঁধছে', 'পরের ঝগড়ায় ঢুকে হাত পুড়ল', 'খাতাভর্তি ভুল বানান', 'মুক্তোর মতো হাতের লেখা', 'দেরিতে হলেও কচ্ছপ পৌঁছাল', 'ঝামেলার শেষে সবাই হাসছে', 'appropriate: দুটো p', 'assassination: দুটো ss, দুবার', 'চালের আড়তে বসে বেচাকেনা', 'হাসিমুখে চা দিয়ে আপ্যায়ন', 'দাঁত চেপে কাজে লেগেছে', 'ময়ূরের মতো সোনার চেন দেখাচ্ছে', 'ব্যথায় বরফ লাগাতে আরাম', 'শিয়াল দরদামে সবাইকে হারাল', 'ক্যাঙারুর লাফে ব্যবসা বাড়ছে', 'পাখি ওপর থেকে পুরো শহর দেখে', 'মানুষখেকো হাঁড়ি চড়াচ্ছে', 'টেবিলে বসে ম্যাপ আঁকছে', 'বৃষ্টির আগে ছাতা', 'খরগোশ ঘুমায়, কচ্ছপ জেতে', 'bureau + crat', 'collaborate: দুটো l', 'সেনা পা টিপে পিছোচ্ছে', 'লাঠি তুলে কুকুর তাড়াল', 'ঋণের বস্তা পিঠে', 'ছেলে ফেল, বাবা কাগজই পড়ছেন', 'দড়িতে বাঘের খাঁচার ওপর হাঁটছে', 'রাতে পেঁচা ডাকল, গা ছমছম', 'ফুলের বিছানায় আরামের ঘুম', 'শিকার খেতে খেতে কুমিরের চোখে জল', 'কেকে একশোটা মোমবাতি', 'নিজের পতাকা ছাড়া কিছু মানে না', 'নদী দেখে নিজেই সাঁকো বানাল', 'খাতা কেটে বলল, ভুল হয়েছে', 'commemorate: আগে mm, পরে m', 'exaggerate: দুটো g', 'ঢাল ধরে পিছিয়ে এল', 'দুই বন্ধুর মুখ দুদিকে', 'একাই আলমারি তুলছে', 'দুই ঘড়িতে একই সময়', 'একই গল্প শুনে হাই উঠছে', 'ফাটা মাটি, ঘাসও নেই', 'মোরগ আর ষাঁড়ের আজব গল্প', 'কোদালকে সোজা কোদালই বলল', 'সাল ধরে ঘটনা সাজানো', 'লিফটে দম বন্ধ লাগছে', 'টাকা দেখাতেই গাধাও ছোটে', 'দুজনের মুখে একসঙ্গে একই কথা', 'grievance: আগে ie', 'itinerary: rary দিয়ে শেষ', 'টাকার অভাবে নকশা ছিঁড়ল', 'আতস কাচে ভুল খুঁজছে', 'স্যালুট দিয়ে অনুরোধ মানল', 'ইট সাজিয়ে বাড়ি তৈরি', 'কাজ দেখে তুচ্ছ হাসি', 'কথায় কথায় তলোয়ার বের করে', 'শিশু চাঁদ চেয়ে কাঁদছে', 'অচেনা ঘোড়া সবার আগে', 'ছবি শুঁকে-দেখে বিচার করছে', 'একই যুগের দুই কবি', 'ঘাম ঝরিয়ে পদক পেল', 'গরম লোহায় হাতুড়ি', 'liaison: a-র দুপাশে i', 'miscellaneous: sc আর ll', 'তালাবন্ধ বই, হাত পৌঁছায় না', 'সিগারেট ছুড়ে ফেলল', 'দৌড়ের আগেই জয়ের হাসি', 'আয়নায় নিজের দুর্বলতা দেখছে', 'বুকের কথা সোজা বলে দিল', 'মোজা, বই, বাসন সব মেঝেয়', 'দোষ করে বকুনি শুনছে', 'ডাঙায় মাছ ছটফট করছে', 'জ্বরের পর স্যুপ খেয়ে বল ফিরছে', 'ব্যাগ কাঁধে বলে, সারা বিশ্ব আমার', 'সাহসী ঝাঁপ দিল, ভাগ্য হাসল', 'দুই মাথা মিলে ধাঁধা ভাঙল', 'perseverance: শেষে ance', 'superintendent: শেষে ent', 'ট্রেন থেকে লাফিয়ে নামল', 'বাধার পাঁচিল টপকে গেল', 'কান খাড়া করে পড়া শুনছে', 'গেটে লেখা, কুকুর হইতে সাবধান', 'বিস্কুট মট করে ভাঙল', 'দানব নিরীহকে পেটাচ্ছে', 'কাঁটার বিছানায় ঘুম নেই', 'আরশোলা দেখে খাটে উঠল', 'অফিস যাওয়ার আগে শিশুকে রেখে গেল', 'চিতার ধোঁয়া উঠছে', 'আম ধরলেই আমগাছ চেনা', 'ভিক্ষার চাল বাছা চলে না', 'aberration: একটা b, দুটো r', 'accessibility: cc আর ss', 'সভাপতি হাতে হাতে পুরস্কার দিলেন', 'শত্রু সাদা পতাকা তুলল', 'এক চোখে কালো পট্টি', 'টাকার থলি দেখেও মুখ ফেরাল', 'কান্না দেখেও পাথরের মুখ', 'রাতের আঁধারে গোপন বৈঠক', 'মঞ্চে গান ভুলে মুখ লাল', 'পতাকা উড়িয়ে প্রথম হল', 'চাবি হাতে জাদুঘর সামলান', 'সব কিছুতে নাক সিটকায়', 'সামনে বাঘ, পেছনে জল', 'ফাঁকা মানিব্যাগে বড় বাজার', 'accomplishment: দুটো c', 'allotment: দুটো l, একটা t আগে', 'চশমা পরে বই উল্টাচ্ছে', 'বাতি নিভে ঘর অন্ধকার', 'পয়সা গুনে গুনে খরচ', '৩ তারিখে পরীক্ষার ঘণ্টা', 'ঘুষি দেখিয়ে সই করাল', 'পিঠ চাপড়ে বাহবা', 'স্বামী-স্ত্রীর রোজ খিটিমিটি', 'থলে থেকে বিড়াল লাফাল', 'বক্তৃতায় জনতা পাগল', 'বোতল ছাড়তেই পারে না', 'ছেঁড়া মলাটে দামি বই', 'বাবা নিজে বই পড়ে দেখান', 'anniversary: nn, শেষে ary', 'assessment: দুই জোড়া ss', 'চোরকে পুলিশের হাতে দিল', 'গেটের কাছে ছেলেরা ঘুরঘুর করছে', 'দুই রাজাকে পাশাপাশি মাপছে', 'সাদার পাশে কালো', 'মিস্ত্রি পাঁচ মিনিটে পাখা সারাল', 'পোষা কুকুর বললেই বসে', 'মাথা ঠান্ডা রেখে ছক কষল', 'ব্যাগ গুছিয়ে বলল, আজ থাক', 'সারি সারি খাট', 'দরজায় কান পেতে আছে', 'সব ধরতে গিয়ে সব পড়ল', 'বাবা-ছেলের একই হাঁটা', 'camouflage: ou মনে রাখো', 'courageous: g-এর পরে e থাকে', 'সিগন্যালে ট্রেন আটকে', 'আমার মতে মাথা নাড়ল না', 'ট্র্যাকে দুজন পাল্লা দিচ্ছে', 'পিঠের পেছনে বাক্স লুকাল', 'হাতের পেছনে চকলেট লুকাল', 'বুড়োকে নিজের আসন দিল', 'সাহেবকে মিষ্টি দিয়ে তোয়াজ', 'চেয়ারে কাজ করতে করতেই বিদায়', 'আয়নায় নিজেকেই চুমু', 'মোমবাতি জ্বেলে শোকের কবিতা', 'ঝড়ের পরেই আবার ঝড়', 'চোখের আড়াল, নাম ভুলল', 'discrepancy: শেষে ancy', 'exhilarate: h-এর পরে i, তারপর a', 'পিঁপড়ে চিনির দানা ছাড়ে না', 'আগুন থেকে হাত সরাও', 'গরাদের ভেতরে বন্দি', 'সাফল্যে হাত ঝাঁকাল', 'নদীতে নর্দমার জল মিশল', 'দ্বিতীয় সাক্ষী একই কথা বলল', 'গাড়ি ঝাঁকুনি দিয়ে থেমে থেমে চলে', 'পায়েসে একটা মাছি', 'স্যুটকেস হাতে দেশ ছাড়ছে', 'আতস কাচে পোকা দেখছে', 'হাতে হাত ধরে দেওয়াল', 'শ্বাস আছে, ডাক্তার হাল ছাড়েন না', 'manoeuvre: oeu পরপর', 'mischievous: chie, vous', 'থামে না, চেঁচিয়েই চলেছে', 'সুনামের পতাকা উঁচু রাখল', 'ক্লাসে পঞ্চাশটা মাথা', 'নিয়মের উল্টো দিকে হাঁটছে', 'বালতি উপচে বৃষ্টির জল', 'আসল নোটের পাশে নকল', 'স্বপ্নের দ্বীপে বোকার হাসি', 'তাস আস্তিনে লুকাল', 'সাবানের বুদ্বুদ ফট করে গেল', 'সমাধি-ফলকে খোদাই লেখা', 'কথা থামিয়ে কোদাল ধরল', 'ডিম ফোটার আগেই মুরগি গোনা', 'pseudonym: শুরুতে ps', 'sovereignty: reign লুকিয়ে আছে','দৌড়ে যুগের ট্রেন ধরছে', 'মাটির ভাঁড়ে পয়সা ফেলছে', 'ভারী বোঝা নিয়েও সামলে নিল', 'কানে তুলো, অনুরোধ শোনে না', 'হাঁড়ি উল্টে দেখে, দানা নেই', 'সেতু হুড়মুড় করে ভাঙল', 'জানলা দিয়ে চুপিচুপি উধাও', 'কথার জাদুতে ভিড় জমে', 'টাক না বলে বলল, চওড়া কপাল', 'কাগজ ছাড়াই মাইকে ভাষণ', 'ডুবতে ডুবতে খড় আঁকড়ে ধরল', 'নিজের পাড়ায় সাধুকে কেউ চেনে না', 'apparent: দুটো p, শেষে ent', 'category: মাঝে e', 'দোকানে টাকার বান্ডিল ঢালল', 'মা বাচ্চার দিকে নজর রাখছেন', 'দড়ি ধরে ঝুলে আছে', 'বাড়ির চাবি কেড়ে নিল', 'মাইকে কড়া নিন্দা', 'বেড়া দেখে গরু থামল', 'নতুন কর্মী কলম উল্টো ধরেছে', 'পরের নতুন জামা দেখে চোখ সবুজ', 'শিয়াল আর আঙুরের নীতিগল্প', 'ভাতে একটা চুল, থালা ঠেলে দিল', 'পিঠ দেওয়ালে, শেষ লড়াই', 'বোকা ঝাঁপ দিল, জ্ঞানী দাঁড়িয়ে', 'colleague: শেষে ague', 'conscious: sci মনে রাখো', 'নাক উঁচু করে নিচে তাকায়', 'টর্চ হাতে চাবি হাতড়াচ্ছে', 'তারা দেখে মনে মনে চাইছে', 'রাত জেগে বই বুকে', 'ধোঁয়ায় ফুসফুস কালো', 'মৌমাছি সারাদিন মধু জোগাড় করে', 'বুড়ো দিব্যি পাহাড়ে উঠছে', 'একটাই ঘোড়া, নাও বা হাঁটো', 'হাত দেখে বলে, সবই কপাল', 'আদালতে ভাই হত্যার মামলা', 'ভালো মিষ্টির দোকানে বোর্ড লাগে না', 'এক হাত হাওয়ায়, তালি নেই', 'discipline: s-এর পরে c', 'foreign: আগে e, পরে i', 'আতস কাচে মামলার ফাইল', 'চোরের পিছনে পুলিশ', 'কলেরা রোগীর শূন্য বিছানা', 'চাকরকে বলল, আর লাগবে না', 'মোমবাতি গলে ছোট হল', 'এক থালা ভরা, এক থালা খালি', 'চোর চোর রবে পাড়া জাগল', 'টেবিলের তলায় খাম', 'পুলিশ দেখে পাঁচিল টপকাল', 'স্মৃতিসৌধে হাজার মোমবাতি', 'ফোঁটা ফোঁটা জলে কলসি ভরল', 'কড়াই থেকে মাছ লাফিয়ে আগুনে', 'government: govern + ment', 'guarantee: আগে ua', 'কান পেতে কথা ধরার চেষ্টা', 'মাথা নেড়ে বলল, যাবই', 'রান্নাঘর থেকে ধোঁয়া বেরোল', 'জন্মেই রূপের উপহার', 'পেটের কথা মাইকে ফাঁস', 'ঘুমন্ত আগ্নেয়গিরি', 'পুরো কাহিনি বাদামের খোলায়', 'ঘড়ির প্রতিটা চাকা চেনে', 'বস্তা বস্তা ধান জমা', 'ভেড়ার পাল একসঙ্গে চলে', 'খালি থালার পাশে আধখানা রুটি', 'কল বন্ধ করে জল বাঁচাল', 'immediately: দুটো m, ate + ly', 'independent: শেষে dent', 'ছবিতে মালা, প্রদীপ জ্বলছে', 'বুলডোজার পুরনো বাড়ি ভাঙল', 'পুরস্কারের কুপন হাতে', 'পাশের গাড়ি দেখে মুখ কালো', 'গরমে কোট, শীতে গেঞ্জি', 'বেলুন হাতে লাফাচ্ছে', 'বিয়েতে সব মামা-কাকা হাজির', 'বালতিতে লাথি মেরে বিদায়', 'বিমানের বিশাল গ্যারেজ', 'পদ আছে, মাইনের খাম খালি', 'ঠোঁটে আঙুল, মাথায় সোনার মুকুট', 'হো হো হাসিতে ওষুধের শিশি ফেলল', 'knowledge: ledge-এ d আছে', 'library: দুটো r', 'রাজার সেনা বিদ্রোহ থামাল', 'ক্যালেন্ডারে তারিখ পিছোল', 'বেহালায় প্রথম পুরস্কার', 'রসগোল্লা দেখে চোখ চকচক', 'একদিনে পুরো মাইনে শেষ', 'পথের পাথর সরিয়ে দিল', 'প্রতিটা পাথর উল্টে চাবি খুঁজল', 'সিংহ মাংসের বড় টুকরো নিল', 'পুরনো মূর্তিতে হাতুড়ি', 'ডাক্তারের হাতের লেখা', 'ভোরের পাখির ঠোঁটে পোকা', 'শুয়ে থাকা মাথায় শয়তান হাতুড়ি ঠোকে', 'restaurant: au, তারপর ant', 'schedule: sch দিয়ে শুরু', 'আয়নার সামনে নতুন কোট', 'ফুঁ দিয়ে লণ্ঠন নিভাল', 'ডাকবাক্সে চিঠি আসে-যায়', 'হাত তুলে পথ আটকাল', 'হেরে গিয়ে ঘাড় ঝুলে গেছে', 'সভায় আঙুল তুলে অভিযোগ', 'আলো, বাজনা, উৎসবের দিন', 'খাতায় নামের পাশে তারা', 'জঙ্গলের বোর্ডে গাছ আর বাঘ', 'আদালতে সন্তান হত্যার মামলা', 'ঝড়ে যে ছাতা ধরল, সেই বন্ধু', 'দূরের চিঠি বুকে চেপে ধরে', 'accidentally: accidental + ly', 'amateurish: শেষে eur + ish', 'অপমান গিলে চুপ করে রইল', 'লাঠি হাতে চোরের পিছনে দৌড়', 'ফসল বেচে টাকা গুনছে', 'মাথার খুলি ফাঁকা বাক্স', 'প্রস্তাব শুনে মাথা নাড়ল', 'পচা জিনিস দেখে মুখ ঘোরাল', 'রেগে দু কথা শুনিয়ে দিল', 'বিদায় অনুষ্ঠানে মোটা চেক', 'দেওয়ালে পোস্টার: ভ্রূণ হত্যা অপরাধ', 'বাক্সে লেখা, সাবধানে ধরুন', 'ছায়া দেখেই মূর্ছা যায়', 'ঝকঝকে উঠোনে প্রণাম', 'commitment: mm, পরে একটা t', 'encyclopaedia: paedia মনে রাখো', 'রাস্তায় গাড়ির ব্রেকের দাগ', 'মুখোশের পেছনের ফন্দি ধরল', 'দুজন উল্টো দিকে আঙুল তোলে', 'বাড়ির গায়ে, বিক্রি হল', 'বই ছড়ানো, যেখান-সেখান পড়ছে', 'ভরা থালা সামনে, তবু মুখ ভার', 'লোহার স্কেলের মতো নিয়ম', 'একতারায় একই তার বাজে', 'দেওয়ালভরা ছবির ঘর', 'মুখ থামেই না', 'গোলাপ শুকোল, গান রইল', 'গাছ আগলে বসে, ফল পাকল', 'entrepreneur: শেষে eneur', 'facsimile: fac + simile', 'ফোন করে ডাক্তার আনাল', 'আকাশ কালো, ঝমঝম বৃষ্টি', 'আপেল কেটে দুই টুকরো', 'রূপ দেখে চোখে হৃদয়', 'বেসুরো ঢোল আর বাঁশি', 'রেফারি কোনো দলের নয়', 'ফুটন্ত হাঁড়িতে পা', 'নাচতে নাচতে হাওয়ায় ভাসছে', 'মা-মেয়ের DNA-র প্যাঁচ', 'পাথরের স্তর কেটে দেখছেন', 'খরগোশ বুদ্ধিতে সিংহ হারাল', 'বেশি প্রণাম, হাত পকেটে', 'fluorescent: আগে uo', 'haemorrhage: rrh পরপর', 'পরীক্ষার হলে কলম হাতে', 'বিপদে বন্ধুর কাঁধে হাত', 'বেড়া টপকে পরের জমিতে', 'গল্পে মশগুল, সময় ভুলে', 'সবাই হ্যাঁ, একজন না', 'ভেড়ার মতো পিছু পিছু চলে', 'আঙুরলতার আড়ালে ফিসফাস', 'বুক আর মন ঢেলে গাইছে', 'সংসদে সবাই পাকা চুল', 'থালার পর থালা সাবাড়', 'দৌড়ের পর মুখে হাসি', 'মেঘ সরে সূর্য বেরোল', 'indispensable: শেষে able', 'irrelevant: rr, শেষে vant', 'পতাকার পায়রা মানে শান্তি', 'মেয়ের হাসি অবিকল মায়ের', 'কৌতূহলে একে-তাকে প্রশ্ন', 'হাতে চাবি তুলে দিল', 'নেতা হ্যাঁ-ও বলেন, না-ও বলেন', 'মাপজোক করে বলল, হবে', 'কারখানার সব চাকা ঘুরছে', 'নীল ঘরে একা বসে', 'চোখ বুজে পায়েস চাখছে', 'ছোট্ট আমবাগান', 'রোমে গিয়ে রোমান পোশাক', 'কলমের খোঁচায় তলোয়ার পড়ল', 'psychology: শুরুতে চুপচাপ p', 'renaissance: nais, তারপর sance', 'ফাইল ঠেলে ফেরত দিল', 'সভার শেষে হঠাৎ হাজির', 'চোখ বুজে পিছনে হেলে পড়ল', 'কুকুর গেটে মালিকের অপেক্ষায়', 'কালো মাটিতে ঘন ফসল', 'ময়ূর-রঙা ঝলমলে পোশাক', 'গোলাপি গালে সকালের দৌড়', 'হাতের তালু চুলকায়, টাকা চাই', 'ডাম্বেল আর দড়ির ঘর', 'পাঁচ ঘরের ছোট্ট পাড়া', 'ভাঙা ডিম জোড়া লাগে না', 'আগুনে ঘিয়ের টিন উপুড়', 'sergeant: ser, তারপর geant', 'veterinary: veter + inary','পরীক্ষক চশমা এঁটে খাতা উল্টাচ্ছেন', 'বাবার টাকা হাওয়ায় ওড়াল', 'বন্ধুর মেডেল দেখে হাততালি', 'ছবির সামনে চোখের জল', 'ঢাল হাতে আগুনে ঝাঁপ', 'চাঁদ বিক্রির কথায় টাকা দিল', 'জড়িয়ে ধরে পিঠে ছুরি লুকোনো', 'হলুদ চশমায় সব হলুদ দেখে', 'গিন্নি বললে কর্তা ওঠেন-বসেন', 'প্রচলিত ধর্মমতে প্রশ্ন তুলল', 'কয়লা ঘষেও কালোই রইল', 'বিপদে কচ্ছপ খোলসে ঢুকল', 'absence: শেষে sence', 'acquire: q-এর আগে c', 'স্যাকরা সোনা গলিয়ে আংটি গড়ল', 'বাড়ির সামনে দিয়ে হেঁটে গেল', 'সাহায্য পেয়ে হাত জোড়', 'ধোঁয়ায় কাশতে কাশতে বুকে হাত', 'নাক আকাশে তুলে হাঁটে', 'এক থালায় পাঁচ রকম সবজি', 'মুড়ি-জল খেয়ে দিন কাটে', 'দরজায় নেকড়ে, রুটি দিয়ে ঠেকানো', 'চশমার ওপর দিয়ে সবাইকে ছোট দেখে', 'হলুদ ফিতেয় ঘেরা তদন্ত', 'কাটা আঙুলে নুন পড়ল', 'এক পকেট থেকে অন্য পকেটে', 'bizarre: একটা z, দুটো r', 'changeable: change-এর e থাকে', 'কাঁটাবন পেরিয়ে এল', 'বুড়ো বয়সের ভাঁড়ে কয়েন', 'টাকার পিছনে জিভ বের করে ছোটে', 'নতুন আইনের বোর্ড, মাথা চুলকায়', 'রাস্তায় পড়ে আছে গাছ', 'দাঁত খিঁচিয়ে তেড়ে আসা কুকুর', 'দুই আঙুল জড়িয়ে ফলের অপেক্ষা', 'দড়ি টানায় পা পিছলে যাচ্ছে', 'বাগানে ফুল আর সবজির চাষ', 'জলের গ্লাস দেখে আঁতকে ওঠা', 'সুচের বদলে কাঁটা দিয়ে কাঁটা', 'একা গাছতলায় শান্তিতে বই', 'desperate: মাঝে per', 'dilemma: একটা l, দুটো m', 'গয়নার পুঁটলি নিয়ে চোর হাওয়া', 'ভোরে ব্যাগ কাঁধে রওনা', 'গাছতলায় গরিব শিশুদের পাঠ', 'সমস্যা শুনে কাঁধ ঝাঁকাল', 'আহত পাখিকে জল দিচ্ছে', 'সাবানে ধোয়া ঝকঝকে হাত', 'অন্ধকার কুয়োর দিকে লাফ', 'রোজগার হাতে এলেই থালায় শেষ', 'বিমানবন্দরে বাক্স নিয়ে নতুন দেশে', 'নকল গোঁফ, ভুয়া পরিচয়', 'নাতিকে কোলে ঠাকুমার হাসি', 'পাতা নড়লেই চোর চমকায়', 'occasion: দুটো c, একটা s', 'parallel: মাঝে rr, পরে ll', 'মুঠি তুলে শত্রুর সামনে', 'কথা দিয়েছে, নড়বে না', 'মিষ্টির হাঁড়িতে ডুবে আছে', 'পা ঠুকে বলছে, যেতেই হবে', 'রাতে লুকিয়ে মাল পাচার', 'পাহাড়সমান ঢেউ', 'অচেনা হরফ দেখে মাথা ঘোরে', 'কফিনে শেষ পেরেক ঠকাস', 'কেল্লার ফটক ভাঙল না', 'খাড়া পাহাড়ের চূড়ায় কুঁড়েঘর', 'সাপকে বাটিতে দুধ দিচ্ছে', 'হাসিমুখে আয়নায় হাসিই ফেরে', 'possession: দুই জোড়া ss', 'recommend: একটা c, দুটো m', 'নতুন সচিব চেয়ারে বসলেন', 'গাদা খেয়ে পেটে হাত', 'নিমন্ত্রণের কার্ড হাতে দিল', 'পড়শির নতুন গাড়ি দেখে জ্বলছে', 'একটা দাগও নেই হিরেতে', 'হাজার বছরের পাথরের স্তম্ভ', 'কাঁচের দোকানে ষাঁড় ঢুকল', 'নিজের ঢাক নিজে পেটায়', 'ফিসফিস, কেউ শুনতে পেল না', 'হাজার বকুনিতেও একই দুষ্টুমি', 'নিজের ফাঁদে নিজেই পড়ল', 'এক ঢিল, দুটো আম পড়ল', 'lightning: light-এর পরে ning', 'weird: আগে e, পরে i', 'স্কুলের গেট দেখিয়ে দিল', 'স্কুলের টেবিলে খাতা দেখছেন', 'সিনিয়রের পিছনের টুলে বসে', 'পরিশ্রমের চাবিতে তালা খুলল', 'গুরুজনকে জিভ ভেঙাল', 'ডাল কাটছে, যেটায় বসে আছে', 'দিদিমণির প্রিয় ছাত্রটি', 'দোলনায় রুপোর চামচ', 'রাত হল, তবু কোদাল থামে না', 'কাপড়ে কালি, ওঠে না', 'চার মাথা, চার দিকে আঙুল', 'টাকার বস্তা নিয়ে মারামারি', 'truly: true-এর e বাদ', 'rhythm: rh, y, th, m','যেতে যেতে একঝলক তাকাল', 'টেস্টটিউবে নিখুঁত রং মেশাচ্ছে', 'হাত ফসকে কাচের গ্লাস চুরমার', 'টিয়ার মতো বকবক থামে না', 'রুটিওয়ালা ডজনে একটা বেশি দিল', 'মোমবাতির দুই মাথায় আগুন', 'থালায় পাথরের মতো রুটি', 'সূর্য ডুববেই, আটকানো যায় না', 'ধোঁয়া দেখে বালতি নিয়ে ছুটল', 'কেক খেয়ে খালি প্লেটে তাকিয়ে', 'g-এর পরে ine', 'দুটো c, শেষে ede', 'ভোরের আলোর দিকে হাত জোড়', 'আঙুল তুলে দাঁত বের করে হাসছে', 'ক্ষয়ে যাওয়া ফিতে একই গান বাজায়', 'সব বাজনা এক সুরে', 'মুঠো খোলে না, কয়েন ভেতরে', 'জল চেয়ে গোটা পাড়া চিৎকার', 'প্রতিটা তির ঠিক মাঝখানে', 'হলে পায়চারি করে নজর রাখছেন', 'বইয়ের পাহাড়ে ঢুলছে, বল পড়ে আছে', 'আপেল দেখে ডাক্তার ফিরে গেলেন', 'দুটো c', 'দুটো c, একটা m', 'না দেখেই লাফিয়ে রায় দিল', 'সাজগোজ করে আগেই তৈরি', 'ভাঁড়ের কাণ্ডে পেটে খিল', 'মরুভূমিতে জল দেখা, কাছে গেলে বালি', 'পাথরের মতো অটল, যাবেই', 'পরিকল্পনার কাগজ ধোঁয়া হয়ে গেল', 'সবাই মিলে ঠেলেও হারাতে পারল না', 'সিলমোহর পড়ে গেছে, আর বদল নেই', 'ঝুড়ি পড়ল, সব ডিম ভাঙল', 'হাসিমুখের পিছনে লুকোনো ছুরি', 'শুরুতে একটা l, মাঝে g', 'দুটো l', 'খালি বাটি, চামচ ঠুকছে', 'দোষীর হাতে জরিমানার রসিদ', 'ছাতায় জল গড়িয়ে যায়, ঢোকে না', 'কাগজ হারিয়ে মুখে মুখে বানাল', 'অফিসের টাকায় নিজের বাড়ি', 'গোলমালের ফাঁকে ছিপ ফেলল', 'ফেরিওয়ালা গ্রাম থেকে গ্রামে', 'দরকার নেই, তবু চামচ পকেটে', 'গভীর নদীতে কোনো শব্দ নেই', 'সিন্দুক খুলছে অনুশীলনের চাবিতে', 'lio-তে o', 'দুটো n, e থাকে', 'গান শুনলেই মাথা দোলে', 'গরু সারাদিন ঘাস চিবোচ্ছে', 'সাত দিন ধরে বৃষ্টি থামে না', 'স্যুটের সঙ্গে হাওয়াই চটি', 'দুজনের হাতে খোলা ছুরি', 'ঘরময় তাস ছড়ানো', 'শব্দের পাহাড়ে বসে অভিধান লিখছেন', 'টাকার থলি দেখলেই তলোয়ার তোলে', 'রোদ দেখেও ব্যাগে ছাতা', 'আগে no, পরে ma', 'শেষে ique', 'জানলায় বসে দীর্ঘশ্বাস', 'চা ঠান্ডা, সে ভাবনায় ডুবে', 'বাইরে হইচই, সে টিভিই দেখছে', 'গ্রামের নিজস্ব ধানের বীজ', 'সাদা কাগজে কালো কালিতে সই', 'সারা গায়ে কালশিটে', 'মেশিন থেকে ঝনঝন কয়েন', 'পাহাড়ে সন্ন্যাসীদের শান্ত আশ্রম', 'i-এর পরে e', 'আগে a, পরে e', 'ঝড়েও মালিকের পাশে দাঁড়িয়ে', 'থানায় ফোন করে খবর দিল', 'শুয়ে শুয়ে হাই, জলটাও আনে না', 'বই উল্টো করে ধরেছে', 'আতস কাচে পুরনো পয়সা', 'কাগজে ছবির নিচে শোকবার্তা', 'cious দিয়ে শেষ', 'শেষে চুপচাপ n','অঙ্ক কষে মাথায় বাতি জ্বলল', 'খাতায় ঝুঁকে নাম টুকছে', 'জল না পেয়ে গাছ শুকিয়ে গেল', 'হাত তুলে বলল, মানি না', 'পেরেক মারতে গিয়ে আঙুলে বাড়ি', 'শিশু যা মনে তাই বলে', 'দড়ির দুই মাথা টেনে গিঁট', 'বুকে হাত রেখে সব বলে দিল', 'দূরবিনে পাখি দেখছেন', 'এক বাড়িতে অনেক শিশু', 'দুটো c', 'দুটো c, একটা m', 'q-এর আগে c', 'acq দিয়ে শুরু, দুটো t', 'মাথা নুইয়ে ধন্যবাদ', 'দুই রেললাইন পাশাপাশি', 'বিড়াল পিঠ ফুলিয়ে ফোঁস', 'শামুক পাতায় চুপচাপ', 'আকাশ-পাতাল ঠেলছে', 'চারপাশে বইয়ের দেওয়াল', 'পায়রা হাতে যুদ্ধ থামাচ্ছে', 'এক শিশিতে সব রোগ সারে', 'ঘোড়া চুরির পর তালা দিচ্ছে', 'যে ডালে বসে সেটাই কাটছে', 'দুটো p', 'ss, তারপর ci', 'শেষে ance', 'দুটো g', 'সবাই এক থালা থেকে নিচ্ছে', 'ভেজা কুকুরছানা দেখে মন গলল', 'মাকড়সা চুপিচুপি জাল পাতে', 'নুন ছাড়া ডাল মুখে রোচে না', 'যা ছোঁয় তাই সোনা', 'খড়ের গাদায় সুচ খুঁজছে', 'গাছ-নদী সবকিছুকে প্রণাম', 'ফেরার তারিখ লিখে ছাড়ল', 'দুটো r', 'শেষে ent', 'v-এর পরে e', 'cuit দিয়ে শেষ', 'que দিয়ে শেষ', 'একটাই t', 'মাঝের বড় চেয়ারে সভাপতি', 'চায়ের কাপ টানল, কফি ঠেলল', 'কানে ফিসফিস করে ঝগড়া লাগাল', 'ঘুষি পাকিয়ে চোখ রাঙাল', 'কাগজে বড় কাটা চিহ্ন', 'কুঁড়িতেই কাঁচি', 'আদালতে পিতা হত্যার মামলা', 'বোর্ডে পড়ানোর কৌশল', 'bureau আগে', 'দুটো b', 'শেষে enge', 'l-এর পরেই ry', 'মাঝে o আছে', 'cion দিয়ে শেষ', 'দরজায় হাত আড়াআড়ি', 'টর্চ ফেলে ফাইল ঘাঁটছে', 'বাঘের গুহায় টর্চ হাতে ঢুকল', 'ছেঁড়া দড়িতে ঝুলছে', 'শত্রুর দিকে পাতার ডাল বাড়াল', 'জঙ্গল পেরিয়ে রোদে এল', 'জেব্রা ক্রসিংয়ে হাঁটছে', 'রোদেও ছাতা, বলে বৃষ্টি হবেই', 'দুটো l', 'শেষে ce', 'দুটো m', 'দুটো m', 'দুটো m, একটা t', 'দুটো s', 'বুক ফুলিয়ে পদক দেখাচ্ছে', 'চোখ বুজে অঙ্ক কষে', 'গান গাইতে গাইতে হাসছে', 'গরমে এলিয়ে পড়েছে', 'নীল চাঁদ উঠলে তবে আসে', 'বাক্স খুলতেই ভূতের দল', 'হাসপাতাল বানিয়ে দিলেন', 'খাতায় টিকিট সাঁটছে', 'দুটো l', 'm আর t-এর মাঝে p', 'শেষে ant', 'convene থেকে এসেছে', 'পরপর দুটো o', 'শেষে ent', 'কথার তির ঠিক বিষয়ে লাগল', 'ওষুধের তাক খুঁজে হতাশ', 'ফোন ধরলে আর ছাড়ে না', 'অন্যের বাগান মাড়িয়ে দিল', 'শেষ টুকরো ছাড়া ধাঁধা অপূর্ণ', 'গাড়ি সামনে, ঘোড়া পেছনে', 'আয়নায় মুখ দেখে ধ্বনি বলছে', 'বন্ধুর খাতা টুকে নিজের নাম', 'শেষে ous', 'cruel + ty', 'c-এর পরে ei', 'dele দিয়ে শুরু', 'b-এর পরে e', 'mea, তারপর nour'];A.forEach((x,i)=>x.t=T[i]);A.forEach(x=>{if(x.k=='W'&&x.x[1])x.t=x.x[1]});
+const X=`Infanticide|ইনফ্যান্টিসাইড|শিশু হত্যা|👶⚖️|murder of an infant|আদালতে শিশু হত্যার মামলা
+Inflammable|ইনফ্ল্যামেবল|দাহ্য|⛽🔥|liable to catch fire easily|পেট্রোলের ড্রামে আগুনের চিহ্ন
+Intelligible|ইন্টেলিজিবল|বোধগম্য|💬💡|that which can be understood|পরিষ্কার কথা, সবাই মাথা নাড়ল
+Introvert|ইন্ট্রোভার্ট|অন্তর্মুখী|🐢📖|one who does not express himself freely|ভিড় থেকে দূরে একা বই পড়ে
+Invulnerable|ইনভালনারেবল|অভেদ্য|🛡️🏹|one that cannot be wounded|তির লেগে ঠিকরে গেল
+Juxtapose|জাক্সটাপোজ|পাশাপাশি রাখা|🖼️🖼️|to place a thing beside another|দুটো ছবি গায়ে গায়ে টাঙাল
+Massacre|ম্যাসাকার|গণহত্যা|🕯️🕯️|killing of a large number of people|স্মৃতিস্তম্ভে সারি সারি মোমবাতি
+Megalomania|মেগালোম্যানিয়া|আত্মগরিমার ভ্রম|👑🎈|delusion about one's greatness|নিজেকে রাজা ভেবে বুক ফোলায়
+Manuscript|ম্যানুস্ক্রিপ্ট|পাণ্ডুলিপি|✍️📜|a matter written by hand|হাতে লেখা পাতার বান্ডিল
+Matricide|ম্যাট্রিসাইড|মাতৃহত্যা|👩⚖️|murder of one's mother|আদালতে মা হত্যার মামলা
+Memento|মেমেন্টো|স্মৃতিচিহ্ন|🐚🎁|something kept to remember a person or event|পুরীর ঝিনুক যত্নে রাখা
+Millennium|মিলেনিয়াম|সহস্রাব্দ|1️⃣0️⃣0️⃣0️⃣|a period of a thousand years|হাজার মোমবাতির কেক
+Misogamist|মিসোগ্যামিস্ট|বিবাহবিদ্বেষী|💍🙅|one who hates marriage|বিয়ের কার্ড ছিঁড়ে ফেলল
+Monarchy|মনার্কি|রাজতন্ত্র|🤴🏰|government by a king or queen|সিংহাসনে মুকুট পরা রাজা
+Morgue|মর্গ|লাশঘর|🏥❄️|place where dead bodies are kept for identification|ঠান্ডা ঘরে নাম লেখা ট্যাগ
+Namesake|নেমসেক|একই নামের ব্যক্তি|📛📛|a person having the same name as another|ক্লাসে দুই রাহুল একসঙ্গে সাড়া দিল
+Narcissist|নার্সিসিস্ট|আত্মপ্রেমী|🪞😘|a lover of oneself|আয়না থেকে চোখ সরে না
+Naive|নাইভ|সরল|🐣🙂|one having natural simplicity|যা শোনে তাই বিশ্বাস করে
+Novice|নভিস|শিক্ষানবিশ|🔰🚲|one who is inexperienced|প্রথম দিন সাইকেলে টলমল
+Octogenarian|অক্টোজিনেরিয়ান|অশীতিপর|8️⃣0️⃣👴|one who is in eighties|আশি লেখা কেকের সামনে দাদু
+Oligarchy|অলিগার্কি|গোষ্ঠীতন্ত্র|👥👑|government by a few persons|টেবিলে কয়েকজন মিলে দেশ চালায়`.split('\n');
+[2,2,2,2,3,4,6].reduce((i,n,j)=>{X.slice(i,i+n).forEach(l=>{const f=l.split('|'),o={k:'O',d:50+j,w:f[0],s:f[1],m:f[2],p:f[3],x:[f[4]],t:f[5]};D[49+j].push(o);A.push(o)});return i+n},0);
+D.forEach(d=>d.sort((a,b)=>'VPSIORW'.indexOf(a.k)-'VPSIORW'.indexOf(b.k)));
+`P|Care of|কেয়ার অভ|যত্ন নেওয়া|🩺🤲|মা রোগা ছেলেকে ওষুধ খাওয়াচ্ছেন
+P|Differ on|ডিফার অন|কোনো বিষয়ে ভিন্নমত|🗣️↔️|এক প্রশ্নে দুজনের দুই মত
+S|Rage|রেজ|প্রচণ্ড রাগ|😡🌋|রাগে কেটলির মতো ধোঁয়া বেরোচ্ছে|Violent anger|ভায়োলেন্ট অ্যাঙ্গার|Calmness|কামনেস
+S|Daunt|ডন্ট|ভয় দেখানো|👹😨|দৈত্য দেখে পা থমকে গেল|Intimidate|ইন্টিমিডেট|Encourage|এনকারেজ
+I|Through thick and thin|থ্রু থিক অ্যান্ড থিন|সুখে-দুঃখে|🤝⛈️|রোদ-ঝড়ে দুই বন্ধু একসঙ্গে|in good and bad times
+I|To eat humble pie|টু ইট হাম্বল পাই|ভুল স্বীকার করে ক্ষমা চাওয়া|🥧🙇|মাথা নিচু করে পিঠে খাচ্ছে|to admit an error and be apologetic
+O|Omniscient|অমনিসিয়েন্ট|সর্বজ্ঞ|🧠🌌|সব প্রশ্নের উত্তর জানা ঋষি|one who knows everything
+O|Omnipresent|অমনিপ্রেজেন্ট|সর্বত্র বিরাজমান|🌍👁️|সব জানলায় একই মুখ|one who is present everywhere
+O|Polyglot|পলিগ্লট|বহুভাষাবিদ|🗣️🌐|এক মুখে পাঁচ ভাষা|one who speaks many languages
+O|Somnambulist|সমনামবুলিস্ট|ঘুমে হাঁটা লোক|😴🚶|চোখ বোজা, তবু ছাদে হাঁটছে|a person who walks in sleep
+O|Posthumous|পস্টিউমাস|মরণোত্তর|🕯️📘|লেখকের মৃত্যুর পর বই বেরোল|born after the father's death or published after the author's death
+O|Soliloquy|সলিলোকুই|স্বগতোক্তি|🎭💬|মঞ্চে একা নিজের সঙ্গে কথা|a speech made when one is alone
+W|Perceive|পারসিভ|উপলব্ধি করা|👁️💡|c-এর পরে ei|Percieve
+W|Temporary|টেম্পোরারি|অস্থায়ী|⛺⏳|por-এর পরে ary|Temporery
+=
+P|Pleased with|প্লিজড উইথ|সন্তুষ্ট|😊👍|খবর শুনে স্যার হাসলেন
+P|Wait for|ওয়েট ফর|অপেক্ষা করা|🚉⌚|প্ল্যাটফর্মে ট্রেনের দিকে চেয়ে
+S|Meticulous|মেটিকুলাস|খুঁতহীন যত্নশীল|🔍🧵|আতস কাচে প্রতিটা সেলাই দেখছে|Thorough|থরো|Careless|কেয়ারলেস
+S|Boast|বোস্ট|বড়াই করা|🦚📢|মেডেল ঝুলিয়ে ঢাক পেটাচ্ছে|Brag|ব্র্যাগ|Be ashamed|বি অ্যাশেমড
+I|To sit on the fence|টু সিট অন দ্য ফেন্স|নিরপেক্ষ বা দোমনা থাকা|🧍🚧|বেড়ায় বসে দুদিকে তাকায়|to remain neutral or hesitate between two decisions
+I|Wild goose chase|ওয়াইল্ড গুস চেজ|বৃথা চেষ্টা|🪿🏃|বুনো হাঁস ধরতে মিছে দৌড়|a futile effort
+O|Bibliophile|বিবলিওফাইল|গ্রন্থপ্রেমী|📚😍|বই বুকে জড়িয়ে ঘুমায়|a lover of books
+O|Bigot|বিগট|ধর্মান্ধ|🙉🛐|কান বন্ধ, নিজের মতই ঠিক|one filled with prejudiced opinion in religious matters
+O|Blasphemy|ব্লাসফেমি|ধর্মনিন্দা|🗯️🛕|মন্দিরে দাঁড়িয়ে কটু কথা|speaking disrespectfully about sacred things
+O|Cache|ক্যাশ|গোপন অস্ত্রভাণ্ডার|📦💣|মেঝের নিচে লুকোনো বাক্স|a place where ammunition is hidden
+O|Caravan|ক্যারাভ্যান|যাত্রীদল|🐪🐪|মরুভূমিতে সারি বেঁধে উট|a group of people travelling with their vehicles or animals
+O|Carnivorous|কার্নিভোরাস|মাংসাশী|🦁🍖|সিংহ শুধু মাংস খায়|one who feeds on flesh
+W|Mandatory|ম্যান্ডেটরি|বাধ্যতামূলক|📌❗|man-da-tory|Mandatary
+W|Manageable|ম্যানেজেবল|সামলানো যায় এমন|🧺👌|manage-এর e থাকে|Managable
+=
+P|Want of|ওয়ান্ট অভ|অভাব|👛🕳️|খালি থলি উল্টে দেখাচ্ছে
+P|Suffer from|সাফার ফ্রম|ভোগা|🤒🛏️|জ্বরে কাঁথা মুড়ি দিয়ে শুয়ে
+S|Nefarious|নিফেরিয়াস|দুষ্ট, জঘন্য|🦹🌑|আঁধারে ফন্দি আঁটছে|Wicked|উইকেড|Honest|অনেস্ট
+S|Notorious|নটোরিয়াস|কুখ্যাত|📰😈|থানার পোস্টারে চেনা মুখ|Infamous|ইনফেমাস|Noble|নোবল
+I|Show a clean pair of heels|শো আ ক্লিন পেয়ার অভ হিলস|পালিয়ে যাওয়া|👟💨|শুধু গোড়ালি দেখা যাচ্ছে|to run away
+I|Show the white feather|শো দ্য হোয়াইট ফেদার|ভীরুতা দেখানো|🪶😰|সাদা পালক ফেলে পিছু হটল|to behave like a coward
+O|Chauffeur|শফার|গাড়িচালক|🚘🧢|টুপি পরে মালিকের গাড়ি চালায়|one who drives a motor car
+O|Philistine|ফিলিস্টাইন|শিল্প-সাহিত্যে উদাসীন|🖼️🥱|দামি ছবির সামনে হাই তোলে|a person who is indifferent to art and literature
+O|Sacrilege|স্যাক্রিলেজ|পবিত্র বস্তুর অবমাননা|🛕💥|উপাসনাস্থল ভাঙচুর|violating the sanctity of religious places or objects
+O|Stoic|স্টোইক|সুখে-দুঃখে নির্বিকার|🗿😐|ঝড়েও মুখের ভাব বদলায় না|a person indifferent to the pains and pleasures of life
+O|Zealot|জেলট|অতি উৎসাহী সমর্থক|📣🔥|দিনরাত দলের পতাকা নাড়ে|one with uncompromising enthusiasm for a cause
+O|Amphibians|অ্যামফিবিয়ানস|উভচর|🐸🌊|ব্যাঙ জলেও, ডাঙাতেও|animals that can live on land and water
+W|Tournament|টুর্নামেন্ট|প্রতিযোগিতা|🏆⚽|tour + na + ment|Tournment
+W|Measurable|মেজারেবল|পরিমাপযোগ্য|📏✅|measure-এর e বাদ, able যোগ|Measureable
+=
+P|Prevail on|প্রিভেইল অন|রাজি করানো|🗣️🤝|অনেক বুঝিয়ে দলে টানল
+P|Repent of|রিপেন্ট অভ|অনুতপ্ত হওয়া|😔🙏|কান ধরে ভুল মানছে
+S|Opulence|অপুলেন্স|প্রাচুর্য|💎🏰|সোনার ঝাড়বাতি|Affluence|অ্যাফ্লুয়েন্স|Poverty|পভার্টি
+S|Parsimonious|পার্সিমোনিয়াস|কৃপণ|🪙✊|এক টাকাও ছাড়ে না|Frugal|ফ্রুগাল|Extravagant|এক্সট্রাভ্যাগ্যান্ট
+S|Pertinent|পার্টিনেন্ট|প্রাসঙ্গিক|🎯💬|প্রশ্ন ঠিক বিষয়ে|Relevant|রেলেভ্যান্ট|Irrelevant|ইরেলেভ্যান্ট
+S|Pragmatic|প্র্যাগম্যাটিক|বাস্তববাদী|🧰🧠|স্বপ্ন নয়, হিসেব করে|Practical|প্র্যাকটিক্যাল|Idealistic|আইডিয়ালিস্টিক
+S|Precarious|প্রিকেরিয়াস|অনিশ্চিত, বিপজ্জনক|🪨😰|খাদের ধারে পাথর দুলছে|Insecure|ইনসিকিওর|Stable|স্টেবল
+S|Predicament|প্রিডিকামেন্ট|উভয়সংকট|🔀😟|দুই বন্ধ দরজার মাঝে|Dilemma|ডিলেমা|Solution|সলিউশন
+I|Storm in a tea cup|স্টর্ম ইন আ টি কাপ|তুচ্ছ ব্যাপারে হইচই|☕🌪️|চায়ের কাপে ঝড়|a fuss over a trifle
+I|To be in the doldrums|টু বি ইন দ্য ডোলড্রামস|মনমরা থাকা|⛵😞|হাওয়া নেই, নৌকা থমকে|to be in low spirits
+O|Cytology|সাইটোলজি|কোষবিদ্যা|🔬🧫|অণুবীক্ষণে কোষ দেখছে|the study of cells
+O|Effeminate|এফিমিনেট|মেয়েলি স্বভাবের পুরুষ|🧔🪞|পুরুষের চালচলনে মেয়েলি ভাব|a man who is womanish in his habits
+W|Vaccine|ভ্যাকসিন|টিকা|💉🛡️|দুটো c|Vaccin
+W|Syringe|সিরিঞ্জ|ইনজেকশনের পিচকারি|💉💧|sy দিয়ে শুরু|Syrinje
+=
+P|Succeed in|সাকসিড ইন|সফল হওয়া|🏆🎉|পাহাড়চূড়ায় পতাকা
+P|Succumb to|সাকাম টু|আঘাতে মারা যাওয়া বা হার মানা|🏥🕯️|আঘাত আর সামলাতে পারল না
+S|Preposterous|প্রিপস্টেরাস|হাস্যকর রকম অযৌক্তিক|🐘🌳|হাতি নাকি গাছে চড়ে|Ridiculous|রিডিকিউলাস|Reasonable|রিজনেবল
+S|Probity|প্রোবিটি|সততা|⚖️😇|হারানো থলি ফেরত দিল|Integrity|ইন্টেগ্রিটি|Duplicity|ডুপ্লিসিটি
+S|Pugnacious|পাগনেশাস|ঝগড়াটে|🥊😠|কথায় কথায় ঘুষি তোলে|Quarrelsome|কোয়ারেলসাম|Peaceful|পিসফুল
+S|Reckless|রেকলেস|বেপরোয়া|🏍️💨|চোখ বুজে বাইক ছোটায়|Rash|র‍্যাশ|Careful|কেয়ারফুল
+S|Reluctant|রিলাকট্যান্ট|অনিচ্ছুক|🐢🙅|পা টেনে টেনে স্কুলে|Unwilling|আনউইলিং|Enthusiastic|এনথুজিয়াস্টিক
+S|Remorse|রিমোর্স|অনুশোচনা|😞💧|ভাঙা কাচ দেখে চোখে জল|Regret|রিগ্রেট|Satisfaction|স্যাটিসফ্যাকশন
+I|Tooth and nail|টুথ অ্যান্ড নেইল|প্রাণপণে|🦷💅|দাঁত-নখ দিয়ে লড়ছে|with all one's power
+I|Turn a deaf ear|টার্ন আ ডেফ ইয়ার|কান না দেওয়া|🙉📢|ডাকলেও মুখ ঘোরায়|to ignore what one says
+O|Egotist|ইগোটিস্ট|আত্মকথা-প্রচারক|🗣️🏅|শুধু নিজের কীর্তি শোনায়|one who often talks of his achievements
+O|Epicure|এপিকিওর|ভোজনবিলাসী|🍷🍛|চোখ বুজে স্বাদ নিচ্ছে|one devoted to the pleasure of eating and drinking
+W|Symptom|সিম্পটম|রোগলক্ষণ|🤒🔎|m-এর পরে p|Symtom
+W|Thermometer|থার্মোমিটার|তাপমাপক যন্ত্র|🌡️🤒|thermo + meter|Thermameter
+=
+P|Sympathise with|সিমপ্যাথাইজ উইথ|সমবেদনা জানানো|🫂😢|শোকার্ত বন্ধুর কাঁধে হাত
+P|Tide over|টাইড ওভার|সংকট কাটিয়ে ওঠা|🌊⛵|ঢেউ পেরিয়ে নৌকা পাড়ে
+S|Repudiate|রিপিউডিয়েট|অস্বীকার করা|✋📄|চুক্তির কাগজ ঠেলে দিল|Disclaim|ডিসক্লেম|Accept|অ্যাকসেপ্ট
+S|Serene|সিরিন|শান্ত|🏞️🕊️|স্থির দিঘি|Tranquil|ট্র্যাঙ্কুইল|Turbulent|টার্বুলেন্ট
+S|Sordid|সর্ডিড|নোংরা|🗑️🪰|আবর্জনাভরা গলি|Filthy|ফিলদি|Clean|ক্লিন
+S|Stagnant|স্ট্যাগন্যান্ট|স্থির, বদ্ধ|🦟💧|জমা জলে মশা|Motionless|মোশনলেস|Flowing|ফ্লোয়িং
+I|Under the weather|আন্ডার দ্য ওয়েদার|অসুস্থ বোধ করা|🤧🌧️|চাদর মুড়ি দিয়ে হাঁচছে|feeling unwell
+I|Yellow journalism|ইয়েলো জার্নালিজম|চটকদার সাংবাদিকতা|📰📣|হলুদ কাগজে রগরগে খবর|publishing sensational and unscrupulous news
+O|Epilogue|এপিলগ|উপসংহার ভাষণ|🎭🔚|পর্দা পড়ার আগে শেষ কথা|a concluding speech at the end of a play
+O|Ethnology|এথনোলজি|জাতিতত্ত্ব|🌍👥|নানা জনগোষ্ঠীর ছবি মেলাচ্ছে|the study of human races
+O|Etymology|এটিমোলজি|শব্দের ব্যুৎপত্তিবিদ্যা|🔤🌳|শব্দের শিকড় খুঁজছে|the study of the origin and history of words
+O|Hedonist|হিডোনিস্ট|ভোগবাদী|🏖️🍹|আরাম-ফুর্তিই সব|one who believes pleasure is the most important thing
+W|Temperament|টেম্পারামেন্ট|মেজাজ|😤😌|per-এর পরে a|Temperment
+W|Surrender|সারেন্ডার|আত্মসমর্পণ|🏳️🙌|দুটো r|Surender
+=
+P|Satisfied with|স্যাটিসফায়েড উইথ|সন্তুষ্ট|😌📈|রিপোর্ট দেখে মাথা নাড়লেন
+P|Tolerant of|টলারেন্ট অভ|সহনশীল|🧘👂|উল্টো মতও শান্তভাবে শুনছে
+S|Surreptitious|সারেপটিশাস|গোপন|🤫🌃|পা টিপে চিঠি সরাল|Secret|সিক্রেট|Open|ওপেন
+S|Venerable|ভেনারেবল|শ্রদ্ধেয়|👴🌸|সবাই প্রণাম করছে|Esteemed|এস্টিমড|Dishonourable|ডিসঅনারেবল
+S|Vigilant|ভিজিল্যান্ট|সতর্ক|🔦👀|রাতভর পাহারা|Watchful|ওয়াচফুল|Negligent|নেগলিজেন্ট
+S|Tedious|টিডিয়াস|ক্লান্তিকর|🥱📚|একই খাতা একশোবার|Tiring|টায়ারিং|Stimulating|স্টিমুলেটিং
+I|Slow coach|স্লো কোচ|অলস, ঢিলে লোক|🐌🧍|সবাই পৌঁছাল, সে রাস্তায়|a lazy man
+I|Take one to task|টেক ওয়ান টু টাস্ক|বকুনি দেওয়া|👨‍🏫☝️|স্যার আঙুল তুলে ধমকাচ্ছেন|to rebuke someone
+O|Optimist|অপটিমিস্ট|আশাবাদী|🌞🙂|মেঘেও রোদ দেখে|one who looks at the bright side of things
+O|Orator|অরেটর|বাগ্মী|🎤👏|ভাষণে সভা মুগ্ধ|one who makes eloquent public speeches
+O|Veteran|ভেটেরান|অভিজ্ঞ প্রবীণ|🎖️👴|বহু বছরের পাকা হাত|one with long experience in any occupation
+O|Widower|উইডোয়ার|বিপত্নীক|👨🕯️|স্ত্রীর ছবিতে মালা দিচ্ছেন|a man whose wife is dead
+W|Twelfth|টুয়েলফথ|দ্বাদশ|1️⃣2️⃣|lf তারপর th|Twelth
+W|Sincerity|সিনসিয়ারিটি|আন্তরিকতা|🤝💛|cer মনে রাখো|Sincerety
+=
+P|Restrain from|রিস্ট্রেইন ফ্রম|সংযত বা বিরত রাখা|✋😤|হাত ধরে থামাল
+P|Revenge on|রিভেঞ্জ অন|প্রতিশোধ|⚔️😠|পুরনো হিসেব মেটাচ্ছে
+S|Prolific|প্রলিফিক|ফলপ্রসূ, বহুপ্রসূ|🌳🍎|ডাল ভরা ফল|Fertile|ফার্টাইল|Sterile|স্টেরাইল
+S|Prominent|প্রমিনেন্ট|বিশিষ্ট|🌟🧍|ভিড়ে সবার আগে চোখে পড়ে|Famous|ফেমাস|Unimportant|আনইম্পর্ট্যান্ট
+I|Small fry|স্মল ফ্রাই|নগণ্য লোক|🐟🔍|জালে শুধু চুনোপুঁটি|an insignificant person
+I|Smell a rat|স্মেল আ র‍্যাট|সন্দেহ করা|👃🐀|নাক কুঁচকে কিছু টের পেল|to suspect something wrong
+O|Samaritan|সামারিটান|পরোপকারী|🩹🤲|আহত পথিককে তুলে নিল|one who helps the needy and the helpless
+O|Sanatorium|স্যানাটোরিয়াম|স্বাস্থ্যনিবাস|🏥🌲|পাহাড়ে রোগী সেরে উঠছে|a place for the sick to recover health
+W|Deceive|ডিসিভ|ঠকানো|🎭|c-এর পরে ei|Decieve
+W|Dependence|ডিপেনডেন্স|নির্ভরতা|🤝|শেষে ence|Dependance
+W|Dictionary|ডিকশনারি|অভিধান|📖|tion + ary|Dictionery
+W|Fulfil|ফুলফিল|পূরণ করা|✅|দুই জায়গায় একটা l|Fullfil
+W|Hesitate|হেজিটেট|ইতস্তত করা|🤔|s-এর পরে i|Hesetate
+W|Immerse|ইমার্স|ডুবিয়ে রাখা|🛁|দুটো m|Imerse
+=
+P|Rob of|রব অভ|কেড়ে নেওয়া|🥷👛|থলি ছিনিয়ে পালাল
+P|Sick of|সিক অভ|বিরক্ত|😩🔁|একই খাবারে মুখ ভার
+S|Nimble|নিম্বল|চটপটে|🐒⚡|এক লাফে ডাল বদল|Agile|অ্যাজাইল|Lethargic|লেথার্জিক
+S|Superfluous|সুপারফ্লুয়াস|অতিরিক্ত, অনাবশ্যক|☂️☂️|এক মাথায় দুটো ছাতা|Surplus|সারপ্লাস|Indispensable|ইনডিসপেনসেবল
+I|Swan song|সোয়ান সং|শেষ কীর্তি বা পরিবেশনা|🦢🎶|শিল্পীর বিদায়ী গান|the final performance of an artist
+I|Take to one's heels|টেক টু ওয়ানস হিলস|পালানো|🏃💨|জুতো হাতে চম্পট|to run away
+O|Teetotaller|টিটোটালার|মদ্যপান বর্জনকারী|🚫🍺|গ্লাস উল্টে রাখে|one who abstains from alcoholic drinks
+O|Truant|ট্রুয়ান্ট|স্কুল বা কাজ পালানো লোক|🎒🌳|ক্লাস ফেলে গাছে|one who stays away from school or work without permission
+W|Incredible|ইনক্রেডিবল|অবিশ্বাস্য|😲|শেষে ible|Incredable
+W|Indigestion|ইনডাইজেশন|বদহজম|🤢|di, তারপর ges|Indigession
+W|Irreparable|ইরেপারেবল|অপূরণীয়|💔|দুটো r|Irrepairable
+W|Kidnapped|কিডন্যাপড|অপহৃত|🚐|দুটো p|Kidnaped
+W|Laboratory|ল্যাবরেটরি|পরীক্ষাগার|🧪|bor-এর পরে a|Labratory
+W|Literature|লিটারেচার|সাহিত্য|📚|একটা t, তারপর er|Litrature
+=
+P|Stare at|স্টেয়ার অ্যাট|একদৃষ্টে তাকানো|👀😳|চোখের পলক পড়ে না
+P|Quick at|কুইক অ্যাট|চটপটে|⚡🧮|নিমেষে অঙ্ক শেষ
+S|Ruthless|রুথলেস|নির্মম|🗡️🧊|কান্নাতেও গলে না|Merciless|মার্সিলেস|Tender|টেন্ডার
+S|Renovate|রেনোভেট|সংস্কার করা|🏚️🛠️|পুরনো বাড়িতে নতুন রং|Revamp|রিভ্যাম্প|Destroy|ডেস্ট্রয়
+I|The pros and cons|দ্য প্রোস অ্যান্ড কনস|সুবিধা-অসুবিধা|⚖️📝|দুই কলামে হিসেব|the various aspects of a matter in detail
+I|Turn over a new leaf|টার্ন ওভার আ নিউ লিফ|ভালোর দিকে বদলানো|📖🌱|খাতার নতুন পাতা ওল্টাল|to change for the better
+O|Usurer|ইউজারার|চড়া সুদের মহাজন|💰📈|খাতায় সুদ চড়ছে|one who lends money at very high rates
+O|Utopia|ইউটোপিয়া|কল্পরাজ্য|🌈🏝️|যেখানে কোনো দুঃখ নেই|an imaginary land with a perfect social order
+W|Museum|মিউজিয়াম|জাদুঘর|🏛️|শেষে eum|Musium
+W|Physique|ফিজিক|দেহের গঠন|💪|শেষে que|Physic
+W|Quotation|কোটেশন|উদ্ধৃতি|❝|quo দিয়ে শুরু|Quotetion
+W|Refrigerator|রেফ্রিজারেটর|ফ্রিজ|🧊|g-এর আগে d নেই|Refridgerator
+W|Satellite|স্যাটেলাইট|উপগ্রহ|🛰️|একটা t, দুটো l|Sattelite
+W|Sufficient|সাফিশিয়েন্ট|যথেষ্ট|👌|cient|Sufficent
+=
+P|Quarrel with|কোয়ারেল উইথ|ঝগড়া করা|😠🗣️|দুই বন্ধুর তুমুল তর্ক
+P|Weak in|উইক ইন|কাঁচা, দুর্বল|📉📘|অঙ্ক খাতায় লাল দাগ
+S|Whimsical|হুইমজিক্যাল|খামখেয়ালি|🎈🤪|এই হাসে, এই রাগে|Capricious|ক্যাপ্রিশাস|Steady|স্টেডি
+S|Torpid|টর্পিড|নিস্তেজ|🐊😴|রোদে পড়ে আছে, নড়ে না|Lethargic|লেথার্জিক|Energetic|এনার্জেটিক
+I|To and fro|টু অ্যান্ড ফ্রো|এদিক-ওদিক|↔️🚶|বারান্দায় পায়চারি|here and there
+I|With open arms|উইথ ওপেন আর্মস|সাদরে|🤗🚪|দু হাত মেলে দরজায়|warmly and enthusiastically
+O|Versatile|ভার্সেটাইল|বহুমুখী প্রতিভাধর|🎨🎸|এক হাতে তুলি, এক হাতে গিটার|one who adapts readily to various situations
+O|Xenophobia|জেনোফোবিয়া|বিদেশি-বিদ্বেষ বা ভীতি|🌍🚷|অচেনা দেশের লোক দেখে দরজা বন্ধ|fear of foreigners
+W|Temperature|টেম্পারেচার|তাপমাত্রা|🌡️|per-এর পরে a|Temprature
+W|Transferred|ট্রান্সফার্ড|স্থানান্তরিত|🔁|দুটো r|Transfered
+W|Tuition|টিউশন|পড়ানো|👨‍🏫|u-এর পরে i|Tution
+W|Woollen|উলেন|পশমের|🧶|দুটো o, দুটো l|Wollen
+W|Worshipped|ওয়ারশিপড|পূজিত|🛕|ব্রিটিশ বানানে দুটো p|Worshiped
+W|Ninth|নাইন্থ|নবম|9️⃣|nine-এর e বাদ|Nineth
+=
+P|Indebted to|ইনডেটেড টু|ঋণী|🙏💳|উপকারীর সামনে মাথা নত
+P|Lament for|ল্যামেন্ট ফর|বিলাপ করা|😭🕯️|হারানো দিনের জন্য কান্না
+S|Curtail|কার্টেল|ছাঁটাই করা|✂️📜|লম্বা ফর্দ কেটে ছোট|Shorten|শর্টেন|Lengthen|লেংদেন
+S|Disdain|ডিসডেইন|অবজ্ঞা|😒👎|নাক সিটকে মুখ ঘোরাল|Loathe|লোদ|Admire|অ্যাডমায়ার
+S|Evanescent|এভানেসেন্ট|ক্ষণস্থায়ী|🌫️⏱️|শিশির রোদে উবে গেল|Fleeting|ফ্লিটিং|Everlasting|এভারলাস্টিং
+I|Ups and downs|আপস অ্যান্ড ডাউনস|উত্থান-পতন|🎢🔃|নাগরদোলার মতো জীবন|good and bad times
+I|Yeoman's service|ইওম্যানস সার্ভিস|মহৎ সেবা|🎖️🤝|বন্যায় দিনরাত খাটল|a great service
+O|Sculptor|স্কাল্পটর|ভাস্কর|🗿🔨|পাথর কেটে মূর্তি|one who gives shape to stone
+O|Scapegoat|স্কেপগোট|বলির পাঁঠা|🐐👉|সবাই একজনকে দোষ দিচ্ছে|one who is blamed for the mistakes of others
+W|Perennial|পেরেনিয়াল|চিরস্থায়ী|🌲|দুটো n|Perenial
+W|Precede|প্রিসিড|আগে আসা|⏮️|শেষে cede|Preceed
+W|Responsibility|রেসপন্সিবিলিটি|দায়িত্ব|🎒|শেষে ibility|Responsability
+W|Synonymous|সিনোনিমাস|সমার্থক|🟰|syn + onym|Synonimous
+W|Unparalleled|আনপ্যারালেলড|অতুলনীয়|🏅|মাঝে rall, পরে el|Unparallelled
+=
+P|Similar to|সিমিলার টু|সদৃশ|✒️✒️|দুটো কলম হুবহু এক
+P|Tired of|টায়ার্ড অভ|ক্লান্ত বা বিরক্ত|😮‍💨🔁|একই কাজে হাই উঠছে
+S|Insolent|ইনসোলেন্ট|উদ্ধত|😏👉|গুরুজনকে আঙুল তুলে কথা|Arrogant|অ্যারোগ্যান্ট|Respectful|রেসপেক্টফুল
+S|Mellifluous|মেলিফ্লুয়াস|সুমধুর|🎶🍯|গান যেন মধু|Melodious|মেলোডিয়াস|Harsh|হার্শ
+S|Mollify|মলিফাই|শান্ত করা|🍬😌|রাগী লোকের হাতে মিষ্টি|Placate|প্লাকেট|Exasperate|এগজ্যাসপারেট
+I|To talk through one's hat|টু টক থ্রু ওয়ানস হ্যাট|আবোলতাবোল বকা|🎩🗯️|টুপির ভেতর থেকে বকবক|to talk nonsense
+I|To hit below the belt|টু হিট বিলো দ্য বেল্ট|অন্যায় আঘাত করা|🥊⛔|বক্সার কোমরের নিচে মারল|to act unfairly in a contest
+O|Sedition|সিডিশন|রাষ্ট্রদ্রোহ|📢🏛️|সরকারের বিরুদ্ধে উস্কানি|speech inciting the public against the government
+O|Septuagenarian|সেপ্টুয়াজিনেরিয়ান|সত্তরোর্ধ্ব ব্যক্তি|7️⃣0️⃣👴|সত্তর লেখা কেক|one who is in seventies
+O|Sinecure|সাইনকিওর|আরামের মোটা মাইনের পদ|🛋️💰|কাজ নেই, বেতন মোটা|a job with high salary but little responsibility
+O|Spendthrift|স্পেন্ডথ্রিফট|অমিতব্যয়ী|💸🤑|টাকা হাওয়ায় ওড়ায়|one who spends money recklessly
+W|Voluminous|ভলিউমিনাস|বিশাল আয়তনের|📚|শেষে nous|Voluminious
+W|Persistence|পার্সিসটেন্স|অধ্যবসায়|🐜|শেষে ence|Persistance
+W|Reminiscence|রেমিনিসেন্স|স্মৃতিচারণ|💭|scence|Reminisence
+=
+P|Yield to|ইল্ড টু|বশ্যতা মানা|🏳️🙇|বিদ্রোহী অস্ত্র নামাল
+P|Zeal for|জিল ফর|গভীর উৎসাহ|🔥🚩|চোখে আগুনের উদ্যম
+S|Mundane|মানডেন|পার্থিব|🌍🧺|রোজকার বাজার-রান্না|Worldly|ওয়ার্ল্ডলি|Heavenly|হেভেনলি
+S|Obligatory|অবলিগেটরি|বাধ্যতামূলক|📌🪖|হেলমেট পরতেই হবে|Compulsory|কম্পালসরি|Voluntary|ভলান্টারি
+S|Opaque|ওপেক|অস্বচ্ছ|🧱👀|ঘোলা কাচে কিছু দেখা যায় না|Hazy|হেজি|Transparent|ট্রান্সপারেন্ট
+I|To cook the books|টু কুক দ্য বুকস|হিসাবে কারচুপি করা|📒🍳|খাতার অঙ্ক বদলাচ্ছে|to modify financial statements dishonestly
+I|Sweep things under the carpet|সুইপ থিংস আন্ডার দ্য কার্পেট|সমস্যা ধামাচাপা দেওয়া|🧹🙈|ময়লা গালিচার নিচে|to hide a problem secretly
+O|Sporadic|স্পোরাডিক|বিক্ষিপ্ত|🌦️❔|এখানে-ওখানে হঠাৎ বৃষ্টি|occurring irregularly
+O|Usurper|ইউজার্পার|জবরদখলকারী|👑🫳|অন্যের মুকুট কেড়ে পরল|one who grabs another's property or title
+O|Verbose|ভার্বোস|বাগাড়ম্বরপূর্ণ|📜🥱|এক কথা দশ পাতায়|using too many or difficult words
+W|Spontaneity|স্পন্টেনেইটি|স্বতঃস্ফূর্ততা|⚡|শেষে eity|Spontanity
+W|Eighth|এইটথ|অষ্টম|8️⃣|একটাই t|Eightth
+W|Vendetta|ভেনডেটা|বংশগত শত্রুতা|⚔️|দুটো t|Vendeta
+W|Tableau|ট্যাবলো|মূকনাট্য|🎭|শেষে eau|Tablau
+=
+P|Agree with|অ্যাগ্রি উইথ|ব্যক্তির সঙ্গে একমত|🤝👍|দুজনেই মাথা নাড়ছে
+P|Compensate for|কমপেনসেট ফর|ক্ষতিপূরণ দেওয়া|💵🩹|ভাঙা জিনিসের দাম দিল
+S|Vapid|ভ্যাপিড|নীরস|🥱🥤|গ্যাসহীন ঠান্ডা পানীয়|Dull|ডাল|Lively|লাইভলি
+S|Vengeance|ভেঞ্জেন্স|প্রতিহিংসা|⚔️🔥|চোখে বদলার আগুন|Revenge|রিভেঞ্জ|Pardon|পার্ডন
+S|Vulgar|ভালগার|অভদ্র|🤬🙉|গালিতে সবাই কান ঢাকল|Impolite|ইমপোলাইট|Decent|ডিসেন্ট
+S|Revoke|রিভোক|বাতিল করা|📜🚫|আদেশে লাল কাটা দাগ|Annul|অ্যানাল|Validate|ভ্যালিডেট
+I|Spill the beans|স্পিল দ্য বিনস|গোপন কথা ফাঁস করা|🫘🤭|থলি উল্টে সব বেরোল|to reveal a secret
+I|Weal and woe|উইল অ্যান্ড ও|সুখ-দুঃখ|😊😢|এক মুখে হাসি, এক মুখে কান্না|joy and sorrow
+O|Tannery|ট্যানারি|চামড়ার কারখানা|🐄🏭|চামড়া রোদে শুকোচ্ছে|a place where leather is tanned
+O|Toper|টোপার|পাঁড় মাতাল|🍺🥴|বোতল হাতে টলছে|a habitual drunkard
+O|Troupe|ট্রুপ|শিল্পীদল|🤸💃|মঞ্চে নাচের দল|a group of artists, dancers or acrobats
+W|Diverse|ডাইভার্স|বিচিত্র|🌈|di দিয়ে শুরু|Divers
+W|Evidence|এভিডেন্স|প্রমাণ|🔍|শেষে ence|Evidance
+W|Generally|জেনারেলি|সাধারণত|🔁|দুটো l|Generaly
+=
+P|Ponder over|পন্ডার ওভার|গভীরভাবে ভাবা|🤔💭|থুতনিতে হাত দিয়ে চিন্তা
+P|Part with|পার্ট উইথ|হাতছাড়া করা|💍👋|প্রিয় আংটি দিয়ে দিল
+S|Perpetuate|পারপেচুয়েট|চিরস্থায়ী করা|🗿♾️|স্মৃতি ধরে রাখতে মূর্তি|Sustain|সাসটেইন|Obliterate|অবলিটারেট
+S|Massive|ম্যাসিভ|বিশাল|🐘🏔️|পাহাড়ের মতো পাথর|Colossal|কলোসাল|Diminutive|ডিমিনিউটিভ
+S|Intense|ইনটেন্স|তীব্র|☀️🥵|দুপুরের কড়া রোদ|Extreme|এক্সট্রিম|Mild|মাইল্ড
+I|White paper|হোয়াইট পেপার|সরকারি বিবরণী|📄🏛️|সংসদে সাদা মলাটের নথি|a government report
+I|A wolf in sheep's clothing|আ উলফ ইন শিপস ক্লোদিং|ভদ্রবেশী শত্রু|🐺🐑|ভেড়ার চামড়ায় নেকড়ে|a hidden enemy
+O|Uxoricide|আক্সোরিসাইড|পত্নীহত্যা|👩⚖️|আদালতে স্ত্রী হত্যার মামলা|murder of one's wife
+O|Wardrobe|ওয়ার্ডরোব|পোশাকের আলমারি|👗🚪|সারি সারি জামা ঝুলছে|a place for keeping clothes
+O|Virtuoso|ভার্চুওসো|ওস্তাদ শিল্পী|🎻👏|বেহালায় সবাই মুগ্ধ|a brilliant performer
+O|Sericulture|সেরিকালচার|রেশম চাষ|🐛🧵|তুঁতপাতায় গুটিপোকা|the raising of silkworms for silk
+W|Interrupt|ইন্টারাপ্ট|বাধা দেওয়া|✋|দুটো r|Interupt
+W|Preference|প্রেফারেন্স|পছন্দ|⭐|একটা r|Preferrence
+W|Remittance|রেমিট্যান্স|প্রেরিত অর্থ|💸|দুটো t|Remitance
+=
+P|Smile on|স্মাইল অন|সদয় হওয়া|🍀😊|ভাগ্যদেবী হাসলেন
+P|Vexed with|ভেক্সড উইথ|ব্যক্তির উপর বিরক্ত|😤👦|বাবা ছেলের উপর চটেছেন
+S|Innumerable|ইনিউমারেবল|অগণিত|✨🌌|আকাশভরা তারা|Countless|কাউন্টলেস|Few|ফিউ
+S|Obdurate|অবডিউরেট|একরোখা|🐂🧱|ষাঁড় নড়বেই না|Stubborn|স্টাবর্ন|Compliant|কমপ্লায়েন্ট
+S|Slander|স্ল্যান্ডার|অপবাদ দেওয়া|🗣️🕸️|কানে কানে মিথ্যা রটায়|Defame|ডিফেম|Extol|এক্সটোল
+I|To wear more than one hat|টু ওয়্যার মোর দ্যান ওয়ান হ্যাট|একাধিক দায়িত্ব সামলানো|🎩🧢|মাথায় তিনটে টুপি|to have more than one responsibility
+I|When pigs fly|হোয়েন পিগস ফ্লাই|যা কখনো ঘটবে না|🐖🪽|শুয়োর আকাশে উড়লে তবে|something that never happens
+O|Sexagenarian|সেক্সাজিনেরিয়ান|ষাটোর্ধ্ব ব্যক্তি|6️⃣0️⃣👴|ষাট লেখা কেক|one who is in sixties
+O|Scabbard|স্ক্যাবার্ড|তরবারির খাপ|🗡️👝|তলোয়ার খাপে ঢুকল|a case in which the blade of a sword is kept
+O|Sororicide|সরোরিসাইড|ভগিনীহত্যা|👭⚖️|আদালতে বোন হত্যার মামলা|murder of one's sister
+W|Repentant|রিপেন্ট্যান্ট|অনুতপ্ত|😔|শেষে ant|Repentent
+W|Requirement|রিকোয়ারমেন্ট|প্রয়োজনীয়তা|📋|require-এর e থাকে|Requirment
+W|Subservient|সাবসার্ভিয়েন্ট|অধীন|🙇|ser তারপর vient|Subservant
+W|Persuasive|পারসুয়েসিভ|প্ররোচনামূলক|🗣️|suasive|Perswasive
+=
+S|Tranquil|ট্র্যাঙ্কুইল|প্রশান্ত|🛶🌅|ভোরের স্থির নদী|Calm|কাম|Restless|রেস্টলেস
+S|Vulnerable|ভালনারেবল|সহজে আক্রান্ত হয় এমন|🐣🦅|ছানার উপর বাজের ছায়া|Penetrable|পেনিট্রেবল|Invincible|ইনভিন্সিবল
+S|Stubborn|স্টাবর্ন|জেদি|🫏✋|গাধা দাঁড়িয়েই রইল|Obstinate|অবস্টিনেট|Flexible|ফ্লেক্সিবল
+S|Palatable|প্যালেটেবল|সুস্বাদু|🍛😋|চেটেপুটে থালা সাফ|Tasty|টেস্টি|Disgusting|ডিসগাস্টিং
+I|To throw dust in one's eyes|টু থ্রো ডাস্ট ইন ওয়ানস আইজ|চোখে ধুলো দেওয়া|🌫️👀|ধুলো ছুড়ে পালাল|to try to deceive someone
+I|To bite the dust|টু বাইট দ্য ডাস্ট|পরাজিত হওয়া|⚔️🌪️|যোদ্ধা মুখ থুবড়ে পড়ল|to be defeated
+O|Spinster|স্পিনস্টার|অবিবাহিতা প্রৌঢ়া|👩🧶|একা বসে উল বুনছেন|an older woman who is not married
+O|Triskaidekaphobia|ট্রিসকাইডেকাফোবিয়া|তেরো সংখ্যার ভয়|1️⃣3️⃣😨|13 নম্বর ঘরে ঢুকবে না|fear of the number thirteen
+O|Bicentennial|বাইসেন্টেনিয়াল|দ্বিশতবার্ষিকী|2️⃣0️⃣0️⃣|দুশো মোমবাতি|the 200th anniversary
+O|Astrology|অ্যাস্ট্রোলজি|জ্যোতিষশাস্ত্র|🔮♈|কুষ্ঠি দেখে ভাগ্য বলছে|a study of the influence of heavenly bodies on human affairs
+W|Tempestuous|টেম্পেস্টুয়াস|ঝঞ্ঝাপূর্ণ|🌪️|tuous|Tempestous
+W|Possibility|পসিবিলিটি|সম্ভাবনা|❔|দুই জায়গায় s একসঙ্গে ss|Posibility
+W|Tolerate|টলারেট|সহ্য করা|🧘|একটা l|Tollerate
+W|Visionary|ভিশনারি|দূরদর্শী|🔭|vision + ary|Visionery
+=
+S|Bizarre|বিজার|উদ্ভট|👽🎩|মাথায় জুতো পরে ঘুরছে|Grotesque|গ্রোটেস্ক|Ordinary|অর্ডিনারি
+S|Mitigate|মিটিগেট|লাঘব করা|🩹⬇️|ওষুধে ব্যথা কমল|Palliate|প্যালিয়েট|Intensify|ইনটেনসিফাই
+S|Monotonous|মনোটোনাস|একঘেয়ে|🔁🥱|একই সুর সারাদিন|Tedious|টিডিয়াস|Interesting|ইন্টারেস্টিং
+S|Nadir|নেডির|সর্বনিম্ন বিন্দু|🕳️⬇️|কুয়োর তলায় বসে|Lowest point|লোয়েস্ট পয়েন্ট|Apex|এপেক্স
+I|To meet one's Waterloo|টু মিট ওয়ানস ওয়াটারলু|চূড়ান্ত পরাজয় হওয়া|⚔️🏳️|অজেয় বীর শেষে হারল|to suffer a final defeat
+I|A nine days' wonder|আ নাইন ডেজ ওয়ান্ডার|ক্ষণিকের চমক|🎆⏳|ক'দিন হইচই, তারপর চুপ|something that attracts attention only for a short time
+O|Bibliography|বিবলিওগ্রাফি|গ্রন্থপঞ্জি|📚📝|বইয়ের শেষে বইয়ের তালিকা|a list of books on a subject
+O|Celibacy|সেলিবেসি|চিরকৌমার্য|🧘💍|আংটি ফিরিয়ে দিল|the state of remaining unmarried
+O|Ochlophobia|অক্লোফোবিয়া|ভিড়ের ভয়|👥😰|মেলার ভিড় দেখে পালায়|fear of crowds
+O|Odontology|ওডন্টোলজি|দন্তবিজ্ঞান|🦷🔬|দাঁতের মডেল হাতে|the study of teeth
+W|Disease|ডিজিজ|রোগ|🤒|dis + ease|Desease
+W|Gorgeous|গর্জাস|জমকালো|👗|geous|Gorgious
+W|Generous|জেনারাস|উদার|🎁|শেষে rous|Generus
+W|Honorable|অনারেবল|সম্মানীয়|🎖️|শুরুতে চুপচাপ h|Honerable
+=
+S|Novel|নভেল|অভিনব|💡✨|আগে কেউ দেখেনি এমন যন্ত্র|Original|অরিজিনাল|Common|কমন
+S|Noxious|নক্সাস|ক্ষতিকর, বিষাক্ত|☠️💨|কালো ধোঁয়ায় কাশি|Pernicious|পার্নিশাস|Wholesome|হোলসাম
+S|Ominous|অমিনাস|অশুভ|🐦‍⬛🌩️|কালো মেঘে কাক ডাকে|Sinister|সিনিস্টার|Auspicious|অস্পিশাস
+S|Trite|ট্রাইট|মামুলি|📼🥱|শতবার শোনা কথা|Banal|বানাল|Novel|নভেল
+I|On the horns of a dilemma|অন দ্য হর্নস অভ আ ডিলেমা|উভয়সংকটে|🐂❓|দুই শিঙের মাঝে আটকে|in a difficult choice between two options
+I|To pay through one's nose|টু পে থ্রু ওয়ানস নোজ|চড়া দাম দেওয়া|👃💸|এক কাপ চায়ে একশো টাকা|to pay an excessively high price
+I|To play second fiddle|টু প্লে সেকেন্ড ফিডল|গৌণ ভূমিকা পালন করা|🎻2️⃣|পিছনের সারিতে বেহালা|to play a subordinate part
+I|Red tape|রেড টেপ|আমলাতান্ত্রিক দীর্ঘসূত্রতা|🎀🗂️|লাল ফিতেয় ফাইল বাঁধা|official rules that cause delay
+O|Orchard|অর্চার্ড|ফলের বাগান|🍎🌳|সারি সারি ফলগাছ|a garden of fruit trees
+O|Philology|ফিললজি|ভাষাতত্ত্ব|🔤📜|পুরনো পুঁথির ভাষা মেলায়|the study of languages
+O|Polyandry|পলিঅ্যান্ড্রি|বহুপতিত্ব|👰👥|এক কনে, একাধিক বর|the practice of having more than one husband at a time
+W|Impetuous|ইমপেচুয়াস|হঠকারী|🐎|tuous|Impetous
+W|Irritate|ইরিটেট|বিরক্ত করা|🦟|দুটো r, একটা t প্রথমে|Iritate
+W|Knowledgeable|নলেজেবল|জ্ঞানী|🧠|knowledge-এর e থাকে|Knowledgable
+=
+S|Zenith|জেনিথ|সর্বোচ্চ বিন্দু|🏔️☀️|মাথার ঠিক উপরে সূর্য|Pinnacle|পিনাকল|Nadir|নেডির
+S|Transparent|ট্রান্সপারেন্ট|স্বচ্ছ|🪟👀|কাচের ওপারে সব দেখা যায়|Lucid|লুসিড|Opaque|ওপেক
+S|Loathe|লোদ|তীব্র ঘৃণা করা|🤮✋|থালা দেখেই মুখ ঘোরাল|Detest|ডিটেস্ট|Admire|অ্যাডমায়ার
+I|A red letter day|আ রেড লেটার ডে|স্মরণীয় দিন|📅❤️|ক্যালেন্ডারে লাল তারিখ|a memorable and happy day
+I|To rest on one's laurels|টু রেস্ট অন ওয়ানস লরেলস|পুরনো সাফল্যে তৃপ্ত থাকা|🏆😴|ট্রফিতে মাথা রেখে ঘুম|to be satisfied with past success and stop trying
+I|To read between the lines|টু রিড বিটুইন দ্য লাইনস|অন্তর্নিহিত অর্থ বোঝা|📄🔍|দুই লাইনের ফাঁকে আতস কাচ|to understand the hidden meaning
+O|Polygamy|পলিগ্যামি|বহুবিবাহ|💍💍|হাতে অনেক আংটি|the practice of having more than one spouse at a time
+O|Psephologist|সেফোলজিস্ট|নির্বাচন বিশ্লেষক|🗳️📊|ভোটের গ্রাফ আঁকছেন|one who studies elections and voting
+O|Quadruped|কোয়াড্রুপেড|চতুষ্পদ প্রাণী|🐄4️⃣|চার পায়ে হাঁটে|an animal with four feet
+O|Sadist|স্যাডিস্ট|পরপীড়ক|😈🪡|অন্যের কষ্টে হাসে|one who takes pleasure in others' pain
+W|Laborious|লেবোরিয়াস|শ্রমসাধ্য|⛏️|labor + ious|Laborius
+W|Billionaire|বিলিয়নেয়ার|ধনকুবের|💰|দুটো l, একটা n|Billionnaire
+W|Recommendation|রেকমেন্ডেশন|সুপারিশ|👍|একটা c, দুটো m|Reccomendation
+W|Variety|ভ্যারাইটি|বৈচিত্র্য|🌈|i-এর পরে e|Varity
+=
+S|Judicious|জুডিশাস|বিচক্ষণ|🦉⚖️|ভেবে মেপে রায় দিল|Prudent|প্রুডেন্ট|Rash|র‍্যাশ
+S|Lavish|ল্যাভিশ|অঢেল খরচে|🎆💸|বিয়েতে টাকার ফোয়ারা|Extravagant|এক্সট্রাভ্যাগ্যান্ট|Frugal|ফ্রুগাল
+S|Profound|প্রোফাউন্ড|গভীর জ্ঞানপূর্ণ|🌊🧠|গভীর কথায় সবাই চুপ|Wise|ওয়াইজ|Stupid|স্টুপিড
+S|Sanguine|স্যাঙ্গুইন|আশাবাদী|🌅🙂|ভোরের আলোয় হাসিমুখ|Optimistic|অপটিমিস্টিক|Pessimistic|পেসিমিস্টিক
+I|Now and then|নাউ অ্যান্ড দেন|মাঝে মাঝে|🕰️🔁|কখনো কখনো আসে|occasionally
+I|Out and out|আউট অ্যান্ড আউট|পুরোদস্তুর|💯🧍|আগাগোড়া একই|completely
+I|An oily tongue|অ্যান অয়েলি টাং|তোষামোদি কথা|🛢️👅|কথায় যেন তেল ঝরে|flattering speech
+O|Indispensable|ইনডিসপেনসেবল|অপরিহার্য|🔑❗|চাবি ছাড়া তালা খোলে না|that which cannot be dispensed with
+O|Libertine|লিবার্টিন|লম্পট|🍷🎭|নীতিহীন ভোগে মত্ত|one who leads an immoral life
+O|Parricide|প্যারিসাইড|পিতা-মাতা হত্যা|👪⚖️|আদালতে গুরুতর মামলা|murder of one's parent
+O|Pedantic|পেডান্টিক|পাণ্ডিত্য জাহিরকারী|🤓📚|কথায় কথায় কঠিন শব্দ|showing off one's knowledge and learning
+W|Determining|ডিটারমাইনিং|নির্ধারণ করা|📐|শেষের e বাদ|Determineing
+W|Imaginary|ইম্যাজিনারি|কাল্পনিক|🦄|imagine-এর e বাদ|Imaginery
+W|Intermittent|ইন্টারমিটেন্ট|সবিরাম|🔂|দুটো t|Intermitent
+=
+S|Steadfast|স্টেডফাস্ট|অটল|🗿🌊|ঢেউয়েও পাথর নড়ে না|Unwavering|আনওয়েভারিং|Wavering|ওয়েভারিং
+S|Taciturn|ট্যাসিটার্ন|স্বল্পভাষী|🤐🪑|এক কোণে চুপচাপ|Reticent|রেটিসেন্ট|Talkative|টকেটিভ
+S|Terse|টার্স|সংক্ষিপ্ত|✂️💬|এক শব্দে উত্তর|Concise|কনসাইস|Verbose|ভার্বোস
+I|Palmy days|পামি ডেজ|সুখের দিন|🌴😄|পুরনো জমজমাট দিন|days of prosperity
+I|A Pyrrhic victory|আ পিরিক ভিক্টরি|বিপুল ক্ষতির বিনিময়ে জয়|🏆🩹|জিতল, কিন্তু সব হারাল|a victory won at too great a cost
+I|Rank and file|র‍্যাঙ্ক অ্যান্ড ফাইল|সাধারণ সদস্যবৃন্দ|👥👥|সারিতে সাধারণ কর্মী|the ordinary members
+I|A red herring|আ রেড হেরিং|মনোযোগ ঘোরানোর কৌশল|🐟↪️|আসল পথ থেকে সরিয়ে দিল|something that diverts attention from the real issue
+O|Philanderer|ফিলান্ডারার|প্রেমের ভানকারী পুরুষ|🌹🌹|অনেকের হাতে গোলাপ দেয়|a man who flirts with many women
+O|Plutocracy|প্লুটোক্রেসি|ধনিকতন্ত্র|💰👑|টাকার থলি সিংহাসনে|government by the rich
+O|Prologue|প্রোলগ|প্রস্তাবনা|🎭▶️|নাটকের আগে ভূমিকা|an introduction to a play
+W|Inherent|ইনহেরেন্ট|সহজাত|🧬|শেষে ent|Inherant
+W|Obedient|ওবিডিয়েন্ট|বাধ্য|🙇|di-এর পরে ent|Obediant
+W|Relevant|রেলেভ্যান্ট|প্রাসঙ্গিক|🎯|শেষে vant|Relevent
+W|Stationery|স্টেশনারি|লেখার সামগ্রী|✏️|e মানে envelope|Stationry
+=
+S|Tidy|টাইডি|পরিপাটি|🧹✨|তাকে সব গোছানো|Neat|নিট|Messy|মেসি
+S|Transient|ট্রানজিয়েন্ট|অস্থায়ী|🌈⏱️|রামধনু মিলিয়ে গেল|Transitory|ট্রানজিটরি|Permanent|পার্মানেন্ট
+S|Valour|ভ্যালার|বীরত্ব|🦁🛡️|একা শত্রুর সামনে|Bravery|ব্রেভারি|Cowardice|কাওয়ার্ডিস
+S|Zeal|জিল|প্রবল উৎসাহ|🔥🏃|ভোর থেকে কাজে ছুটছে|Enthusiasm|এনথুজিয়াজম|Apathy|অ্যাপাথি
+I|A red rag to a bull|আ রেড র‍্যাগ টু আ বুল|রাগ জাগানোর কারণ|🚩🐂|লাল কাপড় দেখে ষাঁড় খেপল|something that provokes great anger
+I|Salad days|স্যালাড ডেজ|কাঁচা যৌবনকাল|🥗🧒|অনভিজ্ঞ তরুণ বয়স|the days of youth and inexperience
+I|The salt of the earth|দ্য সল্ট অভ দি আর্থ|সৎ ও মহৎ মানুষ|🧂🌍|নুনের মতো অপরিহার্য ভালো লোক|very good and honest people
+O|Quadrennial|কোয়াড্রেনিয়াল|চতুর্বার্ষিক|4️⃣📅|চার বছরে একবার খেলা|happening once in four years
+O|Quinquennial|কুইনকুয়েনিয়াল|পঞ্চবার্ষিক|5️⃣📅|পাঁচ বছরে একবার ভোট|happening once in five years
+O|Renegade|রেনিগেড|দলত্যাগী বা ধর্মত্যাগী|🏳️🚶|দল ছেড়ে ওপারে গেল|one who deserts his religion or side
+O|Rendezvous|রঁদেভু|মিলনস্থল|📍🤝|গাছতলায় দেখা করার কথা|a place fixed for meeting
+W|Skillful|স্কিলফুল|দক্ষ|🛠️|মার্কিন বানানে দুই ll|Skilfull
+W|Weather|ওয়েদার|আবহাওয়া|⛅|ea আছে|Wether
+W|Voluntary|ভলান্টারি|স্বেচ্ছামূলক|🙋|শেষে tary|Voluntery
+=
+S|Motley|মটলি|নানা রকমের মিশ্রণ|🎨🧩|রংবেরঙের তালি-দেওয়া জামা|Heterogeneous|হেটেরোজিনিয়াস|Uniform|ইউনিফর্ম
+S|Obstacle|অবস্ট্যাকল|বাধা|🚧🪨|রাস্তায় মস্ত পাথর|Impediment|ইমপেডিমেন্ট|Aid|এইড
+S|Disparage|ডিসপ্যারেজ|ছোট করে দেখানো|🤏👎|অন্যের কাজকে তুচ্ছ বলে|Belittle|বিলিট্‌ল|Praise|প্রেইজ
+I|Scot free|স্কট ফ্রি|বিনা শাস্তিতে|🚶🔓|দোষ করেও হেঁটে বেরোল|without punishment
+I|The tip of the iceberg|দ্য টিপ অভ দি আইসবার্গ|বড় সমস্যার সামান্য অংশ|🧊🌊|জলের নিচে আরও বিশাল|a small visible part of a much bigger problem
+I|To bite one's lips|টু বাইট ওয়ানস লিপস|রাগ চেপে রাখা|😬😠|ঠোঁট কামড়ে চুপ|to hold back anger
+I|To breathe one's last|টু ব্রিদ ওয়ানস লাস্ট|শেষ নিঃশ্বাস ত্যাগ করা|🕯️🌬️|প্রদীপ নিভে গেল|to die
+O|Reservoir|রিজার্ভয়ার|জলাধার|💧🏞️|বাঁধে জল জমা|a place where water is collected and stored
+O|Resort|রিসর্ট|বিনোদন বা স্বাস্থ্যকেন্দ্র|🏖️🏨|ছুটিতে সমুদ্রের ধারে|a place visited for pleasure or health
+O|Verbatim|ভার্বেটিম|হুবহু শব্দে শব্দে|🔁📝|এক অক্ষরও বদলায়নি|repetition of speech or writing word for word
+W|Tranquility|ট্র্যাঙ্কুইলিটি|প্রশান্তি|🕊️|quil + ity|Tranqulity
+W|Impromptu|ইমপ্রম্পটু|তাৎক্ষণিক|🎤|m-এর পরে pt|Impromtu
+W|Despatch|ডেসপ্যাচ|প্রেরণ করা|📦|শেষে tch|Despach
+W|Luggage|লাগেজ|মালপত্র|🧳|দুটো g|Lugage
+=
+S|Squander|স্কোয়ান্ডার|অপচয় করা|💸🕳️|ফুটো থলি থেকে টাকা ঝরছে|Waste|ওয়েস্ট|Save|সেভ
+I|Play ducks and drakes|প্লে ডাকস অ্যান্ড ড্রেকস|অনর্থক অপচয় করা|🦆💰|পুকুরে খোলামকুচির বদলে টাকা ছুড়ছে|to squander or spend lavishly
+I|See eye to eye|সি আই টু আই|সম্পূর্ণ একমত হওয়া|👁️🤝|দুজন চোখে চোখ রেখে মাথা নাড়ল|to agree with someone
+I|Silver lining|সিলভার লাইনিং|আশার আলো|🌥️✨|কালো মেঘের ধারে রুপোলি রেখা|a ray of hope
+I|Quixotic project|কুইকজোটিক প্রজেক্ট|অবাস্তব পরিকল্পনা|🌬️🗡️|হাওয়াকলের সঙ্গে তলোয়ার নিয়ে যুদ্ধ|a foolishly idealistic plan
+O|Extrovert|এক্সট্রোভার্ট|বহির্মুখী|🥳🗣️|ভিড়ের মাঝে সবার সঙ্গে গল্প|one who expresses himself freely
+O|Omnivorous|অমনিভোরাস|সর্বভুক|🐻🍱|থালায় মাছ আর শাক দুটোই|one who eats everything
+O|Herbivorous|হার্বিভোরাস|তৃণভোজী|🐄🌿|গরু শুধু ঘাস খায়|one that lives on herbs
+O|Misanthropist|মিসানথ্রপিস্ট|মানববিদ্বেষী|🚪😠|মানুষ দেখলেই দরজা বন্ধ|one who hates mankind
+O|Regicide|রেজিসাইড|রাজহত্যা|👑⚖️|আদালতে রাজা হত্যার বিচার|murder of a king or queen
+O|Ophthalmologist|অপথ্যালমোলজিস্ট|চোখের ডাক্তার|👁️🩺|চার্ট দেখিয়ে চোখ পরীক্ষা|one who studies the eyes of man
+W|Allotment|অ্যালটমেন্ট|বরাদ্দ|🏘️📋|দুটো l, তারপর একটা t|Alotment
+W|Allotted|অ্যালটেড|বরাদ্দ করা হয়েছে|🎫✅|দুটো l, দুটো t|Alloted
+W|Conceive|কনসিভ|কল্পনা করা|💭💡|c-এর পরে ei|Concieve
+=
+S|Vicious|ভিশাস|দুশ্চরিত্র|😈🐍|আড়াল থেকে ছোবল মারে|Wicked|উইকেড|Virtuous|ভার্চুয়াস
+I|Sharp practices|শার্প প্র্যাকটিসেস|অসৎ কার্যকলাপ|⚖️🃏|দাঁড়িপাল্লায় লুকোনো বাটখারা|malpractice
+I|To throw cold water on|টু থ্রো কোল্ড ওয়াটার অন|নিরুৎসাহিত করা|🪣🔥|উৎসাহের আগুনে ঠান্ডা জল|to discourage one's plan
+I|To get rid of|টু গেট রিড অভ|রেহাই পাওয়া|🗑️👋|পুরনো জঞ্জাল ফেলে হাঁফ ছাড়ল|to dispose of
+O|Plebiscite|প্লেবিসাইট|গণভোট|🗳️👥|সবাই বাক্সে ভোট দিচ্ছে|a decision made by public voting
+O|Parable|প্যারাবল|নীতিমূলক ছোটগল্প|📖🕯️|দাদু গল্প শেষে উপদেশ দিলেন|a short story with a moral
+O|Rhetoric|রেটরিক|অলংকারশাস্ত্র|🎤🖋️|সাজানো কথায় সভা মুগ্ধ|the art of elegant speech or writing
+O|Zoology|জুওলজি|প্রাণিবিদ্যা|🐘🔬|খাতায় প্রাণী পর্যবেক্ষণ|the study of animal life
+O|Zodiac|জোডিয়াক|রাশিচক্র|♈🪐|গোল চাকায় বারোটি রাশি|a diagram showing the path of planets
+O|Theophobia|থিওফোবিয়া|ঈশ্বরভীতি|🛕😨|মন্দিরের সামনে ভয়ে কাঁপছে|fear of God
+O|Necrophilia|নেক্রোফিলিয়া|মৃতদেহের প্রতি আসক্তি|⚰️🧠|মনোবিদ্যার বইয়ে একটি বিকার|fascination with dead bodies
+O|Omnipotent|অমনিপোটেন্ট|সর্বশক্তিমান|⚡🌍|এক আঙুলে পৃথিবী ঘোরে|one who is all powerful
+W|Repercussion|রিপারকাশন|প্রতিক্রিয়া|🌊🔁|per, তারপর cussion|Repercusion
+W|Stationary|স্টেশনারি|স্থির, অনড়|🚗🛑|a মানে at rest|Stationory
+=
+S|Assent|অ্যাসেন্ট|সম্মতি দেওয়া|🤝✅|সবাই মাথা নেড়ে হাত তুলল|Agree|অ্যাগ্রি|Dissent|ডিসেন্ট
+S|Exorbitant|এগজরবিট্যান্ট|অত্যধিক|💸📈|চায়ের বিল দেখে চোখ কপালে|Excessive|এক্সেসিভ|Reasonable|রিজনেবল
+S|Flatter|ফ্ল্যাটার|তোষামোদ করা|🌹🗣️|টাক মাথায় চুলের প্রশংসা|Appease|অ্যাপিজ|Criticise|ক্রিটিসাইজ
+S|Inadvertent|ইনঅ্যাডভার্টেন্ট|অনিচ্ছাকৃত|🙊💥|হাত লেগে ফুলদানি পড়ল|Unintentional|আনইন্টেনশনাল|Deliberate|ডেলিবারেট
+S|Indomitable|ইনডমিটেবল|অদম্য|🦁⛰️|বারবার পড়েও পাহাড়ে ওঠে|Unconquerable|আনকংকারেবল|Submissive|সাবমিসিভ
+S|Ephemeral|এফিমেরাল|ক্ষণস্থায়ী|🫧⏱️|বুদ্বুদ উঠেই ফেটে গেল|Temporary|টেম্পোরারি|Lasting|লাস্টিং
+S|Fastidious|ফ্যাস্টিডিয়াস|খুঁতখুঁতে|🧐🍽️|থালা বারবার মুছে তবে খায়|Particular|পার্টিকুলার|Uncritical|আনক্রিটিক্যাল
+S|Inevitable|ইনএভিটেবল|অবশ্যম্ভাবী|🌅🔁|সূর্য ডোবা কেউ আটকাতে পারে না|Inescapable|ইনএসকেপেবল|Avoidable|অ্যাভয়ডেবল
+S|Naive|নাইভ|সরল|🐣🙂|যা শোনে তাই বিশ্বাস করে|Simple|সিম্পল|Artful|আর্টফুল
+S|Novice|নভিস|শিক্ষানবিশ|🔰🚲|প্রথম দিন সাইকেলে টলমল|Tyro|টাইরো|Master|মাস্টার
+S|Avarice|অ্যাভারিস|ধনলিপ্সা|🤑💰|সোনা আঁকড়ে আরও চায়|Lust for money|লাস্ট ফর মানি|Generosity|জেনারোসিটি
+S|Intelligible|ইনটেলিজিবল|বোধগম্য|💬💡|পরিষ্কার কথা, সবাই বুঝল|Comprehensible|কমপ্রিহেনসিবল|Vague|ভেগ
+S|Indispensable|ইনডিসপেনসেবল|অপরিহার্য|🔑❗|চাবি ছাড়া তালা খোলে না|Essential|এসেনশিয়াল|Unnecessary|আননেসেসারি
+S|Irrelevant|ইরেলেভ্যান্ট|অপ্রাসঙ্গিক|🌀❌|অঙ্কের ক্লাসে মাছের গল্প|Impertinent|ইমপার্টিনেন্ট|Pertinent|পার্টিনেন্ট`.split('\n=\n').forEach(b=>{const n=D.length+1,d=b.split('\n').map(l=>{const f=l.split('|');return{k:f[0],d:n,w:f[1],s:f[2],m:f[3],p:f[4],t:f[5],x:f.slice(6)}});D.push(d);A.push(...d)});
+const EX=`Disperse|ডিসপার্স|ছড়িয়ে দেওয়া|👥↔️|Scatter|স্ক্যাটার|Gather|গ্যাদার|ভিড় ছত্রভঙ্গ
+Jeer|জিয়ার|বিদ্রূপ করা|😝📣|Scoff|স্কফ|Applaud|অ্যাপ্লড|দর্শকের দুয়ো
+Obsolete|অবসলিট|অপ্রচলিত|📼🕸️|Outdated|আউটডেটেড|Modern|মডার্ন|পুরনো ক্যাসেট`.split('\n');EX.forEach((l,i)=>{const f=l.split('|'),d=D.length-3+i,o={k:'S',d:d+1,w:f[0],s:f[1],m:f[2],p:f[3],x:f.slice(4,8),t:f[8]};D[d].splice(D[d].map(y=>y.k).lastIndexOf('S')+1,0,o);A.push(o)});
+const PR={"Abandon": "অ্যাবান্ডন", "Abate": "অ্যাবেট", "Abbreviate": "অ্যাব্রিভিয়েট", "Abhor": "অ্যাবহর", "Abolish": "অ্যাবলিশ", "Abundance": "অ্যাবান্ড্যান্স", "Accept": "অ্যাকসেপ্ট", "Accidental": "অ্যাক্সিডেন্টাল", "Accord": "অ্যাকর্ড", "Acme": "অ্যাকমি", "Active": "অ্যাক্টিভ", "Adamant": "অ্যাডাম্যান্ট", "Adept": "অ্যাডেপ্ট", "Admire": "অ্যাডমায়ার", "Adore": "অ্যাডোর", "Adroit": "অ্যাড্রয়েট", "Adulterate": "অ্যাডাল্টারেট", "Affluence": "অ্যাফ্লুয়েন্স", "Aggravate": "অ্যাগ্রাভেট", "Agile": "অ্যাজাইল", "Agree": "অ্যাগ্রি", "Aid": "এইড", "Alert": "অ্যালার্ট", "Allay": "অ্যালে", "Amass": "অ্যামাস", "Ambiguous": "অ্যামবিগুয়াস", "Ameliorate": "অ্যামেলিওরেট", "Amiable": "এমিয়েবল", "Amicable": "অ্যামিকেবল", "Amity": "অ্যামিটি", "Ample": "অ্যাম্পল", "Amplify": "অ্যামপ্লিফাই", "Amusing": "অ্যামিউজিং", "Anarchy": "অ্যানার্কি", "Annoy": "অ্যানয়", "Annul": "অ্যানাল", "Antagonistic": "অ্যান্টাগনিস্টিক", "Antique": "অ্যান্টিক", "Apathetic": "অ্যাপাথেটিক", "Apathy": "অ্যাপাথি", "Apex": "এপেক্স", "Appease": "অ্যাপিজ", "Applaud": "অ্যাপ্লড", "Applause": "অ্যাপ্লজ", "Appropriate": "অ্যাপ্রোপ্রিয়েট", "Approve": "অ্যাপ্রুভ", "Ardour": "আর্ডার", "Arrogant": "অ্যারোগ্যান্ট", "Artful": "আর্টফুল", "Artless": "আর্টলেস", "Assemble": "অ্যাসেম্বল", "Assiduous": "অ্যাসিডুয়াস", "Assist": "অ্যাসিস্ট", "Assuage": "অ্যাসোয়েজ", "Attractive": "অ্যাট্রাক্টিভ", "Audacious": "অডেশাস", "Auspicious": "অস্পিশাস", "Austere": "অস্টিয়ার", "Authentic": "অথেনটিক", "Averse": "অ্যাভার্স", "Avoidable": "অ্যাভয়ডেবল", "Awake": "অ্যাওয়েক", "Banal": "বেনাল", "Barren": "ব্যারেন", "Be ashamed": "বি অ্যাশেমড", "Belittle": "বিলিটল", "Belligerent": "বেলিজারেন্ট", "Beneficial": "বেনিফিশিয়াল", "Benevolence": "বেনেভোলেন্স", "Benevolent": "বেনেভোলেন্ট", "Biased": "বায়াসড", "Bold": "বোল্ড", "Boon": "বুন", "Boring": "বোরিং", "Bottom": "বটম", "Brag": "ব্র্যাগ", "Brave": "ব্রেভ", "Bravery": "ব্রেভারি", "Brittle": "ব্রিটল", "Brutal": "ব্রুটাল", "Cacophony": "ক্যাকোফোনি", "Callous": "ক্যালাস", "Calm": "কাম", "Calmness": "কামনেস", "Capricious": "ক্যাপ্রিশাস", "Careful": "কেয়ারফুল", "Careless": "কেয়ারলেস", "Cautious": "কশাস", "Ceaseless": "সিজলেস", "Censure": "সেনশার", "Cheerful": "চিয়ারফুল", "Churlish": "চার্লিশ", "Claim": "ক্লেইম", "Clean": "ক্লিন", "Clear": "ক্লিয়ার", "Climb": "ক্লাইম্ব", "Clumsy": "ক্লামজি", "Collapse": "কোল্যাপ্স", "Colossal": "কলোসাল", "Commend": "কমেন্ড", "Common": "কমন", "Compassionate": "কমপ্যাশনেট", "Compliant": "কমপ্লায়েন্ট", "Comprehensible": "কমপ্রিহেনসিবল", "Compulsion": "কম্পালশন", "Compulsory": "কম্পালসরি", "Conceal": "কনসিল", "Concealed": "কনসিল্ড", "Concern": "কনসার্ন", "Concise": "কনসাইস", "Concur": "কনকার", "Condemn": "কনডেম", "Condense": "কনডেন্স", "Conflict": "কনফ্লিক্ট", "Congregate": "কংগ্রিগেট", "Consent": "কনসেন্ট", "Consonance": "কনসোন্যান্স", "Contradict": "কনট্রাডিক্ট", "Contradictory": "কনট্রাডিক্টরি", "Countless": "কাউন্টলেস", "Cover": "কভার", "Covert": "কোভার্ট", "Coward": "কাওয়ার্ড", "Cowardice": "কাওয়ার্ডিস", "Cowardly": "কাওয়ার্ডলি", "Craven": "ক্রেভেন", "Credulous": "ক্রেডুলাস", "Crisp": "ক্রিস্প", "Critical Condition": "ক্রিটিক্যাল কন্ডিশন", "Criticise": "ক্রিটিসাইজ", "Criticize": "ক্রিটিসাইজ", "Cruel": "ক্রুয়েল", "Current": "কারেন্ট", "Damage": "ড্যামেজ", "Danger": "ডেঞ্জার", "Daring": "ডেয়ারিং", "Daunt": "ডন্ট", "Dauntless": "ডন্টলেস", "Deceitful": "ডিসিটফুল", "Decent": "ডিসেন্ট", "Deception": "ডিসেপশন", "Decrease": "ডিক্রিজ", "Defame": "ডিফেম", "Defective": "ডিফেক্টিভ", "Definite": "ডেফিনিট", "Deft": "ডেফট", "Dejected": "ডিজেক্টেড", "Deleterious": "ডেলিটিরিয়াস", "Deliberate": "ডেলিবারেট", "Delicious": "ডিলিশাস", "Deride": "ডিরাইড", "Descend": "ডিসেন্ড", "Descent": "ডিসেন্ট", "Despise": "ডেসপাইজ", "Despondent": "ডেসপন্ডেন্ট", "Destroy": "ডেস্ট্রয়", "Deteriorate": "ডিটিরিওরেট", "Determined": "ডিটারমিন্ড", "Detest": "ডিটেস্ট", "Detrimental": "ডেট্রিমেন্টাল", "Dilemma": "ডিলেমা", "Diligent": "ডিলিজেন্ট", "Diminutive": "ডিমিনিউটিভ", "Dirty": "ডার্টি", "Disagree": "ডিসঅ্যাগ্রি", "Disapprove": "ডিসঅ্যাপ্রুভ", "Disaster": "ডিজাস্টার", "Disavow": "ডিসঅ্যাভাও", "Disciplined": "ডিসিপ্লিনড", "Disclaim": "ডিসক্লেইম", "Disclose": "ডিসক্লোজ", "Discord": "ডিসকর্ড", "Discourage": "ডিসকারেজ", "Discursive": "ডিসকার্সিভ", "Disgusting": "ডিসগাস্টিং", "Dishonourable": "ডিসঅনারেবল", "Disobedient": "ডিসওবিডিয়েন্ট", "Disorder": "ডিসঅর্ডার", "Disordered": "ডিসঅর্ডার্ড", "Disparage": "ডিসপ্যারেজ", "Disperse": "ডিসপার্স", "Disreputable": "ডিসরেপুটেবল", "Dissatisfied": "ডিসস্যাটিসফায়েড", "Dissent": "ডিসেন্ট", "Dissimilarity": "ডিসিমিলারিটি", "Dissipate": "ডিসিপেট", "Disturb": "ডিস্টার্ব", "Do extempore": "ডু এক্সটেম্পোরি", "Docile": "ডোসাইল", "Dull": "ডাল", "Duplicate": "ডুপ্লিকেট", "Duplicity": "ডুপ্লিসিটি", "Durable": "ডিউরেবল", "Dynamic": "ডায়নামিক", "Earthly": "আর্থলি", "Effectual": "ইফেকচুয়াল", "Elated": "ইলেটেড", "Enact": "এনাক্ট", "Encourage": "এনকারেজ", "Endorse": "এনডোর্স", "Energetic": "এনার্জেটিক", "Enforce": "এনফোর্স", "Enhance": "এনহ্যান্স", "Enlarge": "এনলার্জ", "Enmity": "এনমিটি", "Enthusiasm": "এনথুজিয়াজম", "Enthusiastic": "এনথুজিয়াস্টিক", "Equivocal": "ইকুইভোকাল", "Eradicate": "ইর‍্যাডিকেট", "Erroneous": "ইরোনিয়াস", "Essential": "এসেনশিয়াল", "Establish": "এস্টাবলিশ", "Esteem": "এস্টিম", "Esteemed": "এস্টিমড", "Eternal": "ইটার্নাল", "Eternalise": "ইটার্নালাইজ", "Eulogize": "ইউলোজাইজ", "Euphonious": "ইউফোনিয়াস", "Evanescent": "এভানেসেন্ট", "Everlasting": "এভারলাস্টিং", "Evil": "ইভিল", "Exasperate": "এগজ্যাস্পারেট", "Excessive": "এক্সেসিভ", "Excite": "এক্সাইট", "Exhausting": "এগজস্টিং", "Exotic": "এগজোটিক", "Expand": "এক্সপ্যান্ড", "Expedite": "এক্সপিডাইট", "Extol": "এক্সটল", "Extravagant": "এক্সট্রাভ্যাগ্যান্ট", "Extreme": "এক্সট্রিম", "Facilitate": "ফেসিলিটেট", "Fake": "ফেক", "Fall": "ফল", "False": "ফল্‌স", "Famous": "ফেমাস", "Fastidious": "ফ্যাস্টিডিয়াস", "Fearless": "ফিয়ারলেস", "Fecund": "ফিকান্ড", "Feeble": "ফিবল", "Fertile": "ফার্টাইল", "Fervor": "ফার্ভার", "Few": "ফিউ", "Fickle": "ফিকল", "Filthy": "ফিলদি", "Flawless": "ফ্ললেস", "Fleeting": "ফ্লিটিং", "Flexible": "ফ্লেক্সিবল", "Flowing": "ফ্লোয়িং", "Fool": "ফুল", "Foolhardy": "ফুলহার্ডি", "Foreign": "ফরেন", "Fortitude": "ফর্টিটিউড", "Foul": "ফাউল", "Fragile": "ফ্র্যাজাইল", "Frangible": "ফ্র্যানজিবল", "Frank": "ফ্র্যাঙ্ক", "Friable": "ফ্রায়েবল", "Friendly": "ফ্রেন্ডলি", "Friendship": "ফ্রেন্ডশিপ", "Frighten": "ফ্রাইটেন", "Frugal": "ফ্রুগাল", "Fruitful": "ফ্রুটফুল", "Futile": "ফিউটাইল", "Garrulous": "গ্যারুলাস", "Gather": "গ্যাদার", "Generosity": "জেনেরসিটি", "Genuine": "জেনুইন", "Germane": "জার্মেইন", "Good": "গুড", "Grasp": "গ্রাস্প", "Grave": "গ্রেভ", "Grotesque": "গ্রোটেস্ক", "Guileless": "গাইললেস", "Hackneyed": "হ্যাকনিড", "Harmful": "হার্মফুল", "Harmless": "হার্মলেস", "Harmony": "হারমনি", "Harsh": "হার্শ", "Haughty": "হটি", "Hazy": "হেজি", "Healthful": "হেলথফুল", "Heavenly": "হেভেনলি", "Hedonistic": "হিডোনিস্টিক", "Heterogeneous": "হেটারোজিনিয়াস", "Hide": "হাইড", "Hilarious": "হিলেরিয়াস", "Hinder": "হিন্ডার", "Hoard": "হোর্ড", "Homogeneous": "হোমোজিনিয়াস", "Homogenous": "হোমোজেনাস", "Honest": "অনেস্ট", "Honesty": "অনেস্টি", "Honourable": "অনারেবল", "Hopeful": "হোপফুল", "Hostile": "হস্টাইল", "Hostility": "হস্টিলিটি", "Humble": "হাম্বল", "Idealistic": "আইডিয়ালিস্টিক", "Idle": "আইডল", "Illegal": "ইললিগ্যাল", "Illogical": "ইললজিক্যাল", "Immaculate": "ইম্যাকুলেট", "Immobile": "ইমমোবাইল", "Impartial": "ইমপার্শিয়াল", "Impediment": "ইমপেডিমেন্ট", "Impenetrable": "ইমপেনিট্রেবল", "Imperative": "ইমপেরেটিভ", "Impermeable": "ইমপার্মিয়েবল", "Impertinent": "ইমপার্টিনেন্ট", "Impolite": "ইমপোলাইট", "Impossible": "ইমপসিবল", "Impoverished": "ইমপভারিশ্ট", "Impractical": "ইমপ্র্যাকটিক্যাল", "Improve": "ইমপ্রুভ", "Impudent": "ইমপিউডেন্ট", "Inactive": "ইনঅ্যাক্টিভ", "Inapplicable": "ইনঅ্যাপ্লিকেবল", "Inappropriate": "ইনঅ্যাপ্রোপ্রিয়েট", "Inauspicious": "ইনঅস্পিশাস", "Incite": "ইনসাইট", "Incoherent": "ইনকোহিয়ারেন্ট", "Incompetent": "ইনকম্পিটেন্ট", "Inconstant": "ইনকনস্ট্যান্ট", "Increase": "ইনক্রিজ", "Indifference": "ইনডিফারেন্স", "Indifferent": "ইনডিফারেন্ট", "Indispensable": "ইনডিসপেনসেবল", "Indolent": "ইনডোলেন্ট", "Industrious": "ইনডাস্ট্রিয়াস", "Ineluctable": "ইনিলাক্টেবল", "Inept": "ইনেপ্ট", "Inequality": "ইনইকোয়ালিটি", "Inescapable": "ইনএস্কেপেবল", "Infamous": "ইনফেমাস", "Infertile": "ইনফার্টাইল", "Ingenuous": "ইনজেনুয়াস", "Inhuman": "ইনহিউম্যান", "Injurious": "ইনজুরিয়াস", "Insecure": "ইনসিকিওর", "Insipid": "ইনসিপিড", "Insistent": "ইনসিস্টেন্ট", "Insufficient": "ইনসাফিশিয়েন্ট", "Integrity": "ইনটেগ্রিটি", "Intensify": "ইনটেনসিফাই", "Intentional": "ইনটেনশনাল", "Interesting": "ইন্টারেস্টিং", "Intermittent": "ইন্টারমিটেন্ট", "Intimidate": "ইনটিমিডেট", "Intractable": "ইনট্র্যাক্টেবল", "Invincible": "ইনভিনসিবল", "Irrelevant": "ইররেলেভ্যান্ট", "Irritate": "ইরিটেট", "Jolly": "জলি", "Judicious": "জুডিশিয়াস", "Keen": "কিন", "Kind": "কাইন্ড", "Knave": "নেভ", "Laconic": "ল্যাকোনিক", "Lasting": "লাস্টিং", "Laud": "লড", "Lawlessness": "ললেসনেস", "Lazy": "লেজি", "Learner": "লার্নার", "Legal": "লিগ্যাল", "Lengthen": "লেংদেন", "Lethargic": "লেথার্জিক", "Licit": "লিসিট", "Like": "লাইক", "Limpid": "লিম্পিড", "Listless": "লিস্টলেস", "Literate": "লিটারেট", "Lively": "লাইভলি", "Loathe": "লোদ", "Logical": "লজিক্যাল", "Loquacious": "লোকোয়েশাস", "Love": "লাভ", "Lowest Point": "লোয়েস্ট পয়েন্ট", "Lucid": "লুসিড", "Ludicrous": "লুডিক্রাস", "Lust for Money": "লাস্ট ফর মানি", "Magnify": "ম্যাগনিফাই", "Malevolence": "ম্যালেভোলেন্স", "Malevolent": "ম্যালেভোলেন্ট", "Mandatory": "ম্যান্ডেটরি", "Massive": "ম্যাসিভ", "Master": "মাস্টার", "Mastered": "মাস্টার্ড", "Meagre": "মিগার", "Melodious": "মেলোডিয়াস", "Merciless": "মার্সিলেস", "Mess": "মেস", "Messy": "মেসি", "Mild": "মাইল্ড", "Minute": "মাইনিউট", "Mitigate": "মিটিগেট", "Mixed": "মিক্সড", "Mobile": "মোবাইল", "Moderate": "মডারেট", "Modern": "মডার্ন", "Modest": "মডেস্ট", "Motionless": "মোশনলেস", "Motley": "মটলি", "Mount": "মাউন্ট", "Moving": "মুভিং", "Nadir": "নেডির", "Named": "নেমড", "Nameless": "নেমলেস", "Native": "নেটিভ", "Neat": "নিট", "Negligent": "নেগলিজেন্ট", "Neutral": "নিউট্রাল", "New": "নিউ", "Noble": "নোবল", "Noticeable": "নোটিসেবল", "Novel": "নভেল", "Novice": "নভিস", "Noxious": "নকশাস", "Numb": "নাম্ব", "Numerous": "নিউমারাস", "Obedient": "ওবিডিয়েন্ট", "Obliterate": "অবলিটারেট", "Obsolete": "অবসলিট", "Obstacle": "অবস্ট্যাকল", "Obstinate": "অবস্টিনেট", "Obstruct": "অবস্ট্রাক্ট", "Occupy": "অকুপাই", "Odd": "অড", "Ominous": "অমিনাস", "Opaque": "ওপেক", "Open": "ওপেন", "Oppose": "অপোজ", "Optimistic": "অপটিমিস্টিক", "Order": "অর্ডার", "Ordinary": "অর্ডিনারি", "Organized": "অর্গানাইজড", "Original": "অরিজিনাল", "Outdated": "আউটডেটেড", "Overjoyed": "ওভারজয়েড", "Pacify": "প্যাসিফাই", "Palatable": "প্যালেটেবল", "Palliate": "প্যালিয়েট", "Pardon": "পার্ডন", "Particular": "পার্টিকুলার", "Paucity": "পসিটি", "Pauper": "পপার", "Peaceful": "পিসফুল", "Peak": "পিক", "Peculiar": "পিকিউলিয়ার", "Pedestrian": "পেডেস্ট্রিয়ান", "Penetrable": "পেনিট্রেবল", "Penury": "পেনিউরি", "Peril": "পেরিল", "Periodic": "পিরিয়ডিক", "Perishable": "পেরিশেবল", "Permanent": "পার্মানেন্ট", "Pernicious": "পার্নিশাস", "Perpetual": "পার্পেচুয়াল", "Pertinent": "পার্টিনেন্ট", "Pessimistic": "পেসিমিস্টিক", "Pinnacle": "পিনাকল", "Placate": "প্লাকেট", "Placid": "প্ল্যাসিড", "Planned": "প্ল্যান্ড", "Pleasant": "প্লেজ্যান্ট", "Please": "প্লিজ", "Plentiful": "প্লেন্টিফুল", "Plenty": "প্লেন্টি", "Polite": "পোলাইট", "Pollute": "পলিউট", "Poverty": "পভার্টি", "Powerful": "পাওয়ারফুল", "Practicable": "প্র্যাকটিকেবল", "Practical": "প্র্যাকটিক্যাল", "Praise": "প্রেইজ", "Precise": "প্রিসাইস", "Pressure": "প্রেশার", "Prevent": "প্রিভেন্ট", "Preventable": "প্রিভেন্টেবল", "Prodigal": "প্রডিগাল", "Productive": "প্রোডাক্টিভ", "Proficient": "প্রফিশিয়েন্ট", "Profuse": "প্রোফিউস", "Promising": "প্রমিসিং", "Provoke": "প্রোভোক", "Prudent": "প্রুডেন্ট", "Purify": "পিউরিফাই", "Quarrelsome": "কোয়ারেলসাম", "Quick": "কুইক", "Rash": "র‍্যাশ", "Raucous": "রকাস", "Real": "রিয়েল", "Realistic": "রিয়েলিস্টিক", "Reasonable": "রিজনেবল", "Recognize": "রেকগনাইজ", "Reduce": "রিডিউস", "Refined": "রিফাইন্ড", "Refuse": "রিফিউজ", "Refute": "রিফিউট", "Regret": "রিগ্রেট", "Rehearse": "রিহার্স", "Rejuvenate": "রিজুভিনেট", "Relevant": "রেলেভ্যান্ট", "Relinquish": "রিলিংকুইশ", "Renounce": "রিনাউন্স", "Repeal": "রিপিল", "Repent": "রিপেন্ট", "Reprove": "রিপ্রুভ", "Repugnant": "রিপাগন্যান্ট", "Respectful": "রেসপেক্টফুল", "Restless": "রেস্টলেস", "Reticent": "রেটিসেন্ট", "Revamp": "রিভ্যাম্প", "Reveal": "রিভিল", "Revenge": "রিভেঞ্জ", "Rich": "রিচ", "Ridicule": "রিডিকিউল", "Ridiculous": "রিডিকুলাস", "Rise": "রাইজ", "Rough": "রাফ", "Safe": "সেফ", "Safety": "সেফটি", "Sage": "সেজ", "Sanitary": "স্যানিটারি", "Satisfaction": "স্যাটিসফ্যাকশন", "Satisfied": "স্যাটিসফায়েড", "Save": "সেভ", "Scarce": "স্কেয়ার্স", "Scarcity": "স্কেয়ার্সিটি", "Scatter": "স্ক্যাটার", "Scoff": "স্কফ", "Scorn": "স্কর্ন", "Secret": "সিক্রেট", "Security": "সিকিউরিটি", "Selfishness": "সেলফিশনেস", "Senseless": "সেন্সলেস", "Sensible": "সেন্সিবল", "Serene": "সিরিন", "Serious": "সিরিয়াস", "Shorten": "শর্টেন", "Show off": "শো অফ", "Showy": "শোয়ি", "Signed": "সাইনড", "Simple": "সিম্পল", "Simplify": "সিমপ্লিফাই", "Sincere": "সিনসিয়ার", "Sinister": "সিনিস্টার", "Skilful": "স্কিলফুল", "Skilled": "স্কিল্ড", "Sly": "স্লাই", "Small": "স্মল", "Sober": "সোবার", "Soft": "সফট", "Soft hearted": "সফট হার্টেড", "Solution": "সলিউশন", "Sophisticated": "সফিস্টিকেটেড", "Sparing": "স্পেয়ারিং", "Spendthrift": "স্পেন্ডথ্রিফট", "Spineless": "স্পাইনলেস", "Spite": "স্পাইট", "Spiteful": "স্পাইটফুল", "Sporadic": "স্পোর‍্যাডিক", "Stable": "স্টেবল", "Static": "স্ট্যাটিক", "Stationary": "স্টেশনারি", "Steady": "স্টেডি", "Sterile": "স্টেরাইল", "Stimulating": "স্টিমুলেটিং", "Strange": "স্ট্রেঞ্জ", "Strong": "স্ট্রং", "Stubborn": "স্টাবর্ন", "Stupid": "স্টুপিড", "Submissive": "সাবমিসিভ", "Succinct": "সাকসিংট", "Sufficient": "সাফিশিয়েন্ট", "Suitable": "সুটেবল", "Support": "সাপোর্ট", "Surfeit": "সারফিট", "Surplus": "সারপ্লাস", "Suspicious": "সাসপিশাস", "Sustain": "সাস্টেইন", "Sympathetic": "সিমপ্যাথেটিক", "Taciturn": "ট্যাসিটার্ন", "Talkative": "টকেটিভ", "Tasteless": "টেস্টলেস", "Tasty": "টেস্টি", "Taunt": "টন্ট", "Tedious": "টিডিয়াস", "Temporary": "টেম্পোরারি", "Tender": "টেন্ডার", "Thorough": "থরো", "Thoughtful": "থটফুল", "Thoughtless": "থটলেস", "Thrifty": "থ্রিফটি", "Timid": "টিমিড", "Tiny": "টাইনি", "Tiring": "টায়ারিং", "Tranquil": "ট্র্যাংকুইল", "Transient": "ট্রানজিয়েন্ট", "Transitory": "ট্রানজিটরি", "Transparent": "ট্রান্সপারেন্ট", "Tricky": "ট্রিকি", "Trite": "ট্রাইট", "True": "ট্রু", "Turbid": "টার্বিড", "Turbulent": "টার্বুলেন্ট", "Tyro": "টাইরো", "Unbiased": "আনবায়াসড", "Uncertain": "আনসার্টেন", "Unconquerable": "আনকঙ্কারেবল", "Uncritical": "আনক্রিটিক্যাল", "Undisciplined": "আনডিসিপ্লিনড", "Uneducated": "আনএডুকেটেড", "Unfavourable": "আনফেভারেবল", "Unfit": "আনফিট", "Unhappy": "আনহ্যাপি", "Uniform": "ইউনিফর্ম", "Unimportant": "আনইমপর্ট্যান্ট", "Unintelligent": "আনইন্টেলিজেন্ট", "Unintentional": "আনইনটেনশনাল", "Uninteresting": "আনইন্টারেস্টিং", "Unity": "ইউনিটি", "Unlawful": "আনলফুল", "Unnecessary": "আননেসেসারি", "Unproductive": "আনপ্রোডাক্টিভ", "Unreasonable": "আনরিজনেবল", "Unskilled": "আনস্কিল্ড", "Unstopping": "আনস্টপিং", "Unsuccessful": "আনসাকসেসফুল", "Unsympathetic": "আনসিমপ্যাথেটিক", "Untrusting": "আনট্রাস্টিং", "Unwavering": "আনওয়েভারিং", "Unwilling": "আনউইলিং", "Unwise": "আনওয়াইজ", "Useless": "ইউজলেস", "Vague": "ভেগ", "Vain": "ভেইন", "Validate": "ভ্যালিডেট", "Vast": "ভাস্ট", "Verbose": "ভার্বোস", "Victory": "ভিক্টরি", "Vigorous": "ভিগরাস", "Vile": "ভাইল", "Vilify": "ভিলিফাই", "Vincible": "ভিনসিবল", "Violent anger": "ভায়োলেন্ট অ্যাঙ্গার", "Virtuous": "ভার্চুয়াস", "Voluntary": "ভলান্টারি", "Vulnerable": "ভালনারেবল", "Wary": "ওয়ারি", "Waste": "ওয়েস্ট", "Watchful": "ওয়াচফুল", "Wavering": "ওয়েভারিং", "Weak": "উইক", "Wealthy": "ওয়েলদি", "Wholesome": "হোলসাম", "Wicked": "উইকেড", "Wise": "ওয়াইজ", "Workable": "ওয়ার্কেবল", "Worldly": "ওয়ার্ল্ডলি", "Worsen": "ওয়ার্সেন", "Yearn": "ইয়ার্ন", "Yielding": "ইল্ডিং", "Zenith": "জেনিথ"};const MS={"jeer": [["Deride","Taunt","Ridicule","Scoff"],["Applaud","Laud"]], "abate": [["Decrease", "Reduce", "Mitigate"], ["Intensify", "Enhance"]], "abdicate": [["Renounce", "Relinquish", "Abandon"], ["Claim", "Occupy", "Grasp"]], "abhor": [["Detest", "Loathe", "Despise"], ["Love", "Adore", "Yearn"]], "abolish": [["Eradicate", "Obliterate", "Annul"], ["Establish", "Approve"]], "abortive": [["Vain", "Futile", "Useless", "Unsuccessful"], ["Fruitful", "Effectual", "Productive"]], "abridge": [["Shorten", "Condense", "Abbreviate"], ["Amplify", "Expand", "Enlarge"]], "abrogate": [["Abolish", "Repeal"], ["Enact", "Enforce"]], "absurd": [["Unreasonable", "Illogical", "Senseless"], ["Sensible", "Reasonable"]], "accumulate": [["Assemble", "Congregate", "Amass"], ["Disperse", "Scatter", "Dissipate"]], "acme": [["Pinnacle", "Apex", "Zenith"], ["Bottom", "Nadir"]], "adamant": [["Stubborn", "Insistent", "Obstinate"], ["Soft", "Flexible"]], "adept": [["Skilled", "Mastered"], ["Inept", "Unskilled"]], "adroit": [["Adept", "Deft"], ["Clumsy"]], "adverse": [["Unfavourable"], ["Beneficial"]], "affluent": [["Wealthy", "Rich"], ["Pauper", "Impoverished"]], "aggravate": [["Worsen", "Deteriorate"], ["Improve", "Mitigate"]], "agitate": [["Excite", "Incite"], ["Pacify", "Calm"]], "alleviate": [["Mitigate", "Allay"], ["Aggravate"]], "altruism": [["Benevolence", "Generosity"], ["Selfishness"]], "ambiguous": [["Equivocal", "Vague"], ["Definite", "Clear"]], "ambivalent": [["Contradictory", "Mixed"], ["Definite"]], "amity": [["Friendship", "Harmony"], ["Enmity", "Hostility"]], "anarchy": [["Lawlessness", "Undisciplined"], ["Order", "Disciplined"]], "animosity": [["Hostility", "Enmity"], ["Harmony", "Amity"]], "annoy": [["Disturb", "Irritate"], ["Calm", "Please"]], "anonymous": [["Nameless"], ["Named", "Signed"]], "abundant": [["Plenty", "Ample"], ["Scarce", "Insufficient"]], "apathy": [["Indifference"], ["Concern"]], "appease": [["Pacify", "Placate"], ["Annoy", "Irritate"]], "archaic": [["Obsolete", "Antique"], ["New", "Novel"]], "ascend": [["Climb", "Mount"], ["Descend"]], "ascetic": [["Austere"], ["Hedonistic"]], "ascent": [["Climb", "Rise"], ["Descent", "Fall"]], "assuage": [["Pacify", "Calm"], ["Aggravate"]], "astute": [["Keen", "Sly"], ["Unintelligent", "Dull"]], "avarice": [["Lust for Money"], ["Generosity"]], "audacious": [["Bold", "Daring"], ["Timid", "Cowardly"]], "baleful": [["Ominous", "Malevolent"], ["Benevolent"]], "banal": [["Hackneyed", "Trite"], ["New", "Novel"]], "barren": [["Infertile", "Unproductive"], ["Productive", "Fertile"]], "belittle": [["Deride", "Scorn"], ["Praise", "Magnify"]], "bellicose": [["Belligerent"], ["Peaceful"]], "boast": [["Show off", "Brag"], ["Be ashamed"]], "bizarre": [["Grotesque", "Strange"], ["Ordinary"]], "brittle": [["Fragile", "Friable"], ["Strong"]], "brutal": [["Cruel", "Inhuman"], ["Kind", "Soft hearted"]], "callous": [["Indifferent", "Unsympathetic"], ["Compassionate"]], "candid": [["Frank", "Sincere"], ["Artful"]], "chaos": [["Disorder", "Mess", "Anarchy"], ["Order", "Disciplined"]], "clandestine": [["Secret", "Covert"], ["Open", "Frank"]], "coercion": [["Compulsion", "Pressure"], ["Voluntary"]], "commend": [["Praise", "Extol"], ["Criticize", "Censure"]], "competent": [["Skilled", "Proficient"], ["Incompetent", "Unfit"]], "compliant": [["Obedient", "Docile"], ["Disobedient"]], "conceal": [["Hide", "Cover"], ["Reveal", "Disclose"]], "considerate": [["Thoughtful"], ["Thoughtless"]], "contaminate": [["Pollute", "Adulterate"], ["Purify"]], "corroborate": [["Support"], ["Contradict", "Refute"]], "copius": [["Plentiful", "Profuse"], ["Meagre"]], "counterfeit": [["Fake", "Duplicate"], ["Genuine", "Authentic"]], "curtail": [["Shorten"], ["Lengthen"]], "daunt": [["Intimidate", "Frighten"], ["Encourage"]], "dearth": [["Scarcity", "Paucity"], ["Abundance"]], "debacle": [["Disaster", "Collapse"], ["Victory"]], "decry": [["Censure", "Disparage"], ["Extol", "Laud", "Applause"]], "dejected": [["Despondent"], ["Elated"]], "denounce": [["Condemn", "Vilify"], ["Commend"]], "deprecate": [["Disapprove", "Reprove"], ["Endorse", "Approve"]], "despise": [["Scorn", "Loathe"], ["Admire", "Esteem"]], "desultory": [["Disordered", "Incoherent"], ["Planned", "Organized"]], "deter": [["Prevent", "Obstruct"], ["Assist"]], "detrimental": [["Harmful", "Injurious"], ["Beneficial"]], "diligent": [["Industrious", "Assiduous"], ["Lazy", "Indolent"]], "diminish": [["Reduce", "Abate"], ["Enlarge", "Magnify"]], "discontented": [["Dissatisfied", "Unhappy"], ["Satisfied"]], "discord": [["Cacophony"], ["Consonance", "Accord"]], "disdain": [["Loathe", "Detest"], ["Admire", "Esteem"]], "disinterested": [["Impartial", "Unbiased"], ["Biased"]], "disparage": [["Criticize", "Belittle"], ["Applaud", "Praise"]], "disparity": [["Dissimilarity", "Inequality"], ["Harmony"]], "disperse": [["Scatter", "Dissipate"], ["Gather", "Assemble"]], "dissent": [["Disagree", "Oppose"], ["Agree", "Concur"]], "divulge": [["Disclose", "Reveal"], ["Conceal"]], "docile": [["Obedient", "Compliant"], ["Disobedient"]], "dormant": [["Inactive"], ["Awake", "Active"]], "eccentric": [["Peculiar", "Odd"], ["Ordinary"]], "elated": [["Overjoyed"], ["Dejected"]], "ephemeral": [["Temporary"], ["Lasting", "Perpetual", "Eternal"]], "equivocal": [["Ambiguous", "Vague"], ["Precise", "Definite"]], "evanescent": [["Fleeting", "Transient"], ["Everlasting", "Permanent"]], "exorbitant": [["Excessive"], ["Reasonable", "Moderate"]], "extravagant": [["Prodigal", "Spendthrift"], ["Thrifty", "Frugal"]], "facilitate": [["Simplify", "Expedite"], ["Hinder"]], "fastidious": [["Particular"], ["Uncritical"]], "feasible": [["Practicable", "Workable"], ["Impossible", "Impractical"]], "fertile": [["Productive", "Fruitful"], ["Barren", "Infertile"]], "flamboyant": [["Showy"], ["Simple"]], "flatter": [["Appease"], ["Criticise"]], "fragile": [["Frangible", "Brittle"], ["Durable"]], "gallant": [["Brave"], ["Coward"]], "garrulous": [["Talkative", "Loquacious"], ["Reticent"]], "gullible": [["Credulous"], ["Suspicious", "Untrusting"]], "hackneyed": [["Common", "Banal"], ["Novel", "New"]], "harmony": [["Accord", "Unity"], ["Discord", "Conflict"]], "haughty": [["Arrogant", "Audacious"], ["Humble", "Submissive", "Modest"]], "heterogeneous": [["Mixed", "Motley"], ["Homogeneous", "Uniform"]], "hindrance": [["Impediment", "Obstacle"], ["Support", "Facilitate"]], "hostile": [["Spiteful", "Unfavourable"], ["Friendly", "Amicable"]], "humane": [["Sympathetic", "Benevolent"], ["Cruel", "Brutal", "Inhuman"]], "humorous": [["Hilarious", "Amusing"], ["Grave", "Serious"]], "hygienic": [["Sanitary", "Healthful"], ["Harmful", "Detrimental"]], "ignorant": [["Uneducated", "Stupid"], ["Literate", "Wise"]], "illicit": [["Illegal", "Unlawful"], ["Licit", "Legal"]], "illusion": [["Deception", "False"], ["Real", "True"]], "immense": [["Vast", "Massive"], ["Small", "Tiny"]], "impeccable": [["Flawless", "Immaculate"], ["Defective", "Erroneous"]], "imperishable": [["Everlasting", "Durable"], ["Perishable"]], "impertinent": [["Impudent", "Arrogant"], ["Polite", "Humble"]], "impervious": [["Impenetrable", "Impermeable"], ["Vulnerable"]], "improvise": [["Do extempore"], ["Rehearse"]], "imprudent": [["Unwise"], ["Judicious"]], "inadvertent": [["Unintentional", "Accidental"], ["Deliberate", "Intentional"]], "incessant": [["Ceaseless", "Unstopping"], ["Intermittent", "Periodic", "Sporadic"]], "incongruous": [["Inappropriate", "Irrelevant", "Incoherent"], ["Appropriate", "Suitable"]], "indifferent": [["Neutral", "Apathetic"], ["Biased", "Enthusiastic", "Keen"]], "indigenous": [["Native"], ["Foreign", "Exotic"]], "indispenable": [["Essential", "Mandatory"], ["Unnecessary"]], "indolent": [["Lazy", "Idle"], ["Industrious", "Diligent"]], "indomitable": [["Unconquerable", "Invincible"], ["Submissive", "Yielding"]], "inept": [["Unskilled", "Novice"], ["Skilful", "Adroit"]], "inevitable": [["Inescapable", "Ineluctable"], ["Preventable", "Avoidable"]], "ingenuous": [["Artless", "Guileless"], ["Tricky"]], "inimical": [["Hostile", "Antagonistic"], ["Friendly", "Amiable"]], "innocuous": [["Harmless"], ["Harmful", "Noxious", "Detrimental"]], "innumerable": [["Countless", "Numerous"], ["Few"]], "insidious": [["Deceitful", "Tricky"], ["Ingenuous", "Frank"]], "insipid": [["Tasteless", "Uninteresting"], ["Tasty", "Palatable"]], "insolent": [["Arrogant", "Haughty"], ["Respectful", "Sophisticated"]], "instigate": [["Provoke", "Incite"], ["Discourage"]], "intelligible": [["Comprehensible", "Lucid"], ["Vague"]], "intense": [["Extreme", "Powerful"], ["Weak", "Mild"]], "intimidate": [["Frighten", "Daunt"], ["Encourage"]], "interpid": [["Fearless", "Dauntless"], ["Coward", "Craven", "Spineless"]], "irrelevant": [["Impertinent", "Inapplicable"], ["Pertinent"]], "jeopardy": [["Danger", "Peril"], ["Security", "Safety"]], "jeer": [["Deride", "Taunt", "Ridicule", "Scoff"], ["Applaud", "Laud"]], "jocund": [["Jolly", "Cheerful"], ["Sober", "Grave"]], "judicious": [["Sage", "Prudent"], ["Rash", "Fool"]], "languid": [["Feeble", "Weak"], ["Energetic"]], "lavish": [["Extravagant", "Prodigal"], ["Thrifty", "Frugal"]], "loathe": [["Abhor", "Despise"], ["Like", "Adore"]], "loquacious": [["Talkative", "Garrulous"], ["Reticent", "Taciturn"]], "malice": [["Spite", "Malevolence"], ["Benevolence"]], "massive": [["Colossal", "Vast"], ["Minute", "Diminutive"]], "mellifluous": [["Melodious", "Euphonious"], ["Harsh", "Raucous"]], "meticulous": [["Fastidious", "Thorough"], ["Careless"]], "mitigate": [["Palliate", "Ameliorate"], ["Increase", "Intensify"]], "mollify": [["Placate", "Assuage", "Calm"], ["Exasperate"]], "monotonous": [["Boring", "Dull", "Tedious"], ["Interesting", "Attractive"]], "motley": [["Heterogeneous"], ["Uniform", "Homogenous"]], "mundane": [["Worldly", "Earthly"], ["Heavenly"]], "nadir": [["Lowest Point"], ["Apex", "Zenith", "Peak", "Pinnacle"]], "naive": [["Simple", "Ingenuous"], ["Artful", "Knave"]], "nefarious": [["Wicked", "Vile"], ["Honest", "Good"]], "nimble": [["Agile", "Quick"], ["Lethargic", "Numb"]], "notorious": [["Infamous", "Disreputable"], ["Noble", "Famous"]], "novel": [["New", "Original"], ["Ordinary", "Common"]], "novice": [["Tyro", "Learner"], ["Master"]], "noxious": [["Deleterious", "Pernicious"], ["Wholesome"]], "obdurate": [["Stubborn", "Intractable"], ["Docile", "Compliant"]], "obligatory": [["Compulsory", "Imperative"], ["Voluntary"]], "obsolete": [["Outdated"], ["Modern", "Current"]], "obstacle": [["Impediment"], ["Aid"]], "ominous": [["Evil", "Sinister", "Inauspicious"], ["Auspicious", "Promising"]], "opaque": [["Hazy", "Turbid", "Vague"], ["Transparent", "Clear", "Limpid"]], "opulence": [["Affluence"], ["Poverty", "Penury"]], "palatable": [["Delicious", "Tasty"], ["Disgusting"]], "parsimonious": [["Frugal", "Sparing"], ["Extravagant", "Spendthrift"]], "perpetuate": [["Eternalise", "Sustain"], ["Obliterate"]], "pertinent": [["Germane", "Relevant"], ["Irrelevant"]], "pragmatic": [["Practical", "Realistic"], ["Idealistic"]], "precarious": [["Uncertain", "Insecure"], ["Stable", "Safe"]], "predicament": [["Dilemma", "Critical Condition"], ["Solution", "Boon"]], "preposterous": [["Ridiculous", "Ludicrous"], ["Reasonable", "Logical"]], "probity": [["Integrity", "Honesty"], ["Duplicity"]], "profound": [["Wise", "Sage"], ["Stupid", "Unwise"]], "prolific": [["Fertile", "Fecund"], ["Scarce", "Sterile"]], "prominent": [["Famous", "Noticeable"], ["Unimportant"]], "pugnacious": [["Quarrelsome", "Repugnant"], ["Peaceful", "Friendly"]], "rage": [["Violent anger"], ["Calmness"]], "reckless": [["Rash", "Foolhardy"], ["Wary", "Careful", "Cautious"]], "reluctant": [["Unwilling", "Averse"], ["Enthusiastic"]], "remorse": [["Regret", "Repent"], ["Satisfaction"]], "renovate": [["Rejuvenate", "Revamp"], ["Damage", "Destroy"]], "repudiate": [["Disclaim", "Disavow", "Refuse"], ["Accept", "Recognize"]], "revoke": [["Repeal", "Annul"], ["Validate"]], "ruthless": [["Callous", "Merciless"], ["Kind", "Tender"]], "sanguine": [["Optimistic", "Hopeful"], ["Pessimistic"]], "serene": [["Tranquil", "Placid"], ["Rough", "Turbulent"]], "slander": [["Vilify", "Defame"], ["Eulogize", "Extol"]], "sordid": [["Filthy", "Dirty", "Messy", "Foul"], ["Clean", "Pleasant"]], "squander": [["Waste", "Dissipate"], ["Save", "Hoard"]], "stagnant": [["Motionless", "Stationary", "Static", "Immobile"], ["Flowing", "Dynamic", "Mobile", "Moving"]], "steadfast": [["Determined", "Unwavering"], ["Inconstant", "Wavering"]], "stubborn": [["Obstinate", "Adamant"], ["Flexible"]], "superfluous": [["Surplus", "Excessive", "Surfeit"], ["Indispensable", "Sufficient"]], "surreptitious": [["Secret", "Covert", "Concealed"], ["Open"]], "taciturn": [["Reticent", "Laconic"], ["Loquacious", "Talkative"]], "tedious": [["Tiring", "Exhausting"], ["Stimulating"]], "terse": [["Crisp", "Concise", "Succinct"], ["Discursive", "Verbose"]], "tidy": [["Neat", "Clean"], ["Messy", "Dirty"]], "torpid": [["Lethargic", "Listless"], ["Energetic", "Vigorous"]], "tranquil": [["Calm", "Serene"], ["Restless"]], "tansient": [["Transitory", "Evanescent"], ["Permanent", "Everlasting"]], "transparent": [["Lucid", "Limpid"], ["Opaque", "Turbid", "Hazy"]], "trite": [["Pedestrian", "Banal", "Dull"], ["Novel", "New"]], "valour": [["Bravery", "Fortitude"], ["Cowardice"]], "vapid": [["Dull", "Insipid"], ["Lively"]], "vengeance": [["Revenge"], ["Pardon"]], "venerable": [["Esteemed", "Honourable"], ["Dishonourable"]], "vicious": [["Wicked"], ["Virtuous"]], "vigilant": [["Watchful", "Alert"], ["Negligent"]], "vulgar": [["Impolite", "Churlish"], ["Refined", "Decent"]], "vulnerable": [["Penetrable", "Vincible"], ["Invincible"]], "whimsical": [["Capricious", "Fickle"], ["Steady", "Determined"]], "zeal": [["Ardour", "Fervor", "Enthusiasm"], ["Apathy"]], "zenith": [["Pinnacle", "Acme"], ["Nadir", "Bottom"]], "copious": [["Plentiful", "Profuse"], ["Meagre"]], "transient": [["Transitory", "Evanescent"], ["Permanent", "Everlasting"]], "intrepid": [["Fearless", "Dauntless"], ["Coward", "Craven", "Spineless"]], "indispensable": [["Essential", "Mandatory"], ["Unnecessary"]], "assent": [["Agree", "Concur", "Consent"], ["Dissent", "Disagree"]]};A.forEach(x=>{const e=x.k=='S'&&MS[x.w.toLowerCase().split(' /')[0]];if(e)x.all=[0,1].map(i=>{const f=x.x[i*2];return[`${f} (${x.x[i*2+1]})`,...e[i].filter(v=>v.toLowerCase()!=f.toLowerCase()).map(v=>`${v} (${PR[v]})`)].join(', ')})});
+const info=x=>`<b>${x.w}</b> (${x.s}) = ${x.m}`+(x.k=='S'?`<br>Synonym: ${x.all?x.all[0]:`${x.x[0]} (${x.x[1]})`}<br>Antonym: ${x.all?x.all[1]:`${x.x[2]} (${x.x[3]})`}`:'')+(x.k=='I'||x.k=='O'?`<br>${x.x[0]}`:'')+(x.t?`<br>🖼️ ${x.t}`:'');
+async function sheet(i){document.getElementById('pdf')?.remove();const d=document.createElement('div');d.id='pdf';
+const body=Object.keys(N).map(k=>{const l=D[i].filter(x=>x.k==k);return l.length?`<section><h2>${N[k]}</h2><div class="gr">${l.map(x=>`<div class="w"><span>${x.p}</span>${info(x)}</div>`).join('')}</div></section>`:''}).join('');
+d.innerHTML=`<div class="frame">${'<i>✿</i>'.repeat(4)}</div><div class="in"><header>📚 Daily Vocab · Day ${i+1} ✨</header>${body}</div>`;
+document.body.append(d);await document.fonts?.ready;
+const box=d.querySelector('.in');let lo=4,hi=14;for(let n=0;n<12;n++){const f=(lo+hi)/2;d.style.fontSize=f+'pt';box.offsetHeight<=d.clientHeight?lo=f:hi=f}d.style.fontSize=lo+'pt';
+return d}
+const lib=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
+async function share(i,b){const send=async f=>{try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:f.name});return}}catch(e){if(e.name=='AbortError')return}
+const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();b.textContent='✅ Downloaded'};
+if(b.file)return send(b.file);b.disabled=true;b.textContent='⏳ Wait...';
+try{await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+const c=await html2canvas(await sheet(i),{scale:2.5,backgroundColor:'#fff',onclone:d=>{const e=d.getElementById('pdf');e.style.left='0';const f=e.querySelector('.frame');f.style.background='#fffdf6';f.style.borderColor='#1f5c4a #1d5fa8 #b02a55 #8a3fa0'}});
+const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',4,4,202,289);
+b.file=new File([doc.output('blob')],`Daily-Vocab-Day-${i+1}.pdf`,{type:'application/pdf'});b.textContent='📤 Tap to Share'}catch(e){b.textContent='⚠️ Try again'}b.disabled=false}
+function study(i){if(i>upto())return home();last=()=>study(i);page(`Day ${i+1}: Study`);let k;D[i].forEach(x=>{if(x.k!=k){k=x.k;el('h3',N[k])}const c=el('div',`<span class="e">${x.p}</span>${info(x)}`,'c');speak(c,x)});
+const g=el('div','','two'),sh=el('button','🔗 Share PDF','c2',()=>share(i,sh));g.append(sh,el('button','✅ Start Quiz','c3',()=>quiz(D[i],99,`Day ${i+1} Quiz`,i+1)));
+if(i>0)g.append(el('button','⬅️ Prev Day','c5',()=>study(i-1)));if(i<D.length-1)g.append(lock(el('button',passed(i+1)?'Next Day ➡️':'🔒 Next Day','c5',()=>study(i+1)),!passed(i+1)));g.append(el('button','🏠 Home','c4',home))}
+const F=Object.fromEntries(`Bear with|I cannot bear ___ such insult.|out into upon
+Break out|Cholera broke ___ in the village.|down into off
+Break with|He has broken ___ his old friend after a quarrel.|out down into
+Bring about|Science has brought ___ great changes in our life.|at from of
+Bring out|The publisher has brought ___ a new book.|at for from
+Bring up|She was brought ___ by her grandmother.|at for of
+Burst out|He burst ___ laughing.|at for of
+Call at|He called ___ my office yesterday.|of from with
+Call for|He called ___ an explanation from me.|at of with
+Call off|The match was called ___ due to heavy rain.|for at with
+Call up|I cannot call ___ your name.|of from with
+Carry out|You must carry ___ my order.|at of from
+Bring forth|The timely rain brings ___ good crops.|at of with
+Break into|The robber broke ___ the house at midnight.|of with at
+Abstain from|He was advised to abstain ___ all alcoholic drinks.|of for with
+Accused of|The man was accused ___ theft.|for with from
+Absent from|He was absent ___ school yesterday.|of at for
+Absorbed in|Rahul was absorbed ___ his studies.|at for of
+Accustomed to|He is accustomed ___ drinking tea.|with for of
+Addicted to|Rahul is addicted ___ gambling.|with for of
+Acquainted with|I am not acquainted ___ your sister.|to for of
+Adjacent to|The hotel is adjacent ___ the station.|with of from
+Afraid of|The deer is afraid ___ the tiger.|from by with
+Aloof from|Keep aloof ___ bad company.|of to for
+Accompanied by|He was accompanied ___ his father.|from of for
+Acquit of|The judge acquitted him ___ the charge.|from for with
+Alarmed at|I was alarmed ___ the news of his illness.|for of with
+Atone for|You must atone ___ your sins.|of to with
+Act upon|Too much exercise will act ___ your health.|by of at
+Ask for|He asked ___ a loan.|at of by
+Break down|His health broke ___ from hard work.|of at by
+Carry on|He will carry ___ the business.|of at by
+Cast down|He was cast ___ by his loss.|of at for
+Come about|How did the accident come ___?|of to for
+Come across|I came ___ my friend on the way.|of at with
+Come by|How did you come ___ this picture?|at of with
+Come of|He comes ___ a respectable family.|at by for
+Come round|The patient will come ___ soon.|of at for
+Cry out|He cried ___ for help.|of at with
+Cry down|Do not cry ___ anything without reason.|of at with
+Cut down|Try to cut ___ your budget.|of at with
+Cut off|The robbers cut ___ the telephone connection.|of at with
+Abide by|We should abide ___ the traffic rules.|of to for
+Abound in|Fish abound ___ this pond.|of to for
+Adhere to|You must adhere ___ my orders.|of for at
+Affection for|The teacher feels affection ___ her students.|of at by
+Affectionate to|The teacher is affectionate ___ her students.|of at by
+Amazed at|I am amazed ___ your conduct.|of for to
+Angry with|The officer was angry ___ his subordinates.|of for from
+Anxious about|The father was anxious ___ the safety of his daughter.|of to from
+Aptitude for|She has aptitude ___ music.|to from with
+Assure of|I assure you ___ my help.|to for at
+Attach to|The documents are attached ___ the form.|of for at
+Detach from|He is detached ___ his family.|of for at
+Argue with|The lawyer argued ___ him.|of from at
+Refrain from|I refrain ___ using bad words.|of to for
+Bear out|His evidence does not bear ___ the charge.|of at with
+Blow out|Blow ___ the lamp before you sleep.|of at with
+Cut up|His mother's death cut him ___ terribly.|of at with
+Do away with|We should do away ___ our bad habits.|of at for
+Deal in|He deals ___ rice.|of at by
+Deal with|He deals ___ me very well.|of at for
+Draw back|The army is now drawing ___.|of at with
+Drive away|He was driven ___ from the village.|of at with
+Fall back|The army did not fall ___ easily in the war.|of at with
+Fall out|Do not fall ___ with your friend.|of at for
+Fall through|All his plans fell ___ for want of funds.|of at with
+Find out|He is always trying to find ___ my faults.|of at with
+Get at|The books are locked up and I cannot get ___ them.|of to for
+Give up|Try to give ___ your bad habit.|of at with
+Ashamed of|You should be ashamed ___ your conduct.|to for with
+Avail of|He availed himself ___ this opportunity.|to for at
+Aware of|People must be aware ___ the virus.|to for at
+Believe in|I do not believe ___ his honesty.|at to of
+Bent on|He is bent ___ doing this work.|of at to
+Boast of|Do not boast ___ your wealth.|to for at
+Burdened with|He is burdened ___ a big loan.|of to for
+Callous to|He is callous ___ his son's education.|of for at
+Capable of|He is capable ___ doing it alone.|to for at
+Coincide with|His statement coincides ___ the fact.|of for at
+Comply with|I shall comply ___ your request.|of for at
+Composed of|This building is composed ___ bricks.|to for at
+Confident of|I am confident ___ your success.|to for at
+Conscious of|He is fully conscious ___ his weakness.|to for at
+Get down|He got ___ from the train.|of at with
+Get over|He will soon get ___ the difficulties.|of at with
+Give away|The president gave ___ the prizes.|of at with
+Give in|The enemies gave ___ at last.|of at with
+Go through|He has gone ___ the book.|of at to
+Go out|The light has gone ___.|of at with
+Hand over|The thief was handed ___ to the police.|of at with
+Hang about|The boys always hang ___ the gate.|of for up
+Hold up|The train was held ___ for two hours.|of at with
+Hold with|They do not hold ___ my views.|of at from
+Keep at|The work is hard, but keep ___ it.|of from for
+Keep off|Keep ___ the fire.|of at with
+Keep on|He kept ___ shouting.|of at with
+Keep up|He keeps ___ his reputation as a good teacher.|of at with
+Attend to|Attend ___ your lesson.|of for with
+Beware of|Beware ___ dogs.|to for with
+Blind of|The man was blind ___ one eye.|at for with
+Care for|I do not care ___ your wealth.|to with at
+Cautious of|You must be cautious ___ your budget.|to for with
+Commence on|Our examination commences ___ 3rd June.|of to with
+Compare with|Compare Ashoka ___ Akbar.|of for at
+Contrast with|Contrast Akbar ___ Aurangzeb.|of for at
+Compete with|I compete ___ him in the race.|of to from
+Conceal from|Do not conceal anything ___ me.|of for at
+Confined in|He is confined ___ jail.|of for with
+Congratulate on|I congratulate him ___ his success.|of to with
+Consist of|This class consists ___ fifty boys.|to for at
+Contrary to|His action is contrary ___ the rules.|of for at
+Keep up with|Try to keep up ___ the changing world.|of at from
+Lay by|You must lay ___ something for the future.|of at to
+Lay out|He laid ___ a large amount of money in business.|of at to
+Look after|The mother looked ___ her child.|of with to
+Look down upon|Do not look down ___ the poor.|of with to
+Look for|He is looking ___ a job.|of with to
+Look into|The police are looking ___ the case.|of with to
+Make after|The police made ___ the thief.|of with to
+Make out|I cannot make ___ your words.|of with to
+Make up|He made ___ his mind to do this work.|of with to
+Pass away|The patient passed ___ yesterday.|of with at
+Pull down|The old building was pulled ___.|of with to
+Put down|The king put ___ the revolt.|of with to
+Put off|The meeting was put ___ till next week.|of with at
+Cope with|He could not cope ___ the heavy loss.|of to at
+Deaf to|He is deaf ___ my request.|of for at
+Depend on|Success depends ___ hard work.|of to at
+Deprived of|He was deprived ___ his property.|to for at
+Desire for|I have no desire ___ fame.|to at with
+Devoted to|He is devoted ___ his studies.|of for at
+Die of|He died ___ cholera.|for in with
+Dispense with|I must dispense ___ your service.|of to at
+Emerge from|Smoke emerged ___ the kitchen.|of to with
+Endowed with|She is endowed ___ beauty.|of to for
+Entitled to|He is entitled ___ a reward.|of at with
+Envious of|I am not envious ___ his riches.|to for at
+Excel in|She excels ___ music.|of to with
+Fond of|He is fond ___ sweets.|to for at
+Put on|He put ___ his new coat.|of at to
+Put out|He put ___ the lamp.|of at with
+Put up with|I cannot put up ___ such an insult.|of at to
+Run after|The villagers ran ___ the thief.|of with to
+Run over|The boy was run ___ by a car.|of at with
+See through|I have seen ___ his plan.|of at to
+Send for|Please send ___ a doctor.|of with at
+Set in|The rains have set ___.|of at with
+Sit for|He sat ___ the final examination.|of with to
+Stand by|Always stand ___ your friend.|of at from
+Stand for|Our flag stands ___ unity.|of at from
+Take after|She takes ___ her mother.|of with from
+Turn down|He turned ___ our proposal.|of at with
+Turn up|He has not turned ___ yet.|of at with
+Correspond with|Please correspond ___ me.|of at from
+Deter from|I deterred him ___ doing this.|of with at
+Derive from|His income is derived ___ his farm.|of to at
+Devoid of|He is devoid ___ common sense.|to for at
+Differ with|I differ ___ you on this point.|of at for
+Dispose of|He disposed ___ his property.|to for at
+Divide into|Divide the apple ___ two pieces.|of at with
+Enamoured of|Rahul is enamoured ___ her beauty.|to for at
+Encroach on|Do not encroach ___ my land.|of to for
+Engaged with|I was engaged ___ him in talk.|of from at
+Enquire of|He enquired ___ me about the matter.|to for at
+Entrust with|He has been entrusted ___ this job.|of from at
+Faith in|I have no faith ___ him.|of to at
+Faithful to|The dog is faithful ___ his master.|of for at
+Look over|The examiner is looking ___ the papers.|of at to
+Make away with|He made away ___ his father's money.|of at to
+Make of|The ornament is made ___ gold.|to for at
+Pass by|He passed ___ our house.|of with to
+Pass through|He had to pass ___ many difficulties.|of at to
+Put by|Put ___ something for your old age.|of with to
+Run away with|The thief ran away ___ all the valuables.|of at to
+Set out|They set ___ for Manali in the morning.|of at with
+Stand against|They stood ___ their enemy.|of at from
+Stand to|She always stands ___ her promise.|of at from
+Take over|The new secretary will take ___ the charge.|of at to
+Tell upon|Overeating may tell ___ your health.|of at to
+Turn out|He was turned ___ of the school.|of at with
+Work at|He is working ___ a school.|of to from
+Glad at|He is glad ___ my success.|to for from
+Grieve at|He grieved ___ the death of his brother.|to with from
+Grateful to|I am grateful ___ you for your help.|of at with
+Harmful to|Smoking is harmful ___ health.|of at with
+Hanker after|Do not hanker ___ wealth.|of with to
+Ignorant of|He is ignorant ___ the new law.|to for at
+Impart to|The teacher imparts education ___ the poor.|of at with
+Indifferent to|He is indifferent ___ our problem.|of for at
+Indulge in|Do not indulge ___ bad habits.|of to at
+Insist on|He insisted ___ my going home.|of to for
+Invite to|I invited him ___ dinner.|of on with
+Jealous of|I am not jealous ___ his fortune.|to for at
+Junior to|He is junior ___ me in service.|than of from
+Key to|Hard work is the key ___ success.|of for at
+Glance at|He glanced ___ me casually.|of to with
+Good at|Ram is good ___ chemistry.|of to with
+Hope for|Let us hope ___ the best.|at with to
+Jeer at|Do not jeer ___ the lame man.|of with to
+Jump to|Do not jump ___ a conclusion without thinking.|of at with
+Keen on|She was keen ___ going to the party.|of to at
+Lack of|He has no lack ___ well-wishers.|to for at
+Liable to|He is liable ___ fine for his misconduct.|of for at
+Liking for|He has a strong liking ___ music.|at with of
+Live on|The cow lives ___ grass.|of at to
+Long for|He longed ___ fame.|at of to
+Lost in|He is lost ___ thought.|of at to
+Loyal to|The servant was loyal ___ his master.|of for at
+Inform of|They informed the police ___ the murder.|to for at
+Work out|He could not work ___ the sum.|of at with
+Write down|Write ___ the names in your notebook.|of at with
+Neglect of|The neglect ___ duty is a crime.|to for with
+Object to|He objected ___ my proposal.|of for at
+Obliged to|I am obliged ___ him for his kind help.|of at with
+Parallel to|The road is parallel ___ that river.|of with at
+Partake of|Let us partake ___ some food.|to for at
+Pity for|I felt pity ___ him.|at to with
+Preside over|Mr. Roy presided ___ the meeting.|of at with
+Prefer to|I prefer tea ___ coffee.|than of from
+Prevent from|I prevented him ___ going there.|of with at
+Probe into|The police probed ___ this matter.|of at with
+Proud of|He is proud ___ his position.|to for at
+Proficient in|He is proficient ___ mathematics.|of to with
+Relevant to|Your remark is relevant ___ the subject.|of for at
+Remedy for|There is no remedy ___ this disease.|at with of`.split('\n').map(l=>{const f=l.split('|');return[f[0],f]}));
+`Care of|Take care ___ your health.|for from at
+Differ on|I differ with you ___ this point.|at for of
+Pleased with|I am pleased ___ him at the news.|of for to
+Wait for|He was waiting ___ the train.|of at to
+Want of|We are in want ___ money.|for at from
+Suffer from|The boy was suffering ___ fever.|of with at
+Prevail on|I prevailed ___ him to join our group.|of at to
+Repent of|I repent ___ my rudeness.|for at to
+Succeed in|He will succeed ___ life.|at of to
+Succumb to|The pedestrian succumbed ___ the injuries.|of at with
+Sympathise with|He sympathised ___ him in his bereavement.|of at to
+Tide over|He could tide ___ the crisis.|of at with
+Satisfied with|I am satisfied ___ his progress.|of to for
+Tolerant of|We must be tolerant ___ opposition.|to for at
+Agree with|I agree ___ you.|of at for
+Compensate for|I compensated him ___ his loss.|of at to
+Ponder over|Ponder ___ my advice.|of at to
+Part with|She parted ___ the ring.|of at to
+Smile on|Fortune smiled ___ him.|of at to
+Vexed with|The father was vexed ___ his son.|of to for
+Indebted to|I am indebted ___ him for this help.|of with for
+Lament for|She lamented ___ her lost child.|to at of
+Similar to|This pen is similar ___ that.|of with from
+Tired of|I am tired ___ doing the same work.|for at to
+Yield to|The rebels had to yield ___ the army.|of at for
+Zeal for|He had a great zeal ___ freedom.|of at to
+Restrain from|He was restrained ___ taking any hasty decision.|of at with
+Revenge on|He took revenge ___ me for opposing him.|of at to
+Rob of|Somebody robbed him ___ his purse.|from for at
+Sick of|I am sick ___ such a monotonous life.|for at with
+Stare at|He stared ___ me.|of to with
+Quick at|He is quick ___ calculation.|of to from
+Quarrel with|Two friends quarrel ___ each other.|of at to
+Weak in|He is weak ___ Mathematics.|of to for`.split('\n').forEach(l=>{const f=l.split('|');F[f[0]]=f});
+function fakes(w){const ok=['skilful','woolen','tranquillity','fulfill'],s=new Set();
+for(let i=1;i<w.length-1;i++){const c=w[i];if(!/[bcdfglmnprst]/i.test(c))continue;if(c==w[i+1])s.add(w.slice(0,i)+w.slice(i+1));else if(c!=w[i-1]&&/[aeiou]/.test(w[i-1])&&/[aeiouy]/.test(w[i+1]))s.add(w.slice(0,i)+c+w.slice(i))}
+[['ie','ei'],['ei','ie'],['ance','ence'],['ence','ance'],['ant','ent'],['ent','ant'],['ible','able'],['able','ible']].forEach(([p,q])=>{if(w.includes(p))s.add(w.replace(p,q))});
+[a=>a+'e',a=>a.replace(/[aeiou](?=[^aeiou]*$)/,c=>c=='a'?'e':'a')].forEach(f=>{if(s.size<3)s.add(f(w))});
+for(let i=w.length-2;i>0&&s.size<4;i--)if(w[i]!=w[i-1])s.add(w.slice(0,i-1)+w[i]+w[i-1]+w.slice(i+1));
+return[...s].filter(v=>v!=w&&!ok.includes(v.toLowerCase()))}
+const why=x=>({V:`ঠিক শব্দটি বসলে phrasal verb হয় “${x.w}”, যার অর্থ ${x.m}।`,P:`“${x.w}” একসঙ্গে বসে, অর্থ ${x.m}।`,S:`“${x.w}” মানে ${x.m}।`,I:`এই idiom-এর অর্থ ${x.m}।`,O:`বাক্যাংশটির এক কথায় প্রকাশ “${x.w}” (${x.m})।`,R:`পুরো প্রবাদটি “${x.w}”, অর্থ ${x.m}।`,W:`সঠিক বানান “${x.w}”, অর্থ ${x.m}।`})[x.k];
+const suf=w=>(String(w).toLowerCase().match(/(tion|sion|ity|ness|ment|ance|ence|ous|ive|able|ible|ful|less|al|ic|ant|ent|ate|ify|ise|ize|ism|ist|cide|cracy|logy|phile|phobia|mania|ed|ly|y)$/)||[''])[0];
+const head=d=>d.toLowerCase().replace(/^(a|an|the) /,'').split(' ')[0];
+function make(x,v){const C=[['Nefarious','Notorious'],['Abate','Alleviate'],['Agitate','Appease','Annoy'],['Abolish','Abrogate'],['Affluent','Abundant'],['Assuage','Appease','Agitate','Alleviate','Aggravate','Abate'],['Chaos','Anarchy'],['Adroit','Adept'],['Archaic','Banal'],['Copious','Abundant','Affluent'],['Callous','Brutal'],['Dearth','Abundant','Copious'],['Diminish','Abate'],['Decry','Belittle','Commend'],['Divulge','Conceal'],['Disparity','Animosity'],['Dejected','Elated'],['Despise','Belittle','Abhor'],['Denounce','Decry','Commend'],['Equivocal','Ambiguous','Ambivalent'],['Docile','Compliant'],['Fertile','Barren'],['Desultory','Chaos','Anarchy'],['Discord','Animosity','Disparity'],['Haughty','Impertinent'],['Hindrance','Facilitate','Deter'],['Humane','Brutal','Callous'],['Hygienic','Detrimental'],['Gallant','Audacious']],o=A.filter(y=>y.k==x.k&&y!=x&&!C.some(g=>g.includes(x.w)&&g.includes(y.w)));let q,a,w;
+const pick=(f,score=()=>0,no=[])=>mix(o).sort((m,n)=>score(n)-score(m)).map(f).filter((t,i,l)=>t!=a&&!no.includes(t)&&l.indexOf(t)==i).slice(0,3);
+if(v=='mean'){a=x.w;q=`Which phrasal verb means ‘${x.m}’?`;const vb=x.w.split(' ')[0];w=pick(y=>y.w,y=>y.w.split(' ')[0]==vb?1:0,o.filter(y=>y.m==x.m).map(y=>y.w))}
+else if(x.k=='V'||x.k=='P'){const f=F[x.w];a=x.w.split(' ').pop();q=`Fill in the blank with the appropriate ${x.k=='P'?'preposition':'word'}: ${f[1]}`;w=f[2].split(' ')}
+else if(x.k=='S'){const s=v?v=='syn':Math.random()<.5;a=x.x[s?0:2];q=`What is the ${s?'synonym':'antonym'} of ‘${x.w}’?`;
+const g=MS[x.w.toLowerCase().split(' /')[0]],no=g?g[s?0:1]:[],trap=x.x[s?2:0];
+w=[trap,...pick(y=>y.x[s?0:2],y=>suf(y.x[s?0:2])==suf(a)?1:0,[...no,trap]).slice(0,2)]}
+else if(x.k=='I'){a=x.x[0];q=`The meaning of the idiom ‘${x.w}’ is:`;w=pick(y=>y.x[0])}
+else if(x.k=='O'){a=x.w;q=`Choose the correct one word substitution: “${x.x[0][0].toUpperCase()+x.x[0].slice(1)}”`;w=pick(y=>y.w,y=>(head(y.x[0])==head(x.x[0])?2:0)+(suf(y.w)==suf(a)?1:0))}
+else if(x.k=='R'){const t=x.w.split(' ');a=t.pop();q=`Complete the proverb: ${t.join(' ')} ___.`;w=pick(y=>y.w.split(' ').pop())}
+else{a=x.w;q=Math.random()<.5?'Choose the correctly spelt word.':'Which of the following is correctly spelt?';w=[x.x[0],...mix(fakes(a).filter(v=>v!=x.x[0])).slice(0,2)]}
+return{x,q,a,o:mix([a,...w])}}
+function load(){try{const r=JSON.parse(localStorage.getItem('dbd-run'));return r&&r.Q.every(q=>A[q.i])?r:null}catch(e){return null}}
+const keep=r=>{try{localStorage.setItem('dbd-run',JSON.stringify(r))}catch(e){}},drop=()=>{try{localStorage.removeItem('dbd-run')}catch(e){}};
+const opt=()=>({timer:true});
+function quiz(items,n,title,day){const mock=title.includes('Mock')&&!title.includes('Mistake'),o=opt();
+const list=day?items.flatMap(x=>x.k=='S'?[make(x,'syn'),make(x,'ant')]:x.k=='V'?[make(x),make(x,'mean')]:[make(x)]):items.map(x=>make(x));
+const Q=mix(list).slice(0,n).map(q=>({i:A.indexOf(q.x),q:q.q,a:q.a,o:q.o}));
+const r={start:Date.now(),title,day,Q,ans:[],flag:[],neg:.25,end:mock&&o.timer?Date.now()+Q.length*36000:0};keep(r);play(r)}
+function play(r){r.neg=.25;page(r.title);const {Q,ans,flag}=r,boxes=[],cells=[];
+const bar=el('div','<span></span><details><summary>Question list</summary><div class="nav"></div></details>','st'),info_=bar.firstChild,nav=bar.querySelector('.nav');
+const show=()=>{const left=r.end?Math.max(0,Math.ceil((r.end-Date.now())/1000)):0;
+info_.textContent=`Answered ${ans.filter(Boolean).length} / ${Q.length}`+(r.end?`  ⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'')+(r.neg?`  (−${r.neg})`:'');
+cells.forEach((c,i)=>c.className=(ans[i]?'on ':'')+(flag[i]?'fl':''))};
+const finish=()=>{drop();result(Q.map(q=>({...q,x:A[q.i]})),ans,r.title,r.day,r.neg,r.start?Math.round(((r.end?Math.min(Date.now(),r.end):Date.now())-r.start)/1000):0)};
+Q.forEach((q,i)=>{const box=el('div',`<b>${i+1}. ${q.q}</b>`,'c');boxes.push(box);
+const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;box.append(b);return b};
+const bs=q.o.map(t=>add(t,()=>{const off=ans[i]===t;ans[i]=off?null:t;bs.forEach(z=>z.className=z.textContent===ans[i]?'sel':'');keep(r);show()}));
+bs.forEach(z=>z.className=z.textContent===ans[i]?'sel':'');
+const f=add('',()=>{flag[i]=!flag[i];label_();keep(r);show()}),label_=()=>f.textContent=flag[i]?'🚩 Marked for review':'🏳️ Mark for review';label_();
+const c=document.createElement('button');c.textContent=i+1;c.onclick=()=>{bar.querySelector('details').open=false;boxes[i].scrollIntoView()};nav.append(c);cells.push(c)});
+let armed=false;const sub=el('button','📤 Submit','go',()=>{const left=Q.length-ans.filter(Boolean).length;if(left&&!armed){armed=true;sub.textContent=`${left} unanswered. Tap again to submit`;return}finish()});theory(r.day);back();show();
+if(r.end){const t=()=>{show();if(Date.now()>=r.end){clearInterval(tick);finish()}};tick=setInterval(t,1000);t()}}
+function result(Q,ans,title,day,neg,secs){const bad=Q.filter((q,i)=>ans[i]!==q.a),r=Q.length-bad.length,wr=Q.filter((q,i)=>ans[i]&&ans[i]!==q.a).length;
+setTimeout(()=>r*100/Q.length>=60?beep([523,659,784,1047],'triangle'):beep([392,330,262],'sawtooth'),300);
+st.seen=st.seen||{};Q.forEach((q,i)=>{if(ans[i])st.seen[key(q.x)]=bad.some(b=>b.x===q.x)?0:1});
+st.streak=st.streak||{};Q.forEach((q,i)=>{const w=q.x.w;if(ans[i]!==q.a){st.streak[w]=0;if(!st.wrong.includes(w))st.wrong.push(w)}
+else if(st.wrong.includes(w)){st.streak[w]=(st.streak[w]||0)+1;if(st.streak[w]>=2){st.wrong=st.wrong.filter(v=>v!=w);delete st.streak[w]}}});
+if(day){const old=parseInt(st.done[day])||0;st.done[day]=`${Math.max(r,old)}/${Q.length}`}save();
+const skip=Q.length-r-wr,net=+(r-wr*neg).toFixed(2),pc=Math.max(0,Math.round(net*100/Q.length)),acc=r+wr?Math.round(r*100/(r+wr)):0;
+page('Result');
+if(day){if(r===Q.length){el('div',`<b>🎉 100% সঠিক!${day<D.length?` Day ${day+1} খুলে গেছে।`:''}</b>`,'c ok');if(day<D.length)el('button',`▶️ Day ${day+1} শুরু করুন`,'go',()=>study(day))}
+else{el('div',`<b>🔒 পরের Day খুলতে 100% সঠিক হতে হবে।</b> এবার ${r}/${Q.length}।`,'c no');el('button','🔁 আবার Day quiz দিন','go',()=>quiz(D[day-1],99,`Day ${day} Quiz`,day))}}
+el('div',`<div class="big">${net}<small> / ${Q.length}</small></div><b>${pc>=80?'🏆 Excellent!':pc>=60?'👍 Good job!':pc>=40?'🙂 Keep practising':'💪 Revise and try again'}</b><div class="bar"><i style="width:${pc}%"></i></div><small>${title} · ${pc}% after negative marking</small>`,'c score');
+el('div',`<div class="ok"><b>${r}</b>Correct</div><div class="no"><b>${wr}</b>Wrong</div><div><b>${skip}</b>Skipped</div>`,'tiles');
+el('div',`Accuracy: <b>${acc}%</b><br>Negative marks: <b>−${+(wr*neg).toFixed(2)}</b>`+(secs?`<br>Time taken: <b>${Math.floor(secs/60)} min ${secs%60} sec</b>`:''),'c');
+el('h3','Section-wise score');el('div',Object.keys(N).map(k=>{const g=Q.map((q,i)=>[q,ans[i]]).filter(p=>p[0].x.k==k),ok=g.filter(p=>p[1]===p[0].a).length;
+return g.length?`<div class="row"><span>${N[k]}</span><b>${ok}/${g.length}</b></div><div class="bar"><i style="width:${ok*100/g.length}%"></i></div>`:''}).join(''),'c');
+if(bad.length)el('button',`🔁 Retry wrong and skipped (${bad.length})`,'go',()=>quiz([...new Set(bad.map(q=>q.x))],99,'Mistake Practice'));
+el('h3','Check your answers');const tabs=el('div','','tabs'),list=el('div','');
+const sets={Wrong:i=>ans[i]&&ans[i]!==Q[i].a,Skipped:i=>!ans[i],Correct:i=>ans[i]===Q[i].a,All:()=>true};
+const draw=name=>{[...tabs.children].forEach(t=>t.className=t.dataset.n==name?'sel':'');
+list.innerHTML=Q.map((q,i)=>sets[name](i)?`<div class="c"><b>${i+1}. ${q.q}</b>${q.o.map(o=>`<div class="${o===q.a?'ok':o===ans[i]?'no':'plain'}">${o===q.a?'✅ ':o===ans[i]?'❌ ':''}${o}${o===ans[i]?' (your answer)':''}</div>`).join('')}<details><summary>Explanation</summary><span class="e">${q.x.p}</span>${why(q.x)}<br>${info(q.x)}${q.x.k=='W'?`<br>${q.x.w.split('').join('-')}`:''}</details></div>`:'').join('')||'<div class="c">Nothing here.</div>'};
+Object.keys(sets).forEach(n=>{const t=document.createElement('button');t.dataset.n=n;t.textContent=`${n} (${Q.filter((q,i)=>sets[n](i)).length})`;t.onclick=()=>draw(n);tabs.append(t)});
+draw(wr?'Wrong':skip?'Skipped':'All');theory(day);back()}
+const key=x=>x.k+x.w;
+function stats(items){const sn=st.seen||{},t=items.filter(x=>key(x) in sn),ok=t.filter(x=>sn[key(x)]).length;return{all:items.length,tried:t.length,ok,weak:t.length-ok}}
+function extras(){el('h3','Step 3: Practise your weak sections');const g=el('div','','g sec');
+Object.keys(N).forEach(k=>{const p=stats(A.filter(x=>x.k==k&&x.d<=upto())),b=document.createElement('button');b.innerHTML=`${N[k]}<small>${p.tried}/${p.all} tried${p.tried?`, ${Math.round(p.ok*100/p.tried)}% correct`:''}</small>`;b.onclick=()=>section(k);lock(b,!p.all);g.append(b)});}
+function speak(c,x){if(!window.speechSynthesis)return;const b=document.createElement('button');b.textContent='🗣️ Hear pronunciation';b.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.w);u.lang='en-IN';speechSynthesis.speak(u)};c.append(b)}
+function section(k,week=0,num=9999){last=()=>section(k,week,num);page(N[k]);const items=A.filter(x=>x.k==k&&x.d<=upto()&&(!week||Math.ceil(x.d/7)==week)),p=stats(items),sn=st.seen||{};
+el('div',`<b>${p.tried} / ${p.all} tried</b><div class="bar"><i style="width:${p.all?p.tried*100/p.all:0}%"></i></div>Correct ${p.ok}, Weak ${p.weak}, Left ${p.all-p.tried}`,'c');
+const c=el('div',`<label>Week <select></select></label> <label>Questions <select></select></label>`,'c pick'),[ws,ns]=c.querySelectorAll('select');
+ws.add(new Option('All',0));[...new Set(A.filter(x=>x.k==k&&x.d<=upto()).map(x=>Math.ceil(x.d/7)))].sort((a,b)=>a-b).forEach(w=>ws.add(new Option('Week '+w,w)));
+[10,25,50,100,9999].forEach(n=>ns.add(new Option(n==9999?'All':n,n)));ws.value=week;ns.value=num;
+ws.onchange=ns.onchange=()=>section(k,+ws.value,+ns.value);
+const go=(list,t)=>quiz(list,num,`${t}: ${N[k]}`);
+const rank=x=>key(x) in sn?(sn[key(x)]?2:1):0;
+if(!items.length){el('div','No questions in this week. Choose another week.','c');back();return}
+el('button','▶️ Start practice (new questions first)','go',()=>go(mix(items).sort((a,b)=>rank(a)-rank(b)).slice(0,num),'Practice'));
+const weak=items.filter(x=>rank(x)==1);if(weak.length)el('button',`🔁 Weak questions (${weak.length})`,'',()=>go(weak,'Weak Practice'));
+el('button','📖 Read the list','',()=>{page(N[k]);el('button','⬅️ Back','',()=>section(k,week,num));items.forEach(x=>speak(el('div',`<span class="e">${x.p}</span>${info(x)}`,'c'),x));el('button','⬅️ Back','',()=>section(k,week,num));back()});back()}
+main();
+
+let ac,mute=false;try{mute=localStorage.getItem('dbd-mute')=='1'}catch(e){}
+function beep(notes,type='square'){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(type=='square'?.5:.9,t);g.gain.exponentialRampToValueAtTime(.01,t+.1);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.11)})}catch(e){}}
+const snd=document.getElementById('snd'),fs=document.getElementById('fs'),label=()=>snd.textContent=mute?'🔇':'🔊';label();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;
+if(b==snd){mute=!mute;try{localStorage.setItem('dbd-mute',mute?'1':'0')}catch(x){}label();beep([880])}
+else if(b==fs)beep([500,750,1000],'triangle');
+else if(t.includes('Home'))beep([700,450],'triangle');
+else if(t.includes('Submit')||t.includes('unanswered'))beep([300,300],'sawtooth');
+else if(t.includes('Mock'))beep([523,659,784]);
+else if(t.includes('Mistake')||t.includes('Retry'))beep([440,330],'sawtooth');
+else if(t.includes('Previous'))beep([600,500]);
+else if(t.includes('Next'))beep([500,600]);
+else if(t.includes('Quiz')||t.includes('Day'))beep([660,990]);
+else beep([1200],'triangle')},true);
+const el0=document.documentElement,full=()=>document.fullscreenElement||document.webkitFullscreenElement;
+fs.onclick=()=>{const on=full(),f=on?(document.exitFullscreen||document.webkitExitFullscreen):(el0.requestFullscreen||el0.webkitRequestFullscreen),no=()=>{fs.textContent='🚫';fs.title='Full screen not supported here'};if(!f)return no();const r=f.call(on?document:el0);if(r)r.catch(no)};
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>fs.textContent=full()?'✖':'⛶'));
+</script></body></html>
